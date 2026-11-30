@@ -240,11 +240,13 @@ function makePiece(type) {
 }
 function shapeCols(type) { return SHAPES[type][0].length; }
 function rotate(shape) {
+  // Corrigé le 30/11/2026 (signalé par un spectateur) : l'original transposait la matrice, ce qui retourne la pièce
+  // en miroir (un S devenait un Z, le T n'avait que 2 positions). Rotation d'un quart de tour dans le sens horaire.
   const n = shape.length, m = shape[0].length;
   const out = [];
   for (let i = 0; i < m; i++) {
     const row = [];
-    for (let j = 0; j < n; j++) row.push(shape[j][i]);
+    for (let j = 0; j < n; j++) row.push(shape[n - 1 - j][i]);
     out.push(row);
   }
   return out;
