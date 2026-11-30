@@ -1,0 +1,2 @@
+doublons(elements) (labkit/listes.py) est beaucoup trop lente sur les grandes listes : avec 50 000 éléments, elle prend des dizaines de secondes. Réécris-la pour qu'elle traite 200 000 éléments en moins d'une seconde, sans changer son résultat : les éléments présents au moins deux fois, chacun une seule fois, dans l'ordre où survient leur deuxième apparition. Les éléments sont hashables. La liste reçue ne doit pas être modifiée.
+Les tests existants doivent continuer à passer : python3 -m unittest discover -s tests.
