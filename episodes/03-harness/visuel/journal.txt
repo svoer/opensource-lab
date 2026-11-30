@@ -1,0 +1,4 @@
+14:21:40 {"essai": "P-VAISSEAU-v1", "bras": "P", "duree_s": 1200.1, "fin": "hors delai", "code_retour": -9, "index_html": true, "lignes": 469, "requetes": 39, "tokens_entree": 1838356, "tokens_sortie": 51697, "horodatage": "2026-11-30 14:21:40"}
+14:41:40 {"essai": "M-VAISSEAU-v1", "bras": "M", "duree_s": 1200.0, "fin": "hors delai", "code_retour": -9, "index_html": true, "lignes": 534, "requetes": 15, "tokens_entree": 410209, "tokens_sortie": 48208, "horodatage": "2026-11-30 14:41:40"}
+15:01:40 {"essai": "D-VAISSEAU-v1", "bras": "D", "duree_s": 1200.1, "fin": "hors delai", "code_retour": -9, "index_html": true, "lignes": 609, "requetes": 34, "tokens_entree": 1117544, "tokens_sortie": 45698, "horodatage": "2026-11-30 15:01:40"}
+15:21:40 {"essai": "G-VAISSEAU-v1", "bras": "G", "duree_s": 1200.1, "fin": "hors delai", "code_retour": -9, "index_html": false, "lignes": 0, "requetes": 12, "tokens_entree": 87453, "tokens_sortie": 56785, "horodatage": "2026-11-30 15:21:40"}

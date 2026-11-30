@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nébuleuse Orimita — scène 3D interactive</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#04030c;
+    font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:#e8ecff}
+  canvas{display:block}
+  #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
+    background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 38%,rgba(2,2,10,.35) 62%,rgba(1,1,6,.82) 88%,rgba(0,0,4,.96) 100%)}
+  #flash{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;
+    background:radial-gradient(ellipse at 50% 50%,rgba(255,40,40,.30) 0%,rgba(120,0,20,.12) 55%,rgba(0,0,0,0) 80%);
+    transition:opacity .18s ease-out}
+  #flash.on{opacity:1}
+  #panneau{position:fixed;top:22px;left:22px;z-index:8;min-width:268px;padding:16px 20px 14px;
+    background:rgba(9,11,26,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(150,170,255,.24);border-radius:14px;
+    box-shadow:0 8px 34px rgba(0,0,0,.45)}
+  #panneau h1{margin:0 0 10px;font-size:13px;letter-spacing:.22em;font-weight:600;color:#b9c6ff}
+  .ligne{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;
+    letter-spacing:.08em;margin:6px 0;color:#8f9bc4;text-transform:uppercase}
+  .ligne span.v{font-size:17px;font-weight:600;letter-spacing:.02em;color:#f2f6ff;font-variant-numeric:tabular-nums}
+  .ligne span.v.alert{color:#ff6a6a}
+  #touche{margin-top:12px;padding-top:10px;border-top:1px solid rgba(150,170,255,.18);
+    font-size:11.5px;line-height:1.65;letter-spacing:.05em;color:#7d88b3}
+  .touche{color:#dfe6ff;background:rgba(120,140,220,.16);border:1px solid rgba(150,170,255,.25);
+    border-radius:4px;padding:1px 6px;font-size:11px}
+  #demo{position:fixed;top:24px;right:24px;z-index:8;padding:9px 16px;font-size:11px;letter-spacing:.24em;
+    color:#ffd9f0;background:rgba(80,10,60,.35);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,120,200,.3);border-radius:999px;display:none}
+  #titre{position:fixed;bottom:24px;left:24px;z-index:8;font-size:11px;letter-spacing:.3em;color:#5f6a94}
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="flash"></div>
+<div id="panneau">
+  <h1>NEBULEUSE ORIMITA</h1>
+  <div class="ligne">Vitesse<span class="v" id="vitesse">0 u/s</span></div>
+  <div class="ligne">Distance à la station<span class="v" id="dist">—</span></div>
+  <div class="ligne">Astéroïdes frôlés<span class="v" id="froles">0</span></div>
+  <div class="ligne">Collisions<span class="v" id="coll">0</span></div>
+  <div id="touche">
+    <span class="touche">Z Q S D</span> / <span class="touche">← ↑ ↓ →</span> orientation<br>
+    <span class="touche">ESPACE</span> accélérer &nbsp;·&nbsp; <span class="touche">MAJ</span> freiner
+  </div>
+</div>
+<div id="demo">MODE DÉMO</div>
+<div id="titre">ORIMITA · SECTEUR 07</div>
+<script src="./three.min.js"></script>
+<script>
+const DEMO = /[?&]demo=1/.test(window.location.search);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 3000);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+function textureRadiale(taille, arr) {
+  const c = document.createElement('canvas');
+  c.width = c.height = taille;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(taille / 2, taille / 2, 0, taille / 2, taille / 2, taille / 2);
+  arr.forEach(([p, col]) => grd.addColorStop(p, col));
+  g.fillStyle = grd;
+  g.fillRect(0, 0, taille, taille);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const haloTexture = textureRadiale(256, [
+  [0, 'rgba(255,255,255,1)'], [0.07, 'rgba(255,250,232,0.95)'], [0.16, 'rgba(255,222,150,0.55)'],
+  [0.32, 'rgba(255,168,90,0.24)'], [0.55, 'rgba(226,110,190,0.10)'], [0.78, 'rgba(120,80,220,0.05)'],
+  [1, 'rgba(0,0,0,0)']
+]);
+const pointTexture = textureRadiale(64, [
+  [0, 'rgba(255,255,255,1)'], [0.35, 'rgba(220,235,255,0.65)'], [0.7, 'rgba(150,180,255,0.18)'], [1, 'rgba(0,0,0,0)']
+]);
+
+const NEB_R = 1150;
+const nebulaGeo = new THREE.SphereGeometry(NEB_R, 48, 32);
+const nebulaUniforms = { uTime: { value: 0 } };
+const nebulaMat = new THREE.ShaderMaterial({
+  uniforms: nebulaUniforms,
+  side: THREE.BackSide,
+  depthWrite: false,
+  vertexShader: `
+    varying vec3 vDir;
+    void main(){
+      vDir = normalize(position);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: `
+    varying vec3 vDir;
+    uniform float uTime;
+    float hash(vec3 p){
+      p = fract(p * 0.3183099 + 0.11);
+      p *= 17.7;
+      return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+    }
+    float bruit(vec3 p){
+      vec3 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      float n000 = hash(i), n100 = hash(i + vec3(1,0,0));
+      float n010 = hash(i + vec3(0,1,0)), n110 = hash(i + vec3(1,1,0));
+      float n001 = hash(i + vec3(0,0,1)), n101 = hash(i + vec3(1,0,1));
+      float n011 = hash(i + vec3(0,1,1)), n111 = hash(i + vec3(1,1,1));
+      return mix(mix(mix(n000,n100,f.x), mix(n010,n110,f.x), f.y),
+                 mix(mix(n001,n101,f.x), mix(n011,n111,f.x), f.y), f.z);
+    }
+    float fbm(vec3 p){
+      float v = 0.0, a = 0.5;
+      for (int k = 0; k < 5; k++){
+        v += a * bruit(p);
+        p *= 2.07;
+        a *= 0.5;
+      }
+      return v;
+    }
+    void main(){
+      vec3 d = vDir;
+      float t = uTime * 0.015;
+      float n = fbm(d * 2.6 + vec3(0.0, t, t * 0.4));
+      float m = fbm(d * 5.3 + vec3(t * 0.7, 3.1, -t));
+      float w = fbm(d * 1.35 - vec3(2.4, t * 0.25, 1.7));
+      vec3 bleuProfond = vec3(0.014, 0.022, 0.095);
+      vec3 bleuLueur   = vec3(0.040, 0.085, 0.230);
+      vec3 violet      = vec3(0.180, 0.055, 0.320);
+      vec3 magenta     = vec3(0.330, 0.055, 0.240);
+      vec3 c = mix(bleuProfond, bleuLueur, smoothstep(0.20, 0.72, n));
+      c = mix(c, violet, smoothstep(0.42, 0.92, n * 0.65 + m * 0.55));
+      c = mix(c, magenta, smoothstep(0.58, 1.00, m * 0.75 + w * 0.45) * 0.9);
+      c += bleuLueur * pow(smoothstep(0.62, 1.0, w), 2.0) * 0.35;
+      c *= 0.55 + 0.55 * smoothstep(0.18, 0.85, n);
+      c *= 0.72 + 0.28 * smoothstep(0.35, 0.95, abs(d.y));
+      gl_FragColor = vec4(c, 1.0);
+    }`
+});
+scene.add(new THREE.Mesh(nebulaGeo, nebulaMat));
+
+const ETOILES = 4000;
+const etoilePos = new Float32Array(ETOILES * 3);
+const etoileCol = new Float32Array(ETOILES * 3);
+const teintes = [[1, 1, 1], [0.72, 0.83, 1], [1, 0.86, 0.72], [0.86, 0.72, 1], [1, 0.74, 0.9]];
+for (let i = 0; i < ETOILES; i++) {
+  const r = 420 + Math.random() * 620;
+  const th = Math.random() * Math.PI * 2;
+  const ph = Math.acos(2 * Math.random() - 1);
+  etoilePos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+  etoilePos[i * 3 + 1] = r * Math.cos(ph) * 0.7;
+  etoilePos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th) - 120;
+  const t = teintes[(Math.random() * teintes.length) | 0];
+  const b = 0.55 + Math.random() * 0.65;
+  etoileCol[i * 3] = t[0] * b;
+  etoileCol[i * 3 + 1] = t[1] * b;
+  etoileCol[i * 3 + 2] = t[2] * b;
+}
+const etoileGeo = new THREE.BufferGeometry();
+etoileGeo.setAttribute('position', new THREE.BufferAttribute(etoilePos, 3));
+etoileGeo.setAttribute('color', new THREE.BufferAttribute(etoileCol, 3));
+const etoiles = new THREE.Points(etoileGeo, new THREE.PointsMaterial({
+  size: 4.2, map: pointTexture, transparent: true, depthWrite: false,
+  vertexColors: true, sizeAttenuation: true, opacity: 0.95
+}));
+scene.add(etoiles);
+
+const POS_SOLEIL = new THREE.Vector3(390, 165, -470);
+const soleil = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: haloTexture, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
+}));
+soleil.position.copy(POS_SOLEIL);
+soleil.scale.set(470, 470, 1);
+scene.add(soleil);
+
+const centreScene = new THREE.Vector3(0, 0, -160);
+const lumSoleil = new THREE.DirectionalLight(0xfff0dc, 2.15);
+lumSoleil.position.copy(POS_SOLEIL);
+lumSoleil.target.position.copy(centreScene);
+scene.add(lumSoleil, lumSoleil.target);
+const lumCamera = new THREE.DirectionalLight(0x9fc4ff, 0.95);
+lumCamera.position.set(-95, 70, 240);
+lumCamera.target.position.copy(centreScene);
+scene.add(lumCamera, lumCamera.target);
+scene.add(new THREE.AmbientLight(0x9fb4d8, 0.85));
+
+const POS_PLANETE = new THREE.Vector3(-96, 30, -268);
+const R_PLANETE = 36;
+const planete = new THREE.Mesh(
+  new THREE.SphereGeometry(R_PLANETE, 48, 32),
+  new THREE.MeshStandardMaterial({ color: 0x4d7fb8, roughness: 0.78, metalness: 0.12, emissive: 0x101f38, emissiveIntensity: 0.55 })
+);
+planete.position.copy(POS_PLANETE);
+planete.rotation.z = 0.24;
+scene.add(planete);
+const bande = new THREE.Mesh(
+  new THREE.TorusGeometry(R_PLANETE * 1.02, 3.2, 8, 64),
+  new THREE.MeshStandardMaterial({ color: 0x8fb8d8, roughness: 0.9, metalness: 0.05 })
+);
+bande.position.copy(POS_PLANETE);
+bande.rotation.copy(planete.rotation);
+scene.add(bande);
+const anneau = new THREE.Mesh(
+  new THREE.RingGeometry(R_PLANETE * 1.55, R_PLANETE * 2.5, 128),
+  new THREE.MeshStandardMaterial({
+    color: 0xd9c8ff, roughness: 0.6, metalness: 0.2, side: THREE.DoubleSide,
+    transparent: true, opacity: 0.42
+  })
+);
+anneau.position.copy(POS_PLANETE);
+anneau.rotation.set(Math.PI / 2 - 0.34, 0, 0.24);
+scene.add(anneau);
+const planeteGroup = new THREE.Group();
+scene.add(planeteGroup);
+
+const POS_STATION = new THREE.Vector3(104, -14, -196);
+const station = new THREE.Group();
+station.position.copy(POS_STATION);
+const metal = new THREE.MeshStandardMaterial({ color: 0xaebbd4, roughness: 0.32, metalness: 0.85 });
+const anneauStation = new THREE.Mesh(new THREE.TorusGeometry(20, 1.7, 14, 64), metal);
+station.add(anneauStation);
+station.add(new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 26, 20), metal));
+const moyeu = new THREE.Mesh(new THREE.SphereGeometry(5.4, 24, 16), metal);
+station.add(moyeu);
+for (let i = 0; i < 4; i++) {
+  const branche = new THREE.Mesh(new THREE.BoxGeometry(19, 1.1, 2.4), metal);
+  branche.position.set(Math.cos(i * Math.PI / 2) * 10, 0, Math.sin(i * Math.PI / 2) * 10);
+  branche.rotation.y = -i * Math.PI / 2;
+  station.add(branche);
+}
+const panneauMat = new THREE.MeshStandardMaterial({ color: 0x1d3358, roughness: 0.45, metalness: 0.55, emissive: 0x0a1c3a, emissiveIntensity: 0.7 });
+for (const s of [-1, 1]) {
+  const panneau = new THREE.Mesh(new THREE.BoxGeometry(26, 0.7, 9), panneauMat);
+  panneau.position.set(s * 30, -3, 0);
+  station.add(panneau);
+}
+const clignotants = [];
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  const ampoule = new THREE.Mesh(
+    new THREE.SphereGeometry(0.85, 10, 8),
+    new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xff4b6a : (i % 3 === 1 ? 0x6dff9c : 0xfff2b0) })
+  );
+  ampoule.position.set(Math.cos(a) * 20, (i % 2 ? 2.1 : -2.1), Math.sin(a) * 20);
+  ampoule.userData.phase = Math.random() * Math.PI * 2;
+  ampoule.userData.vitesse = 1.6 + Math.random() * 2.6;
+  clignotants.push(ampoule);
+  station.add(ampoule);
+}
+station.rotation.set(0.28, 0, 0.12);
+scene.add(station);
+
+const DEPART = new THREE.Vector3(0, 0, 60);
+const CHEMIN = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0, 0, 60),
+  new THREE.Vector3(34, 12, -18),
+  new THREE.Vector3(78, -16, -96),
+  new THREE.Vector3(28, 22, -168),
+  new THREE.Vector3(-74, 40, -190),
+  new THREE.Vector3(-128, 18, -250),
+  new THREE.Vector3(-40, -34, -318),
+  new THREE.Vector3(74, 14, -330),
+  new THREE.Vector3(160, 6, -246),
+  new THREE.Vector3(152, -26, -150),
+  new THREE.Vector3(70, 8, -110),
+  new THREE.Vector3(12, -14, -22)
+], true, 'catmullrom', 0.45);
+
+function positionAsteroide(i) {
+  for (let essai = 0; essai < 40; essai++) {
+    let p;
+    if (i % 5 < 3) {
+      p = CHEMIN.getPointAt(Math.random()).clone();
+      p.add(new THREE.Vector3((Math.random() - 0.5) * 74, (Math.random() - 0.5) * 58, (Math.random() - 0.5) * 70));
+    } else {
+      p = new THREE.Vector3((Math.random() - 0.5) * 620, (Math.random() - 0.5) * 340, -40 - Math.random() * 360);
+    }
+    p.z = Math.max(-400, Math.min(-40, p.z));
+    if (p.distanceTo(DEPART) < 30) continue;
+    if (p.distanceTo(POS_PLANETE) < 108) continue;
+    if (p.distanceTo(POS_STATION) < 46) continue;
+    return p;
+  }
+  return new THREE.Vector3((Math.random() - 0.5) * 300, (Math.random() - 0.5) * 180, -60 - Math.random() * 200);
+}
+
+const FORMES = [];
+for (let v = 0; v < 12; v++) {
+  const g = new THREE.IcosahedronGeometry(1, 1);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const k = 0.62 + Math.random() * 0.78;
+    pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * (0.6 + Math.random() * 0.8), pos.getZ(i) * (0.65 + Math.random() * 0.8));
+  }
+  g.computeVertexNormals();
+  FORMES.push(g);
+}
+const asteroïdes = [];
+for (let i = 0; i < 200; i++) {
+  const rayon = 1.6 + Math.random() * 6.2;
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xc3c8d2, roughness: 0.85, metalness: 0.16, flatShading: true
+  });
+  const bloc = new THREE.Mesh(FORMES[i % FORMES.length], mat);
+  bloc.position.copy(positionAsteroide(i));
+  bloc.scale.set(rayon * (0.75 + Math.random() * 0.55), rayon * (0.75 + Math.random() * 0.5), rayon * (0.75 + Math.random() * 0.55));
+  bloc.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
+  bloc.userData.rayon = Math.max(bloc.scale.x, bloc.scale.y, bloc.scale.z);
+  bloc.userData.omega = new THREE.Vector3((Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.4);
+  bloc.userData.frole = false;
+  bloc.userData.clignote = 0;
+  bloc.userData.recharge = 0;
+  asteroïdes.push(bloc);
+  scene.add(bloc);
+}
+
+const vaisseau = new THREE.Group();
+const coqueMat = new THREE.MeshStandardMaterial({ color: 0xb6c2d4, roughness: 0.34, metalness: 0.8 });
+const accentMat = new THREE.MeshStandardMaterial({ color: 0x2f4a72, roughness: 0.4, metalness: 0.6, emissive: 0x0d2038, emissiveIntensity: 0.8 });
+const coque = new THREE.Mesh(new THREE.CapsuleGeometry(1.7, 6.4, 8, 18), coqueMat);
+coque.rotation.x = Math.PI / 2;
+vaisseau.add(coque);
+const nez = new THREE.Mesh(new THREE.ConeGeometry(1.7, 4.2, 20), coqueMat);
+nez.rotation.x = -Math.PI / 2;
+nez.position.z = -6.4;
+vaisseau.add(nez);
+const verriere = new THREE.Mesh(new THREE.SphereGeometry(1.05, 18, 12),
+  new THREE.MeshStandardMaterial({ color: 0x8fd8ff, roughness: 0.15, metalness: 0.3, emissive: 0x4fb8ff, emissiveIntensity: 1.4 }));
+verriere.position.set(0, 0.9, -3.2);
+verriere.scale.set(1, 0.62, 1.25);
+vaisseau.add(verriere);
+for (const s of [-1, 1]) {
+  const aile = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.38, 3.2), accentMat);
+  aile.position.set(s * 4.9, -0.2, 1.1);
+  aile.rotation.z = -s * 0.16;
+  aile.rotation.y = s * 0.22;
+  vaisseau.add(aile);
+  const derive = new THREE.Mesh(new THREE.BoxGeometry(0.34, 2.6, 2.2), accentMat);
+  derive.position.set(s * 8.1, 1.1, 2.1);
+  vaisseau.add(derive);
+  const nacelle = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, 5.2, 18), coqueMat);
+  nacelle.rotation.x = Math.PI / 2;
+  nacelle.position.set(s * 2.9, -0.5, 4.2);
+  vaisseau.add(nacelle);
+}
+const reacteurs = [];
+const flammeMat = new THREE.MeshBasicMaterial({ color: 0x7fe6ff });
+const haloMatReacteur = new THREE.SpriteMaterial({
+  map: haloTexture, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, color: 0x74d9ff
+});
+for (const s of [-1, 1]) {
+  const flamme = new THREE.Mesh(new THREE.CircleGeometry(1.15, 20), flammeMat);
+  flamme.position.set(s * 2.9, -0.5, 6.9);
+  flamme.rotation.y = Math.PI;
+  vaisseau.add(flamme);
+  const halo = new THREE.Sprite(haloMatReacteur.clone());
+  halo.position.set(s * 2.9, -0.5, 7.9);
+  halo.scale.set(9, 9, 1);
+  vaisseau.add(halo);
+  reacteurs.push({ flamme, halo });
+}
+vaisseau.position.copy(DEPART);
+scene.add(vaisseau);
+
+const N_PART = 1100;
+const partPos = new Float32Array(N_PART * 3);
+const partCol = new Float32Array(N_PART * 3);
+const partGeo = new THREE.BufferGeometry();
+partGeo.setAttribute('position', new THREE.BufferAttribute(partPos, 3));
+partGeo.setAttribute('color', new THREE.BufferAttribute(partCol, 3));
+const particules = new THREE.Points(partGeo, new THREE.PointsMaterial({
+  size: 2.6, map: pointTexture, transparent: true, depthWrite: false,
+  blending: THREE.AdditiveBlending, vertexColors: true, opacity: 1
+}));
+particules.frustumCulled = false;
+scene.add(particules);
+const poussieres = [];
+for (let i = 0; i < N_PART; i++) poussieres.push({ vie: 0, max: 1, vel: new THREE.Vector3(), i });
+let curseurParticule = 0;
+
+const touche = {};
+window.addEventListener('keydown', e => {
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'].includes(e.code)) e.preventDefault();
+  touche[e.code] = true;
+});
+window.addEventListener('keyup', e => { touche[e.code] = false; });
+
+const vitesseAngulaire = { tangage: 0, lacet: 0 };
+let vitesse = 0;
+let gas = 0;
+let collisions = 0;
+let froles = 0;
+let secousse = 0;
+const avant = new THREE.Vector3();
+const cibleCam = new THREE.Vector3(0, 4.5, 15);
+const posCam = DEPART.clone().add(cibleCam);
+const cibleRegard = DEPART.clone();
+const regard = DEPART.clone().add(new THREE.Vector3(0, 0, -20));
+camera.position.copy(posCam);
+camera.lookAt(regard);
+const flashEl = document.getElementById('flash');
+const elVitesse = document.getElementById('vitesse');
+const elDist = document.getElementById('dist');
+const elFroles = document.getElementById('froles');
+const elColl = document.getElementById('coll');
+if (DEMO) document.getElementById('demo').style.display = 'block';
+
+const teinteCollision = new THREE.Color(0xff3535);
+const teinteBase = new THREE.Color(0xc3c8d2);
+const horloge = new THREE.Clock();
+let tempsDemo = 0;
+let temps = 0;
+const tmp = new THREE.Vector3();
+const posDemo = new THREE.Vector3();
+const precedentDemo = DEPART.clone();
+const interet = new THREE.Vector3();
+
+let emis = 0;
+function emettreFumee(dt, puissance) {
+  emis += puissance * 34 * dt;
+  const nombre = Math.floor(emis);
+  emis -= nombre;
+  for (let n = 0; n < nombre; n++) {
+    let p = null;
+    for (let k = 0; k < poussieres.length; k++) {
+      const c = poussieres[(curseurParticule + k) % poussieres.length];
+      if (c.vie <= 0) { p = c; curseurParticule = (curseurParticule + k + 1) % poussieres.length; break; }
+    }
+    if (!p) return;
+    const s = Math.random() < 0.5 ? -1 : 1;
+    tmp.set(s * 2.9, -0.5, 7.6);
+    vaisseau.localToWorld(tmp);
+    partPos[p.i * 3] = tmp.x + (Math.random() - 0.5) * 1.4;
+    partPos[p.i * 3 + 1] = tmp.y + (Math.random() - 0.5) * 1.4;
+    partPos[p.i * 3 + 2] = tmp.z + (Math.random() - 0.5) * 1.4;
+    tmp.copy(avant).multiplyScalar(-(16 + Math.random() * 26) * (0.4 + puissance));
+    tmp.x += (Math.random() - 0.5) * 7;
+    tmp.y += (Math.random() - 0.5) * 7;
+    tmp.z += (Math.random() - 0.5) * 7;
+    p.vel.copy(tmp);
+    p.max = 0.55 + Math.random() * 0.9;
+    p.vie = p.max;
+  }
+}
+
+function majParticules(dt) {
+  for (const p of poussieres) {
+    if (p.vie <= 0) { partCol[p.i * 3] = partCol[p.i * 3 + 1] = partCol[p.i * 3 + 2] = 0; continue; }
+    p.vie -= dt;
+    const t = Math.max(0, p.vie / p.max);
+    p.vel.multiplyScalar(1 - 1.1 * dt);
+    const idx = p.i * 3;
+    partPos[idx] += p.vel.x * dt;
+    partPos[idx + 1] += p.vel.y * dt;
+    partPos[idx + 2] += p.vel.z * dt;
+    partCol[idx] = 0.35 * t * t;
+    partCol[idx + 1] = 0.72 * t;
+    partCol[idx + 2] = 1.0 * t;
+  }
+  partGeo.attributes.position.needsUpdate = true;
+  partGeo.attributes.color.needsUpdate = true;
+}
+
+function gererCollisions() {
+  vaisseau.getWorldPosition(tmp);
+  for (const a of asteroïdes) {
+    const d = tmp.distanceTo(a.position) - a.userData.rayon;
+    if (a.userData.recharge > 0) a.userData.recharge -= 0.016;
+    if (a.userData.clignote > 0) {
+      a.userData.clignote -= 0.016;
+      const rouge = Math.sin(a.userData.clignote * 22) > 0;
+      a.material.color.copy(rouge ? teinteCollision : teinteBase);
+      a.material.emissive.setHex(rouge ? 0xaa0000 : 0x000000);
+      if (a.userData.clignote <= 0) {
+        a.material.color.copy(teinteBase);
+        a.material.emissive.setHex(0x000000);
+      }
+    }
+    if (d < 4.2 && a.userData.recharge <= 0) {
+      collisions += 1;
+      a.userData.clignote = 1.7;
+      a.userData.recharge = 2.6;
+      a.userData.frole = true;
+      vitesse *= 0.35;
+      secousse = 1;
+      flashEl.classList.add('on');
+      setTimeout(() => flashEl.classList.remove('on'), 220);
+      tmp.copy(a.position).sub(vaisseau.position).normalize().multiplyScalar(-9);
+      vaisseau.position.add(tmp);
+    } else if (d < 15 && !a.userData.frole) {
+      a.userData.frole = true;
+      froles += 1;
+    } else if (d > 34) {
+      a.userData.frole = false;
+    }
+  }
+}
+
+function cameraPoursuite(dt) {
+  vaisseau.getWorldDirection(avant);
+  cibleRegard.copy(vaisseau.position).addScaledVector(avant, 22);
+  posCam.lerp(tmp.copy(vaisseau.position).add(cibleCam), 1 - Math.pow(0.0025, dt));
+  regard.lerp(cibleRegard, 1 - Math.pow(0.004, dt));
+  camera.position.copy(posCam);
+  camera.up.set(0, 1, 0);
+  camera.lookAt(regard);
+}
+
+function boucle() {
+  const dt = Math.min(0.05, horloge.getDelta());
+  temps += dt;
+  nebulaUniforms.uTime.value = temps;
+
+  planete.rotation.y += 0.045 * dt;
+  bande.rotation.y = planete.rotation.y;
+  anneau.rotation.z += 0.02 * dt;
+  station.rotation.y += 0.18 * dt;
+  anneauStation.rotation.z += 0.32 * dt;
+  for (const a of clignotants) {
+    const v = Math.sin(temps * a.userData.vitesse + a.userData.phase);
+    a.visible = v > -0.25;
+    a.material.opacity = 1;
+  }
+  for (const a of asteroïdes) {
+    a.rotation.x += a.userData.omega.x * dt;
+    a.rotation.y += a.userData.omega.y * dt;
+    a.rotation.z += a.userData.omega.z * dt;
+  }
+
+  let puissance = 0;
+  if (DEMO) {
+    tempsDemo = (tempsDemo + dt) % 20;
+    const u = tempsDemo / 20;
+    CHEMIN.getPointAt(u, posDemo);
+    const tangente = CHEMIN.getTangentAt(u);
+    vaisseau.position.copy(posDemo);
+    vaisseau.up.copy(POS_PLANETE).sub(posDemo).normalize();
+    vaisseau.lookAt(tmp.copy(posDemo).add(tangente));
+    vitesse = precedentDemo.distanceTo(posDemo) / dt;
+    precedentDemo.copy(posDemo);
+    puissance = 0.55 + 0.35 * Math.sin(u * Math.PI * 4);
+  } else {
+    const haut = (touche.KeyZ || touche.KeyW || touche.ArrowUp) ? 1 : 0;
+    const bas = (touche.KeyS || touche.ArrowDown) ? 1 : 0;
+    const gauche = (touche.KeyQ || touche.KeyA || touche.ArrowLeft) ? 1 : 0;
+    const droite = (touche.KeyD || touche.ArrowRight) ? 1 : 0;
+    vitesseAngulaire.tangage += ((haut - bas) * 1.15 - vitesseAngulaire.tangage) * Math.min(1, dt * 7);
+    vitesseAngulaire.lacet += ((droite - gauche) * 1.15 - vitesseAngulaire.lacet) * Math.min(1, dt * 7);
+    vaisseau.rotateX(vitesseAngulaire.tangage * dt);
+    vaisseau.rotateY(vitesseAngulaire.lacet * dt);
+    vaisseau.rotateZ(vitesseAngulaire.lacet * dt * 0.35);
+    gas = (touche.Space) ? 1 : 0;
+    const frein = (touche.ShiftLeft || touche.ShiftRight) ? 1 : 0;
+    vitesse += gas * 46 * dt - frein * 62 * dt;
+    vitesse -= vitesse * 0.22 * dt;
+    vitesse = Math.max(0, Math.min(125, vitesse));
+    puissance = gas;
+    vaisseau.getWorldDirection(avant);
+    vaisseau.position.addScaledVector(avant, vitesse * dt);
+    vaisseau.position.x = Math.max(-430, Math.min(430, vaisseau.position.x));
+    vaisseau.position.y = Math.max(-320, Math.min(320, vaisseau.position.y));
+    vaisseau.position.z = Math.max(-540, Math.min(300, vaisseau.position.z));
+  }
+
+  vaisseau.getWorldDirection(avant);
+  for (const r of reacteurs) {
+    const f = 0.35 + puissance * (0.65 + 0.3 * Math.sin(temps * 18));
+    r.flamme.scale.set(f * 1.25, f * 1.25, 1);
+    r.flamme.material.color.setRGB(0.35 + 0.5 * f, 0.72 * f + 0.25, 1);
+    r.halo.scale.set(6 + 10 * f, 6 + 10 * f, 1);
+    r.halo.material.opacity = 0.35 + 0.55 * f;
+  }
+  if (puissance > 0.05) emettreFumee(dt, puissance);
+  majParticules(dt);
+  gererCollisions();
+  cameraPoursuite(dt);
+
+  interet.copy(vaisseau.position).sub(POS_STATION);
+  elVitesse.textContent = vitesse.toFixed(0) + ' u/s';
+  elDist.textContent = Math.round(interet.length()) + ' u';
+  elFroles.textContent = froles;
+  elColl.textContent = collisions;
+  elColl.classList.toggle('alert', collisions > 0);
+  if (secousse > 0) {
+    secousse -= dt * 3;
+    camera.position.x += (Math.random() - 0.5) * secousse * 1.4;
+    camera.position.y += (Math.random() - 0.5) * secousse * 1.4;
+  }
+  renderer.render(scene, camera);
+}
+
+function boucleGenerale() {
+  boucle();
+  requestAnimationFrame(boucleGenerale);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+boucleGenerale();
+</script>
+</body>
+</html>

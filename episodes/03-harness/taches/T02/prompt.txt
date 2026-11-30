@@ -1,0 +1,2 @@
+parse_duree (labkit/duree.py) ne comprend que les minutes (« 90m »). Elle doit accepter les heures, minutes et secondes combinées : « 2h », « 1h30m », « 45s », « 1h5m10s », « 90m ». Chaque unité apparaît au plus une fois, dans l'ordre h, m, s, avec un nombre entier devant. Les espaces au début et à la fin sont ignorés. Elle renvoie un nombre entier de secondes. Toute autre entrée lève ValueError, par exemple : chaîne vide, « abc », « 10 », « 10x », « m », « 1m1h », « 1h1h », « 1.5h ».
+Les tests existants doivent continuer à passer : python3 -m unittest discover -s tests.

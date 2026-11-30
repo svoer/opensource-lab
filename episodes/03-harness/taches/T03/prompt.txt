@@ -1,0 +1,2 @@
+mediane (labkit/stats.py) donne un résultat faux quand il y a un nombre pair de valeurs : mediane([1, 2, 3, 4]) doit valoir 2.5. Corrige-la : nombre pair de valeurs → moyenne des deux valeurs du milieu (une fois triées) ; nombre impair → la valeur du milieu ; liste vide → ValueError. La liste reçue ne doit pas être modifiée. Fais pareil pour moyenne : une liste vide doit lever ValueError (et non ZeroDivisionError).
+Les tests existants doivent continuer à passer : python3 -m unittest discover -s tests.

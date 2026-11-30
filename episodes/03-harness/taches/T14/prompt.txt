@@ -1,0 +1,2 @@
+carte_html (labkit/html.py) insère le nom du modèle tel quel dans le HTML : un nom comme « <script>alert(1)</script> » s'exécuterait dans la page. Corrige-la : toute valeur insérée dans la carte (le modèle, la mémoire et le texte de la vitesse) est échappée, guillemets compris : & < > " et ' deviennent des entités HTML. Le reste de la carte (balises, classe, format « 42,0 tok/s », « Go ») ne change pas.
+Les tests existants doivent continuer à passer : python3 -m unittest discover -s tests.

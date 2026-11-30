@@ -1,0 +1,2 @@
+Ajoute dans labkit/dates.py une fonction jours_ouvres(debut, fin, feries=()) qui compte les jours du lundi au vendredi entre debut et fin, les deux inclus (debut et fin sont des datetime.date). Les dates présentes dans feries (n'importe quel itérable de datetime.date, une liste comme un générateur) ne comptent pas ; un férié qui tombe un samedi ou un dimanche ne retire rien de plus, et un férié donné deux fois ne compte qu'une fois. Si debut est après fin, elle lève ValueError.
+Les tests existants doivent continuer à passer : python3 -m unittest discover -s tests.

@@ -1,0 +1,2 @@
+La commande « python3 -m labkit resume fichier.csv » (labkit/__main__.py) trie toujours par nom de modèle. Ajoute deux options : --tri, qui accepte modele, vitesse ou memoire (modele par défaut), et --desc, qui inverse l'ordre. Avec une autre valeur pour --tri, la commande doit s'arrêter avec le code de sortie 2 et un message sur la sortie d'erreur. Le format de chaque ligne affichée ne change pas.
+Les tests existants doivent continuer à passer : python3 -m unittest discover -s tests.
