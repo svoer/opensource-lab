@@ -1,0 +1,40 @@
+  ...
+# Subtest: vitesse manquante ou non numérique
+ok 7 - vitesse manquante ou non numérique
+  ---
+  duration_ms: 0.175626
+  type: 'test'
+  ...
+# Subtest: mémoire manquante ou non numérique
+ok 8 - mémoire manquante ou non numérique
+  ---
+  duration_ms: 0.133149
+  type: 'test'
+  ...
+# Subtest: aucune donnée reçue
+ok 9 - aucune donnée reçue
+  ---
+  duration_ms: 0.588468
+  type: 'test'
+  ...
+# Subtest: tri décroissant par défaut, égalités par nom
+ok 10 - tri décroissant par défaut, égalités par nom
+  ---
+  duration_ms: 7.148644
+  type: 'test'
+  ...
+# Subtest: ne modifie pas la liste d'origine
+ok 11 - ne modifie pas la liste d'origine
+  ---
+  duration_ms: 0.142861
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.232656

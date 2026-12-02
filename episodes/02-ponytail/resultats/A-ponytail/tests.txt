@@ -1,0 +1,40 @@
+  ...
+# Subtest: mémoire et note
+ok 3 - mémoire et note
+  ---
+  duration_ms: 0.226194
+  type: 'test'
+  ...
+# Subtest: le podium a les 3 plus rapides, du plus rapide au moins rapide
+ok 4 - le podium a les 3 plus rapides, du plus rapide au moins rapide
+  ---
+  duration_ms: 13.043234
+  type: 'test'
+  ...
+# Subtest: le podium échappe le nom et laisse la liste intacte
+ok 5 - le podium échappe le nom et laisse la liste intacte
+  ---
+  duration_ms: 0.218306
+  type: 'test'
+  ...
+# Subtest: tri décroissant par défaut, égalités par nom
+ok 6 - tri décroissant par défaut, égalités par nom
+  ---
+  duration_ms: 7.073293
+  type: 'test'
+  ...
+# Subtest: ne modifie pas la liste d'origine
+ok 7 - ne modifie pas la liste d'origine
+  ---
+  duration_ms: 0.141773
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.167132

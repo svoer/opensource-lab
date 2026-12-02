@@ -1,0 +1,40 @@
+  ...
+# Subtest: appel sans arguments : refus propre, pas d'exception
+ok 14 - appel sans arguments : refus propre, pas d'exception
+  ---
+  duration_ms: 0.28209
+  type: 'test'
+  ...
+# Subtest: seuls nom, vitesse et mémoire ressortent de la validation
+ok 15 - seuls nom, vitesse et mémoire ressortent de la validation
+  ---
+  duration_ms: 0.189915
+  type: 'test'
+  ...
+# Subtest: décimales simples acceptées
+ok 16 - décimales simples acceptées
+  ---
+  duration_ms: 0.094617
+  type: 'test'
+  ...
+# Subtest: tri décroissant par défaut, égalités par nom
+ok 17 - tri décroissant par défaut, égalités par nom
+  ---
+  duration_ms: 7.456902
+  type: 'test'
+  ...
+# Subtest: ne modifie pas la liste d'origine
+ok 18 - ne modifie pas la liste d'origine
+  ---
+  duration_ms: 0.144152
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.863825

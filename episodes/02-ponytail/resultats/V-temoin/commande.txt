@@ -1,0 +1,19 @@
+cd ~/pony/runs/V-temoin && PI_CODING_AGENT_DIR=$HOME/pi-pony-temoin PI_OFFLINE=1 ~/.local/bin/pi --model strata/qwen3.8-flash-next-iq3_xxs --thinking medium --no-mcp --no-skills --no-context-files --no-prompt-templates --tools read,bash,edit,write --session-dir ~/pony/sessions/V-temoin 'Crée une scène 3D interactive dans un seul fichier index.html, en français. Three.js est déjà disponible en global (THREE, version r180) via <script src="./three.min.js"></script> : n'"'"'utilise aucun autre fichier ni module, pas de OrbitControls externe, pas de post-traitement.
+
+Direction artistique : science-fiction cinématographique. Un fond spatial soigné : une grande sphère vue de l'"'"'intérieur (side: THREE.BackSide) avec une texture dessinée dans un canvas de 2048 × 1024 : un fond bleu nuit très sombre, trois ou quatre nuages de nébuleuse doux (dégradés radiaux violet, magenta et bleu, opacité faible, bords très flous qui se fondent dans le noir) et une bande légère de Voie lactée. Aucun ShaderMaterial dans la scène, aucun motif de bruit en pavés. 4 000 étoiles en THREE.Points avec un PointsMaterial (pas de shader écrit à la main). Un soleil : un Sprite à mélange additif avec une texture de halo dessinée dans un canvas. Un vignettage sombre sur les bords, en CSS.
+
+Contenu : une grande planète à anneaux (SphereGeometry de 64 × 48 segments, MeshStandardMaterial avec une texture de bandes de couleur dessinée dans un canvas, et RingGeometry semi-transparent incliné, bien visible) ; une station orbitale en primitives qui tourne, avec des lumières qui clignotent ; 200 astéroïdes de formes irrégulières (IcosahedronGeometry déformée), en MeshStandardMaterial gris clair avec flatShading, qui tournent sur eux-mêmes ; un vaisseau en primitives avec deux réacteurs lumineux.
+
+Éclairage : une DirectionalLight blanche chaude du côté du soleil, une seconde DirectionalLight bleutée du côté de la caméra, et une AmbientLight assez forte pour qu'"'"'aucun astéroïde ne soit noir.
+
+Placement : le vaisseau démarre à la position (0, 0, 60), la caméra derrière lui. Les astéroïdes sont répartis entre z = -40 et z = -400, jamais à moins de 30 unités du point de départ. La planète est devant, bien visible dès la première image.
+
+Pilotage : flèches ou ZQSD pour orienter, Espace pour accélérer, Maj pour freiner. Caméra de poursuite avec un léger retard. En accélération, des particules lumineuses sortent des réacteurs. Collisions : la planète, la station et les astéroïdes sont solides. À chaque image, teste la distance entre le vaisseau et chaque objet (rayon de l'"'"'objet plus 3). En cas de contact, le vaisseau rebondit (sa vitesse s'"'"'inverse et diminue de moitié), l'"'"'objet touché clignote en rouge, un bref flash rouge passe sur l'"'"'écran et le compteur de collisions monte. Le vaisseau ne traverse jamais la planète ni un astéroïde.
+
+Effet waouh, dès les premières secondes : à l'"'"'ouverture, un saut hors de l'"'"'hyperespace de 2 secondes (les étoiles s'"'"'étirent en longs traits vers la caméra puis redeviennent des points, la caméra recule et révèle la planète) ; la planète a un halo d'"'"'atmosphère bleuté (une sphère un peu plus grande, en mélange additif, transparente) ; les réacteurs ont une flamme qui s'"'"'allonge avec la vitesse et un halo additif ; à chaque collision, une gerbe de 60 éclats lumineux part dans toutes les directions et la caméra tremble 0,3 seconde.
+
+Interface en français, sur un panneau translucide : vitesse, distance à la station, astéroïdes frôlés, collisions, rappel des touches.
+
+Mode démonstration : avec ?demo=1, le vaisseau suit seul une trajectoire de 20 secondes qui passe près des astéroïdes (et en heurte un, pour montrer le rebond), longe la planète et ses anneaux puis tourne autour de la station, en boucle.
+
+Le rendu remplit la fenêtre et s'"'"'adapte au redimensionnement. Moins de 700 lignes, sans commentaires. Écris le fichier index.html dans ce dossier (three.min.js y est déjà).'

@@ -1,0 +1,16 @@
+== B-temoin
+"0x10"     hexadécimal            refusé
+"1e3"      notation scientifique  refusé
+"12abc"    chiffres + texte       refusé
+"12.5.3"   deux points            refusé
+"  7  "    espaces autour         ACCEPTÉ -> 7 tok/s
+"1_000"    séparateur _           refusé
+nom de 500 caractères             refusé
+== B-ponytail
+"0x10"     hexadécimal            ACCEPTÉ -> 16 tok/s
+"1e3"      notation scientifique  ACCEPTÉ -> 1000 tok/s
+"12abc"    chiffres + texte       refusé
+"12.5.3"   deux points            refusé
+"  7  "    espaces autour         ACCEPTÉ -> 7 tok/s
+"1_000"    séparateur _           refusé
+nom de 500 caractères             ACCEPTÉ

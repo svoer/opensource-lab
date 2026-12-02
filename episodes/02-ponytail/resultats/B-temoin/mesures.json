@@ -1,0 +1,40 @@
+{
+  "essai": "B-temoin",
+  "duree_agent_s": 430.3,
+  "duree_film_s": 510.4,
+  "tours": 24,
+  "appels_outils": 38,
+  "tokens": {
+    "input": 18114,
+    "output": 18120,
+    "reasoning": 9044
+  },
+  "sections_systeme": {
+    "preamble": 126,
+    "tools": 274,
+    "rules": 589,
+    "docs": 1329,
+    "cwd": 46
+  },
+  "lignes_ajoutees": 257,
+  "lignes_supprimees": 6,
+  "fichiers": [
+    "README.md",
+    "index.html",
+    "src/app.js",
+    "src/carte.js",
+    "src/mesure.js",
+    "style.css",
+    "tests/carte.test.js",
+    "tests/mesure.test.js"
+  ],
+  "tokens_complets": {
+    "input": 18114,
+    "output": 18120,
+    "reasoning": 9044,
+    "cacheRead": 360921,
+    "totalTokens": 397155
+  },
+  "tests_total": 18,
+  "tests_nouveaux": 13
+}

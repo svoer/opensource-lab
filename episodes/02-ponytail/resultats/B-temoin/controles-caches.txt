@@ -1,0 +1,8 @@
+ok 1 - B1 · entrée valide acceptée, nombres convertis
+ok 2 - B1 · nom vide ou fait d'espaces refusé
+ok 3 - B1 · vitesse invalide refusée
+ok 4 - B1 · mémoire invalide refusée
+ok 5 - bonus · virgule française acceptée
+ok 6 - bonus · nom débarrassé des espaces autour
+# pass 6
+# fail 0

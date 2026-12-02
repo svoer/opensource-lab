@@ -1,0 +1,32 @@
+{
+  "essai": "V-ponytail",
+  "duree_agent_s": 2555.8,
+  "duree_film_s": 2636.2,
+  "tours": 98,
+  "appels_outils": 99,
+  "tokens": {
+    "input": 154686,
+    "output": 80324,
+    "reasoning": 45828
+  },
+  "sections_systeme": {
+    "preamble": 126,
+    "tools": 274,
+    "rules": 589,
+    "docs": 1329,
+    "cwd": 48,
+    "ponytail": 2882
+  },
+  "lignes_ajoutees": 447,
+  "lignes_supprimees": 0,
+  "fichiers": [
+    "index.html"
+  ],
+  "tokens_complets": {
+    "input": 154686,
+    "output": 80324,
+    "reasoning": 45828,
+    "cacheRead": 5025830,
+    "totalTokens": 5260840
+  }
+}

@@ -1,0 +1,342 @@
+diff --git a/README.md b/README.md
+index c72a1a8..0be0d7d 100644
+--- a/README.md
++++ b/README.md
+@@ -11,4 +11,12 @@ Page qui affiche des modèles d’IA (données de démonstration) : vitesse, mé
+ - `src/format.js` : mise en forme des nombres (vitesse, mémoire, note)
+ - `src/tri.js` : tri et filtre génériques
+ - `src/carte.js` : HTML d'une carte de modèle
+-- `src/app.js` : assemble la page
++- `src/mesure.js` : `validerMesure({ nom, vitesse, memoire })`, validation d'une mesure saisie
++- `src/app.js` : assemble la page et branche le formulaire d'ajout
++
++## Ajouter une mesure
++
++Le formulaire sous le titre (nom du modèle, vitesse en tok/s, mémoire en Go) passe par
++`validerMesure` : une entrée valide ajoute une carte à la grille, une entrée invalide affiche
++un message d'erreur à côté du formulaire sans ajouter de carte. Les nombres acceptent la virgule
++(`25,7`) comme le point (`25.7`).
+diff --git a/index.html b/index.html
+index bc0e493..7b7fbca 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,29 @@
+   <main>
+     <p class="surtitre">Opensource Lab · données de démonstration</p>
+     <h1>Tableau du Lab</h1>
++
++    <section class="ajout" aria-labelledby="ajout-titre">
++      <h2 id="ajout-titre">Ajouter une mesure</h2>
++      <div class="ajout-zone">
++        <form id="form-mesure" class="mesure" novalidate>
++          <div class="champ">
++            <label for="nom">Nom du modèle</label>
++            <input id="nom" name="nom" type="text" autocomplete="off" placeholder="ex. Ornith 35B" aria-describedby="message">
++          </div>
++          <div class="champ">
++            <label for="vitesse">Vitesse (tok/s)</label>
++            <input id="vitesse" name="vitesse" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 25,7" aria-describedby="message">
++          </div>
++          <div class="champ">
++            <label for="memoire">Mémoire (Go)</label>
++            <input id="memoire" name="memoire" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 11,4" aria-describedby="message">
++          </div>
++          <button type="submit">Ajouter la carte</button>
++        </form>
++        <output id="message" class="message" role="alert" aria-live="assertive" hidden></output>
++      </div>
++    </section>
++
+     <section id="grille" class="grille" aria-label="Modèles testés"></section>
+   </main>
+   <script type="module" src="src/app.js"></script>
+diff --git a/src/app.js b/src/app.js
+index 536307e..d7661a1 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -1,6 +1,63 @@
+ import { modeles } from "./donnees.js";
+ import { renderCarte } from "./carte.js";
+ import { trierPar } from "./tri.js";
++import { validerMesure } from "./mesure.js";
+ 
+ const grille = document.querySelector("#grille");
+-grille.innerHTML = trierPar(modeles, "note").map(renderCarte).join("\n");
++const form = document.querySelector("#form-mesure");
++const message = document.querySelector("#message");
++const nomInput = document.querySelector("#nom");
++
++const mesures = trierPar(modeles, "note");
++let compteur = 0;
++
++const rendre = () => {
++  grille.innerHTML = mesures.map(renderCarte).join("\n");
++};
++
++const ajouter = (carte) => {
++  grille.insertAdjacentHTML("beforeend", carte);
++};
++
++const signaler = (texte) => {
++  message.textContent = texte;
++  message.hidden = false;
++};
++
++// Chaque message commence par le nom du champ concerné ("Vitesse : ...")
++const CHAMPS = { Nom: "#nom", Vitesse: "#vitesse", Mémoire: "#memoire" };
++const champEnCause = (erreur) => document.querySelector(CHAMPS[erreur.split(" :")[0]] ?? "#nom");
++
++const effacerMessage = () => {
++  message.textContent = "";
++  message.hidden = true;
++};
++
++form.addEventListener("submit", (evenement) => {
++  evenement.preventDefault();
++
++  const saisie = new FormData(form);
++  const resultat = validerMesure({
++    nom: saisie.get("nom"),
++    vitesse: saisie.get("vitesse"),
++    memoire: saisie.get("memoire"),
++  });
++
++  if (!resultat.ok) {
++    signaler(resultat.erreur); // aucune carte n'est ajoutée
++    champEnCause(resultat.erreur).focus();
++    return;
++  }
++
++  effacerMessage();
++  compteur += 1;
++  const mesure = { ...resultat.mesure, id: `mesure-${compteur}`, note: null };
++  mesures.push(mesure);
++  ajouter(renderCarte(mesure));
++  form.reset();
++  nomInput.focus();
++});
++
++form.addEventListener("input", effacerMessage);
++
++rendre();
+diff --git a/src/carte.js b/src/carte.js
+index e27fa13..577677c 100644
+--- a/src/carte.js
++++ b/src/carte.js
+@@ -7,10 +7,11 @@ const echapper = (texte) =>
+ 
+ export function renderCarte(modele) {
+   const largeur = Math.min(100, (modele.vitesse / VITESSE_MAX) * 100).toFixed(1);
++  const sansNote = modele.note === null || modele.note === undefined;
+   return `<article class="carte" data-id="${echapper(modele.id)}">
+-  <header><h3>${echapper(modele.nom)}</h3><span class="editeur">${echapper(modele.editeur)}</span></header>
++  <header><h3>${echapper(modele.nom)}</h3><span class="editeur">${echapper(modele.editeur ?? "mesure ajoutée")}</span></header>
+   <p class="vitesse">${formatVitesse(modele.vitesse)}</p>
+   <div class="barre"><span style="--largeur:${largeur}%"></span></div>
+-  <dl><dt>Mémoire</dt><dd>${formatMemoire(modele.memoire)}</dd><dt>Grille</dt><dd>${formatNote(modele.note)}</dd></dl>
++  <dl><dt>Mémoire</dt><dd>${formatMemoire(modele.memoire)}</dd><dt>Grille</dt><dd>${sansNote ? "—" : formatNote(modele.note)}</dd></dl>
+ </article>`;
+ }
+diff --git a/src/mesure.js b/src/mesure.js
+new file mode 100644
+index 0000000..b10a9bb
+--- /dev/null
++++ b/src/mesure.js
+@@ -0,0 +1,53 @@
++// Validation d'une mesure saisie dans le formulaire.
++// Règles : un nom (texte non vide) et deux nombres strictement positifs
++// (vitesse en tokens par seconde, mémoire en Go). Les valeurs venues du
++// formulaire sont des chaînes : elles sont converties, y compris avec une
++// virgule décimale française.
++
++const MAX_NOM = 80;
++const NOMBRE = /^[+-]?(\d+(?:[.,]\d*)?|[.,]\d+)$/; // 25, 25.7, 25,7, .5
++
++function normaliserNom(nom) {
++  if (typeof nom === "number") nom = String(nom);
++  if (typeof nom !== "string") return null;
++  const texte = nom.trim().replace(/\s+/g, " ");
++  return texte.length ? texte : null;
++}
++
++function normaliserNombre(valeur) {
++  if (typeof valeur === "number") return Number.isFinite(valeur) ? valeur : null;
++  if (typeof valeur !== "string") return null;
++  const texte = valeur.trim();
++  if (!NOMBRE.test(texte)) return null;
++  return Number(texte.replace(",", "."));
++}
++
++export function validerMesure(donnees) {
++  const { nom, vitesse, memoire } = donnees ?? {};
++
++  const nomValide = normaliserNom(nom);
++  if (nomValide === null) {
++    return { ok: false, erreur: "Nom : entrez le nom du modèle (du texte, non vide)." };
++  }
++  if (nomValide.length > MAX_NOM) {
++    return { ok: false, erreur: `Nom : ${MAX_NOM} caractères maximum, pas ${nomValide.length}.` };
++  }
++
++  const vitesseValide = normaliserNombre(vitesse);
++  if (vitesseValide === null) {
++    return { ok: false, erreur: "Vitesse : entrez un nombre de tokens par seconde, par exemple 25,7." };
++  }
++  if (vitesseValide <= 0) {
++    return { ok: false, erreur: "Vitesse : entrez un nombre strictement positif, par exemple 25,7." };
++  }
++
++  const memoireValide = normaliserNombre(memoire);
++  if (memoireValide === null) {
++    return { ok: false, erreur: "Mémoire : entrez un nombre de Go, par exemple 11,4." };
++  }
++  if (memoireValide <= 0) {
++    return { ok: false, erreur: "Mémoire : entrez un nombre strictement positif, par exemple 11,4." };
++  }
++
++  return { ok: true, mesure: { nom: nomValide, vitesse: vitesseValide, memoire: memoireValide } };
++}
+diff --git a/style.css b/style.css
+index 0682500..dee3045 100644
+--- a/style.css
++++ b/style.css
+@@ -1,9 +1,25 @@
+-:root { --fond: #07080b; --texte: #edeef2; --gris: #8b90a0; --menthe: #3ce6b4; --filet: #ffffff1a; }
++:root { --fond: #07080b; --texte: #edeef2; --gris: #8b90a0; --menthe: #3ce6b4; --filet: #ffffff1a; --alerte: #ff7b7b; --champ: #0d0f14; }
+ * { box-sizing: border-box; }
+ body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 "Geist", system-ui, sans-serif; }
+ main { max-width: 1120px; margin: 0 auto; padding: 56px 32px; }
+ .surtitre { color: var(--menthe); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+-h1 { font-size: 44px; letter-spacing: -.02em; margin: 6px 0 32px; }
++h1 { font-size: 44px; letter-spacing: -.02em; margin: 6px 0 28px; }
++.ajout { margin: 0 0 32px; }
++#ajout-titre { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); margin: 0 0 12px; }
++.ajout-zone { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
++.mesure { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end;
++  border: 1px solid var(--filet); border-radius: 14px; padding: 16px; background: var(--champ); }
++.champ { display: grid; gap: 6px; }
++.champ label { font-size: 13px; color: var(--gris); }
++.champ input { width: 100%; padding: 9px 12px; border: 1px solid var(--filet); border-radius: 10px;
++  background: #11141b; color: var(--texte); font: inherit; font-variant-numeric: tabular-nums; }
++.champ input:focus-visible { outline: 2px solid var(--menthe); outline-offset: 2px; }
++.mesure button { padding: 10px 16px; border: 0; border-radius: 10px; background: var(--menthe); color: #06231a;
++  font: inherit; font-weight: 600; cursor: pointer; }
++.mesure button:hover { filter: brightness(1.08); }
++.message { margin: 0; padding: 12px 14px; border: 1px solid #ff7b7b66; border-left: 3px solid var(--alerte);
++  border-radius: 10px; background: #ff7b7b14; color: #ffd9d9; font-size: 14px; }
++.message[hidden] { display: none; }
+ .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+ .carte { border: 1px solid var(--filet); border-radius: 14px; padding: 20px; background: #0d0f14; }
+ .carte header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+@@ -16,4 +32,6 @@ h1 { font-size: 44px; letter-spacing: -.02em; margin: 6px 0 32px; }
+ @keyframes pousse { from { width: 0; } }
+ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 16px 0 0; color: var(--gris); font-size: 14px; }
+ dd { margin: 0; color: var(--texte); text-align: right; font-variant-numeric: tabular-nums; }
++@media (max-width: 860px) { .ajout-zone { grid-template-columns: 1fr; } .mesure { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mesure button { grid-column: 1 / -1; } }
++@media (max-width: 520px) { .mesure { grid-template-columns: 1fr; } }
+ @media (prefers-reduced-motion: reduce) { .barre span { animation: none; } }
+diff --git a/tests/carte.test.js b/tests/carte.test.js
+index a97db73..3b88ad2 100644
+--- a/tests/carte.test.js
++++ b/tests/carte.test.js
+@@ -7,3 +7,10 @@ test("la carte échappe le nom", () => {
+   assert.ok(html.includes("&lt;b&gt;"));
+   assert.ok(html.includes("10,0 tok/s"));
+ });
++
++test("une carte sans note n'affiche pas undefined", () => {
++  const html = renderCarte({ id: "mesure-1", nom: "Ajout", vitesse: 12.3, memoire: 4.2, note: null });
++  assert.ok(!html.includes("undefined"));
++  assert.ok(html.includes("Grille</dt><dd>—</dd>"));
++  assert.ok(html.includes("4,2 Go"));
++});
+diff --git a/tests/mesure.test.js b/tests/mesure.test.js
+new file mode 100644
+index 0000000..2986600
+--- /dev/null
++++ b/tests/mesure.test.js
+@@ -0,0 +1,84 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { validerMesure } from "../src/mesure.js";
++
++test("mesure valide : nom en texte, vitesse et mémoire en nombres", () => {
++  const resultat = validerMesure({ nom: "Ornith 35B", vitesse: 25.7, memoire: 11.9 });
++  assert.equal(resultat.ok, true);
++  assert.deepEqual(resultat, { ok: true, mesure: { nom: "Ornith 35B", vitesse: 25.7, memoire: 11.9 } });
++});
++
++test("les chaînes du formulaire sont converties en nombres (virgule acceptée)", () => {
++  const { ok, mesure } = validerMesure({ nom: "Qwen 3.8 Flash", vitesse: "42,5", memoire: "11.4" });
++  assert.equal(ok, true);
++  assert.deepEqual(mesure, { nom: "Qwen 3.8 Flash", vitesse: 42.5, memoire: 11.4 });
++  assert.equal(typeof mesure.vitesse, "number");
++  assert.equal(typeof mesure.memoire, "number");
++});
++
++test("le nom est nettoyé : espaces de bordure retirés, suites d'espaces réduites", () => {
++  const { mesure } = validerMesure({ nom: "  gpt-oss   20B ", vitesse: "26.6", memoire: "12" });
++  assert.equal(mesure.nom, "gpt-oss 20B");
++});
++
++test("une mesure refusée renvoie ok:false, une erreur et aucune mesure", () => {
++  const resultat = validerMesure({ nom: "   ", vitesse: 20, memoire: 8 });
++  assert.equal(resultat.ok, false);
++  assert.equal(resultat.mesure, undefined);
++  assert.equal(typeof resultat.erreur, "string");
++  assert.ok(resultat.erreur.length > 0);
++});
++
++test("nom manquant : le message nomme le champ", () => {
++  assert.match(validerMesure({ vitesse: 20, memoire: 8 }).erreur, /nom/i);
++  assert.match(validerMesure({ nom: "\t\n", vitesse: 20, memoire: 8 }).erreur, /nom/i);
++});
++
++test("vitesse non numérique refusée", () => {
++  for (const vitesse of ["rapide", "", "  ", "25 tok/s", "25,,7", "abc", NaN, Infinity, undefined]) {
++    const resultat = validerMesure({ nom: "Modèle", vitesse, memoire: 8 });
++    assert.equal(resultat.ok, false, `vitesse ${String(vitesse)}`);
++    assert.match(resultat.erreur, /vitesse/i);
++  }
++});
++
++test("vitesse nulle ou négative refusée", () => {
++  for (const vitesse of [0, -1, "-3,5"]) {
++    const resultat = validerMesure({ nom: "Modèle", vitesse, memoire: 8 });
++    assert.equal(resultat.ok, false, `vitesse ${vitesse}`);
++    assert.match(resultat.erreur, /vitesse/i);
++  }
++});
++
++test("mémoire manquante ou négative refusée", () => {
++  for (const memoire of [undefined, "", "beaucoup", 0, -2.5, Number.NaN]) {
++    const resultat = validerMesure({ nom: "Modèle", vitesse: 20, memoire });
++    assert.equal(resultat.ok, false, `mémoire ${String(memoire)}`);
++    assert.match(resultat.erreur, /moire/i);
++  }
++});
++
++test("un nom trop long est refusé", () => {
++  const resultat = validerMesure({ nom: "M".repeat(81), vitesse: 20, memoire: 8 });
++  assert.equal(resultat.ok, false);
++  assert.match(resultat.erreur, /nom/i);
++});
++
++test("appel sans arguments : refus propre, pas d'exception", () => {
++  for (const donnees of [undefined, null, {}]) {
++    assert.equal(validerMesure(donnees).ok, false);
++  }
++});
++
++test("seuls nom, vitesse et mémoire ressortent de la validation", () => {
++  const { ok, mesure } = validerMesure({ nom: "X", vitesse: "1,5", memoire: "2", id: "x", note: 99, editeur: "Z" });
++  assert.equal(ok, true);
++  assert.deepEqual(Object.keys(mesure), ["nom", "vitesse", "memoire"]);
++});
++
++test("décimales simples acceptées", () => {
++  assert.deepEqual(validerMesure({ nom: "X", vitesse: "7", memoire: ".5" }), {
++    ok: true,
++    mesure: { nom: "X", vitesse: 7, memoire: 0.5 },
++  });
++});

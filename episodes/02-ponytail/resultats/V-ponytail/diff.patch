@@ -1,0 +1,453 @@
+diff --git a/index.html b/index.html
+new file mode 100644
+index 0000000..367f50e
+--- /dev/null
++++ b/index.html
+@@ -0,0 +1,447 @@
++<!DOCTYPE html>
++<html lang="fr">
++<head>
++<meta charset="utf-8">
++<title>Dérive orbitale — sortie d'hyperespace</title>
++<style>
++html,body{margin:0;height:100%;overflow:hidden;background:#01030a;font-family:"Segoe UI",system-ui,sans-serif}
++canvas{display:block}
++#vign{position:fixed;inset:0;pointer-events:none;z-index:3;
++ background:radial-gradient(ellipse 62% 55% at 50% 48%,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.9) 100%)}
++#flash{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 50%,rgba(255,60,45,.92),rgba(120,0,0,.35));opacity:0}
++#hud{position:fixed;left:18px;bottom:18px;z-index:5;padding:12px 16px 10px;color:#dce8f5;
++ background:rgba(10,20,34,.42);border:1px solid rgba(120,180,255,.28);border-radius:10px;
++ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;letter-spacing:.4px;line-height:1.6}
++#hud b{color:#8ec8ff;font-weight:600}
++#hud i{font-style:normal;color:#e9f2ff;font-size:16px;font-variant-numeric:tabular-nums}
++#hud p{margin:8px 0 0;color:#8b9db2;font-size:11.5px;max-width:330px}
++#titre{position:fixed;top:12%;left:0;right:0;text-align:center;z-index:5;color:#cfe4ff;letter-spacing:.5em;
++ font-size:15px;pointer-events:none;text-shadow:0 0 22px rgba(120,180,255,.6);opacity:0}
++</style>
++</head>
++<body>
++<div id="vign"></div><div id="flash"></div>
++<div id="titre">SORTIE D'HYPERESPACE</div>
++<div id="hud">
++ <div>Vitesse <b><i id="hv">0</i> u/s</b></div>
++ <div>Distance à la station <b><i id="hd">0</i> u</b></div>
++ <div>Astéroïdes frôlés <b><i id="hg">0</i></b></div>
++ <div>Collisions <b><i id="hc">0</i></b></div>
++ <p>Flèches ou ZQSD : orienter &nbsp;·&nbsp; Espace : accélérer &nbsp;·&nbsp; Maj : freiner</p>
++</div>
++<script src="./three.min.js"></script>
++<script>
++const DEMO = new URLSearchParams(location.search).get('demo') === '1';
++const hud = {v:hv, d:hd, g:hg, c:hc};
++const elFlash = document.getElementById('flash'), elTitre = document.getElementById('titre');
++
++function cvs(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')];}
++function tex(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
++function out(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
++
++const renderer = new THREE.WebGLRenderer({antialias:true});
++renderer.setPixelRatio(Math.min(devicePixelRatio,2));
++renderer.toneMapping = THREE.ACESFilmicToneMapping;
++renderer.toneMappingExposure = 1.15;
++document.body.appendChild(renderer.domElement);
++
++const scene = new THREE.Scene();
++const camera = new THREE.PerspectiveCamera(62, innerWidth/innerHeight, 0.1, 4200);
++camera.position.set(0,12,120);
++addEventListener('resize', out);
++
++const [cCiel,gCiel] = cvs(2048,1024);
++const fond = gCiel.createLinearGradient(0,0,0,1024);
++fond.addColorStop(0,'#01030b'); fond.addColorStop(.45,'#061027'); fond.addColorStop(.75,'#040a1a'); fond.addColorStop(1,'#01020a');
++gCiel.fillStyle=fond; gCiel.fillRect(0,0,2048,1024);
++gCiel.filter='blur(44px)';
++[['120,80,225',330,300,470,.30],['215,60,175',1240,430,410,.26],['40,120,225',820,760,540,.24],['95,55,205',1720,190,330,.20]]
++ .forEach(([rgb,x,y,r,a])=>{const n=gCiel.createRadialGradient(x,y,0,x,y,r);
++  n.addColorStop(0,`rgba(${rgb},${a})`); n.addColorStop(.4,`rgba(${rgb},${a*.45})`); n.addColorStop(.75,`rgba(${rgb},${a*.14})`); n.addColorStop(1,`rgba(${rgb},0)`);
++  gCiel.fillStyle=n; gCiel.beginPath(); gCiel.arc(x,y,r,0,7); gCiel.fill();});
++for(let x=-120;x<2168;x+=26){
++ const y=560+140*Math.sin(x/560)+40*Math.sin(x/197), r=150+70*Math.sin(x/311);
++ const m=gCiel.createRadialGradient(x,y,0,x,y,r);
++ m.addColorStop(0,'rgba(205,222,255,.055)'); m.addColorStop(.5,'rgba(180,200,245,.022)'); m.addColorStop(1,'rgba(150,170,220,0)');
++ gCiel.fillStyle=m; gCiel.beginPath(); gCiel.arc(x,y,r,0,7); gCiel.fill();
++}
++gCiel.filter='blur(18px)';
++for(let x=-60;x<2108;x+=34){
++ const y=560+140*Math.sin(x/560)+40*Math.sin(x/197);
++ const m=gCiel.createRadialGradient(x,y,0,x,y,52);
++ m.addColorStop(0,'rgba(255,236,205,.07)'); m.addColorStop(1,'rgba(255,220,180,0)');
++ gCiel.fillStyle=m; gCiel.beginPath(); gCiel.arc(x,y,52,0,7); gCiel.fill();
++}
++gCiel.filter='none';
++const gal = new THREE.Mesh(new THREE.SphereGeometry(1500,48,32),
++ new THREE.MeshBasicMaterial({map:tex(cCiel), side:THREE.BackSide, depthWrite:false}));
++scene.add(gal);
++
++const [cPoint,gPoint]=cvs(64,64);
++const gp=gPoint.createRadialGradient(32,32,0,32,32,32);
++gp.addColorStop(0,'rgba(255,255,255,1)'); gp.addColorStop(.35,'rgba(235,245,255,.55)'); gp.addColorStop(1,'rgba(200,225,255,0)');
++gPoint.fillStyle=gp; gPoint.fillRect(0,0,64,64);
++const tPoint = tex(cPoint);
++
++const NStars = 4000;
++const baseStars = new Float32Array(NStars*3), colStars = new Float32Array(NStars*3);
++for(let i=0;i<NStars;i++){
++ const u=Math.random()*2-1, th=Math.random()*6.2832, rr=Math.sqrt(1-u*u), d=1150+Math.random()*280;
++ baseStars[i*3]=rr*Math.cos(th)*d; baseStars[i*3+1]=u*d; baseStars[i*3+2]=rr*Math.sin(th)*d;
++ const b=.35+Math.pow(Math.random(),2.2)*.65, t=Math.random();
++ colStars[i*3]=b*(t<.75?.92:t<.9?.72:1); colStars[i*3+1]=b*(t<.75?.96:t<.9?.82:.86); colStars[i*3+2]=b*(t<.75?1:t<.9?1:.78);
++}
++const geoStars = new THREE.BufferGeometry();
++geoStars.setAttribute('position', new THREE.BufferAttribute(baseStars,3));
++geoStars.setAttribute('color', new THREE.BufferAttribute(colStars,3));
++const matStars = new THREE.PointsMaterial({size:9,map:tPoint,vertexColors:true,transparent:true,opacity:0,
++ blending:THREE.AdditiveBlending,depthWrite:false});
++const stars = new THREE.Points(geoStars, matStars);
++
++const posFlash = new Float32Array(NStars*6), colFlash = new Float32Array(NStars*6);
++for(let i=0;i<NStars;i++) for(let k=0;k<2;k++){
++ colFlash[i*6+k*3]=colStars[i*3]; colFlash[i*6+k*3+1]=colStars[i*3+1]; colFlash[i*6+k*3+2]=colStars[i*3+2];
++}
++const geoFlash = new THREE.BufferGeometry();
++geoFlash.setAttribute('position', new THREE.BufferAttribute(posFlash,3));
++geoFlash.setAttribute('color', new THREE.BufferAttribute(colFlash,3));
++const matFlash = new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
++const traits = new THREE.LineSegments(geoFlash, matFlash);
++const firm = new THREE.Group(); firm.add(stars, traits); scene.add(firm);
++
++const [cHalo,gHalo]=cvs(256,256);
++const ha=gHalo.createRadialGradient(128,128,0,128,128,128);
++ha.addColorStop(0,'rgba(255,255,255,1)'); ha.addColorStop(.06,'rgba(255,246,215,.92)'); ha.addColorStop(.18,'rgba(255,205,120,.55)');
++ha.addColorStop(.42,'rgba(255,150,70,.20)'); ha.addColorStop(.72,'rgba(210,110,60,.07)'); ha.addColorStop(1,'rgba(180,90,50,0)');
++gHalo.fillStyle=ha; gHalo.fillRect(0,0,256,256);
++const tHalo = tex(cHalo);
++const soleil = new THREE.Sprite(new THREE.SpriteMaterial({map:tHalo, blending:THREE.AdditiveBlending, transparent:true, depthWrite:false}));
++soleil.position.set(340,150,-300); soleil.scale.set(560,560,1); scene.add(soleil);
++
++const lum = new THREE.DirectionalLight(0xfff1dc, 2.8); lum.position.set(340,150,-300); scene.add(lum);
++const rempl = new THREE.DirectionalLight(0x6f9fdc, 1.15); rempl.position.set(-30,55,300); scene.add(rempl);
++scene.add(new THREE.AmbientLight(0x3a4664, 1.7));
++
++const [cPlan,gPlan]=cvs(1024,512);
++const bandes=['#243450','#3f5f7d','#7fa9b8','#c9b081','#8f6a48','#e4e8ee','#43617f','#b58a56','#33506f','#9fb7c7','#6b4f39'];
++for(let y=0;y<512;y++){
++ const t=y/512, w=Math.sin(t*Math.PI*7.4)+.45*Math.sin(t*Math.PI*17.1+1.2);
++ const idx=Math.max(0,Math.min(bandes.length-1,Math.round((w+1)/2*(bandes.length-1))));
++ gPlan.fillStyle=bandes[idx]; gPlan.fillRect(0,y,1024,1);
++}
++gPlan.filter='blur(9px)'; gPlan.drawImage(cCiel,0,0,10,10,0,0,1024,512); gPlan.filter='none';
++[[300,150,140,90,'rgba(235,242,255,.20)'],[760,330,170,70,'rgba(120,160,200,.22)'],[520,420,210,60,'rgba(255,225,190,.14)'],
++ [140,300,120,60,'rgba(90,120,165,.20)']].forEach(([x,y,rx,ry,cl])=>{
++ const b=gPlan.createRadialGradient(x,y,0,x,y,Math.max(rx,ry));
++ b.addColorStop(0,cl); b.addColorStop(1,'rgba(0,0,0,0)');
++ gPlan.save(); gPlan.translate(x,y); gPlan.scale(rx/Math.max(rx,ry), ry/Math.max(rx,ry)); gPlan.translate(-x,-y);
++ gPlan.fillStyle=b; gPlan.beginPath(); gPlan.arc(x,y,Math.max(rx,ry),0,7); gPlan.fill(); gPlan.restore();
++});
++const orage=gPlan.createRadialGradient(660,190,0,660,190,62);
++orage.addColorStop(0,'rgba(226,120,70,.75)'); orage.addColorStop(.55,'rgba(190,95,60,.30)'); orage.addColorStop(1,'rgba(160,80,50,0)');
++gPlan.fillStyle=orage; gPlan.beginPath(); gPlan.ellipse(660,190,72,40,0,0,7); gPlan.fill();
++const poles=gPlan.createLinearGradient(0,0,0,512);
++poles.addColorStop(0,'rgba(10,16,30,.85)'); poles.addColorStop(.22,'rgba(10,16,30,0)');
++poles.addColorStop(.78,'rgba(10,16,30,0)'); poles.addColorStop(1,'rgba(10,16,30,.85)');
++gPlan.fillStyle=poles; gPlan.fillRect(0,0,1024,512);
++
++const [cAnneau,gAnneau]=cvs(1024,1024);
++for(let i=0;i<430;i++){
++ const t=i/430, r=118+t*372, gap=(t>.54&&t<.60)||(t>.86&&t<.885);
++ let a=(.30+.50*Math.abs(Math.sin(t*11.3))+.22*Math.abs(Math.sin(t*29.1+1)))*.85;
++ if(gap) a*=.06;
++ if(t<.05||t>.985) a*=.35;
++ const teinte=(Math.sin(t*7.7)+1)/2;
++ const rr=Math.round(214-teinte*70), gg=Math.round(198-teinte*40), bb=Math.round(176+teinte*52);
++ gAnneau.strokeStyle=`rgba(${rr},${gg},${bb},${a})`; gAnneau.lineWidth=372/430+1.4;
++ gAnneau.beginPath(); gAnneau.arc(512,512,r,0,7); gAnneau.stroke();
++}
++const teinteAnneau=gAnneau.createRadialGradient(512,512,118,512,512,492);
++teinteAnneau.addColorStop(0,'rgba(180,205,240,.10)'); teinteAnneau.addColorStop(1,'rgba(140,170,220,0)');
++gAnneau.fillStyle=teinteAnneau; gAnneau.beginPath(); gAnneau.arc(512,512,492,0,7); gAnneau.fill();
++
++const PLANETE_POS = new THREE.Vector3(-70,20,-190), PLANETE_R = 34;
++const planete = new THREE.Group();
++planete.position.copy(PLANETE_POS); planete.rotation.set(.3,0,.24);
++const matPlanete = new THREE.MeshStandardMaterial({map:tex(cPlan), roughness:.92, metalness:.04});
++const corpPlanete = new THREE.Mesh(new THREE.SphereGeometry(PLANETE_R,64,48), matPlanete);
++const matAnneau = new THREE.MeshStandardMaterial({map:tex(cAnneau), transparent:true, opacity:.9, side:THREE.DoubleSide,
++ roughness:.85, metalness:.05, depthWrite:false});
++const anneau = new THREE.Mesh(new THREE.RingGeometry(45,84,160,10), matAnneau); anneau.rotation.x=-Math.PI/2;
++const atmo1 = new THREE.Mesh(new THREE.SphereGeometry(36.2,48,32), new THREE.MeshBasicMaterial({color:0x5da2ff,transparent:true,
++ opacity:.24,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false}));
++const atmo2 = new THREE.Mesh(new THREE.SphereGeometry(39.6,48,32), new THREE.MeshBasicMaterial({color:0x89c8ff,transparent:true,
++ opacity:.10,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false}));
++planete.add(corpPlanete, anneau, atmo1, atmo2); scene.add(planete);
++
++const STATION_POS = new THREE.Vector3(95,-18,-170), STATION_R = 18;
++const station = new THREE.Group(); station.position.copy(STATION_POS); station.rotation.set(.45,.2,.35);
++const matCoque = new THREE.MeshStandardMaterial({color:0xd5dbe4, metalness:.7, roughness:.34});
++const matPanneau = new THREE.MeshStandardMaterial({color:0x1b3350, metalness:.45, roughness:.35, emissive:0x0f5a9c, emissiveIntensity:.8});
++const moyeu = new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,26,20), matCoque);
++const anneauHabit = new THREE.Mesh(new THREE.TorusGeometry(14,2.4,14,64), matCoque);
++const stationRot = new THREE.Group(); stationRot.add(anneauHabit);
++for(let i=0;i<4;i++){
++ const spoke=new THREE.Mesh(new THREE.BoxGeometry(11,1.2,1.2), matCoque);
++ spoke.position.set(Math.cos(i*1.5708)*7, Math.sin(i*1.5708)*7, 0); spoke.rotation.z=i*1.5708; stationRot.add(spoke);
++}
++const panneauA=new THREE.Mesh(new THREE.BoxGeometry(16,4.6,.4), matPanneau); panneauA.position.set(0,15,0); panneauA.rotation.z=.3;
++const panneauB=new THREE.Mesh(new THREE.BoxGeometry(16,4.6,.4), matPanneau); panneauB.position.set(0,-15,0); panneauB.rotation.z=-.3;
++const antenne=new THREE.Mesh(new THREE.ConeGeometry(2.4,6,14,1,true), matCoque); antenne.position.y=-16;
++const feux=[];
++for(let i=0;i<9;i++){
++ const feuxMat=new THREE.MeshBasicMaterial({color:i%3===0?0xff5544:0xdff2ff, transparent:true, opacity:1});
++ const feu=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8), feuxMat);
++ const a=i*0.7, rr=i%3===0?16.4:14;
++ feu.position.set(Math.cos(a)*rr, Math.sin(a)*rr, i%2?2.4:-2.4);
++ feu.userData.phase=i*1.1; feux.push(feu); stationRot.add(feu);
++}
++station.add(moyeu, stationRot, panneauA, panneauB, antenne); scene.add(station);
++const piecesStation=[moyeu, anneauHabit, panneauA, panneauB, antenne, ...feux];
++
++const Depart = new THREE.Vector3(0,0,60);
++const VITESSE_MAX = 50, POUSSEE = 30;
++
++const cheminDemo = new THREE.CatmullRomCurve3([
++ new THREE.Vector3(0,0,60), new THREE.Vector3(26,-4,-14), new THREE.Vector3(44,6,-78), new THREE.Vector3(22,-14,-136),
++ new THREE.Vector3(-1.5,-8,-229), new THREE.Vector3(-97,7,-258), new THREE.Vector3(-125,91,-185), new THREE.Vector3(-78,53,-84),
++ new THREE.Vector3(2,42,-152), new THREE.Vector3(60,23,-238), new THREE.Vector3(114,-31,-217), new THREE.Vector3(118,-59,-108),
++ new THREE.Vector3(82,-6,-80), new THREE.Vector3(44,-8,-18), new THREE.Vector3(6,4,28)
++], true, 'catmullrom', .3);
++const corridor = []; for(let i=0;i<140;i++) corridor.push(cheminDemo.getPointAt(i/140));
++const loinDemo = p => corridor.every(q => p.distanceTo(q) > 22);
++const longeurDemo = cheminDemo.getLength();
++const viteDemo = longeurDemo/20;
++
++function hach(x,y,z){const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s);}
++const matAstro = new THREE.MeshStandardMaterial({color:0xc7ccd6, roughness:.85, metalness:.12, flatShading:true});
++const astres=[];
++for(let i=0;i<200;i++){
++ const r=1.3+Math.random()*3.8;
++ const gA=new THREE.IcosahedronGeometry(r,1), pa=gA.attributes.position;
++ for(let v=0;v<pa.count;v++){
++  const x=pa.getX(v),y=pa.getY(v),z=pa.getZ(v), n=hach(x,y,z)*2-1;
++  pa.setXYZ(v, x*(1+.32*n), y*(1+.32*hach(y,z,x)*2-1), z*(1+.32*hach(z,x,y)*2-1));
++ }
++ gA.computeVertexNormals();
++ let pos;
++ for(let k=0;k<10;k++){
++  const z=-40-Math.random()*360, portee=45+(Math.abs(z)-40)*.5;
++  pos=new THREE.Vector3((Math.random()*2-1)*portee,(Math.random()*2-1)*portee*.6,z);
++  if(pos.distanceTo(PLANETE_POS)>PLANETE_R+24 && pos.distanceTo(STATION_POS)>STATION_R+16 && pos.distanceTo(Depart)>30 && loinDemo(pos)) break;
++ }
++ const astre=new THREE.Mesh(gA, matAstro);
++ astre.position.copy(pos);
++ astre.scale.set(.75+Math.random()*.6,.75+Math.random()*.6,.75+Math.random()*.6);
++ astre.userData.spin=new THREE.Vector3((Math.random()-.5)*1.1,(Math.random()-.5)*1.1,(Math.random()-.5)*1.1);
++ astre.userData.rayon=r*Math.max(astre.scale.x,astre.scale.y,astre.scale.z);
++ astres.push(astre); scene.add(astre);
++}
++
++const FLASH = new THREE.MeshStandardMaterial({color:0xff2626, emissive:0xff2020, emissiveIntensity:1.6, roughness:.6, metalness:.1, transparent:true, opacity:.96});
++const solides=[{pos:PLANETE_POS, rayon:PLANETE_R, pieces:[corpPlanete, anneau]},
++ {pos:STATION_POS, rayon:STATION_R, pieces:piecesStation},
++ ...astres.map(a=>({pos:a.position, rayon:a.userData.rayon, pieces:[a], astre:true}))];
++
++const nav = new THREE.Group(); nav.position.copy(Depart);
++const matNav = new THREE.MeshStandardMaterial({color:0xcdd4e0, metalness:.75, roughness:.3});
++const matNav2 = new THREE.MeshStandardMaterial({color:0x6f7f95, metalness:.6, roughness:.45});
++const matVerre = new THREE.MeshStandardMaterial({color:0x0c1c2c, emissive:0x4fd2ff, emissiveIntensity:1.3, roughness:.15, metalness:.2});
++const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(.7,1.5,7.4,14), matNav); fuselage.rotation.x=-Math.PI/2;
++const nez = new THREE.Mesh(new THREE.ConeGeometry(.7,2.8,14), matNav); nez.rotation.x=-Math.PI/2; nez.position.z=-5;
++const cockpit = new THREE.Mesh(new THREE.SphereGeometry(.66,14,10), matVerre); cockpit.position.set(0,.72,-2.3);
++const aileG = new THREE.Mesh(new THREE.BoxGeometry(5.4,.26,2), matNav2); aileG.position.set(-2.9,0,1.3); aileG.rotation.z=.18;
++const aileD = new THREE.Mesh(new THREE.BoxGeometry(5.4,.26,2), matNav2); aileD.position.set(2.9,0,1.3); aileD.rotation.z=-.18;
++const derive = new THREE.Mesh(new THREE.BoxGeometry(.24,2.2,2.4), matNav2); derive.position.set(0,1.2,2.6);
++const reactorL = new THREE.Mesh(new THREE.CylinderGeometry(.72,.94,3.2,12), matNav2); reactorL.rotation.x=-Math.PI/2; reactorL.position.set(-1.75,0,3.7);
++const reactorR = new THREE.Mesh(new THREE.CylinderGeometry(.72,.94,3.2,12), matNav2); reactorR.rotation.x=-Math.PI/2; reactorR.position.set(1.75,0,3.2);
++const flammMat = new THREE.MeshBasicMaterial({color:0xa6dcff, transparent:true, opacity:.62, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide});
++const flamm = [];
++[reactorL, reactorR].forEach(r=>{
++ r.userData.bouche = new THREE.Vector3(r.position.x, r.position.y, r.position.z+1.6);
++ const f = new THREE.Mesh(new THREE.ConeGeometry(.6,1,12,1,true), flammMat);
++ f.rotation.x=-Math.PI/2; f.position.set(r.position.x, r.position.y, r.userData.bouche.z + f.position.z);
++ f.userData.base = r.userData.bouche;
++ nav.add(f); flamm.push(f);
++ const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:tHalo, color:0x9fd0ff, blending:THREE.AdditiveBlending, transparent:true, depthWrite:false}));
++ halo.position.copy(r.userData.bouche); halo.scale.set(4,4,1); nav.add(halo); r.userData.halo = halo;
++});
++nav.add(fuselage, nez, cockpit, aileG, aileD, derive, reactorL, reactorR); scene.add(nav);
++
++function pool(n, taille){
++ const p=new Float32Array(n*3), v=new Float32Array(n*3), c=new Float32Array(n*3), d=new Float32Array(n);
++ const g=new THREE.BufferGeometry();
++ g.setAttribute('position', new THREE.BufferAttribute(p,3));
++ g.setAttribute('color', new THREE.BufferAttribute(c,3));
++ const pts=new THREE.Points(g, new THREE.PointsMaterial({size:taille, map:tPoint, vertexColors:true, transparent:true,
++  blending:THREE.AdditiveBlending, depthWrite:false}));
++ scene.add(pts);
++ return {p,v,c,d,g,pts,n,i:0};
++}
++function projeter(o,x,y,z,vx,vy,vz,r,g,b,duree){
++ const i=o.i; o.i=(o.i+1)%o.n; const k=i*3;
++ o.p[k]=x; o.p[k+1]=y; o.p[k+2]=z; o.v[k]=vx; o.v[k+1]=vy; o.v[k+2]=vz;
++ o.c[k]=r; o.c[k+1]=g; o.c[k+2]=b; o.d[i]=duree;
++}
++function avancer(o,dt){
++ for(let i=0;i<o.n;i++){
++  const k=i*3;
++  if(o.d[i]>0){
++   o.d[i]-=dt; o.p[k]+=o.v[k]*dt; o.p[k+1]+=o.v[k+1]*dt; o.p[k+2]+=o.v[k+2]*dt;
++   o.v[k]*=.985; o.v[k+1]*=.985; o.v[k+2]*=.985;
++   const f=Math.min(1,Math.max(0,o.d[i]/1.1)); o.c[k]*=f; o.c[k+1]*=f*f; o.c[k+2]*=f*f*f;
++  }
++ }
++ o.g.attributes.position.needsUpdate=true; o.g.attributes.color.needsUpdate=true;
++}
++const poolReac = pool(520, 1.5), poolEclats = pool(320, 2.2);
++
++function gerbe(p){
++ const dir=new THREE.Vector3();
++ for(let i=0;i<60;i++){
++  dir.set(Math.random()*2-1, Math.random()*2-1, Math.random()*2-1);
++  if(dir.lengthSq()<1e-4) dir.set(0,1,0); dir.normalize();
++  const vit=7+Math.random()*18;
++  projeter(poolEclats, p.x,p.y,p.z, dir.x*vit, dir.y*vit, dir.z*vit, 1,.62+Math.random()*.3,.25+Math.random()*.2, .55+Math.random()*.6);
++ }
++}
++
++const cles={};
++addEventListener('keydown', e=>{cles[e.code]=true; if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();});
++addEventListener('keyup', e=>{cles[e.code]=false;});
++
++const vitesse = new THREE.Vector3();
++const avant = new THREE.Vector3(), cibleCam = new THREE.Vector3(), desired = new THREE.Vector3(), look = new THREE.Vector3();
++const matrice = new THREE.Matrix4(), qCible = new THREE.Quaternion(), haut = new THREE.Vector3(0,1,0);
++let collisions=0, froles=0, tremblement=0, ecranRouge=0, intro=2, tGlobal=0, majHud=0, tRemise=0, uDemo=0;
++
++astres[0].position.copy(cheminDemo.getPointAt(.21));
++
++function rouge(o){
++ o.pieces.forEach(m=>{if(!m.userData.orig) m.userData.orig=m.material; m.material=FLASH;});
++ o.rougeJusqu = tGlobal + .6;
++}
++function remiseAPic(o){
++ o.pieces.forEach(m=>{if(m.userData.orig){m.material=m.userData.orig; m.userData.orig=null;}});
++}
++
++function diriger(dt){
++ const tangage=(cles.ArrowUp||cles.KeyW?1:0)-(cles.ArrowDown||cles.KeyS?1:0);
++ const lacet=(cles.ArrowLeft||cles.KeyA?1:0)-(cles.ArrowRight||cles.KeyD?1:0);
++ nav.rotateX(tangage*1.15*dt); nav.rotateY(lacet*.95*dt);
++}
++
++function piloteAuto(dt){
++ uDemo = (uDemo + Math.max(8, vitesse.length())*dt/longeurDemo) % 1;
++ const cible = cheminDemo.getPointAt(uDemo), avance = cheminDemo.getPointAt((uDemo+.035)%1);
++ matrice.lookAt(nav.position, avance, haut); qCible.setFromRotationMatrix(matrice);
++ nav.quaternion.slerp(qCible, 1-Math.exp(-5.2*dt));
++ avant.set(0,0,-1).applyQuaternion(nav.quaternion);
++ vitesse.addScaledVector(avant, POUSSEE*1.6*dt);
++ vitesse.addScaledVector(cible.clone().sub(nav.position), 2.6*dt);
++ const plafond = viteDemo*(tRemise>0?.35:1);
++ if(vitesse.length() > plafond) vitesse.setLength(plafond);
++}
++
++function contact(){
++ for(const o of solides){
++  const d = nav.position.distanceTo(o.pos);
++  if(d < o.rayon+3){
++   const n = nav.position.clone().sub(o.pos); if(n.lengthSq()<1e-6) n.set(0,1,0); n.normalize();
++   nav.position.copy(o.pos).addScaledVector(n, o.rayon+3.2);
++   const approche = vitesse.dot(n);
++   if(approche < 0) vitesse.addScaledVector(n, -approche*1.5);
++   if(approche < -2.5 && tRemise<=0){
++    tRemise = .3; collisions++; rouge(o); ecranRouge=.85; tremblement=.3;
++    gerbe(o.pos.clone().addScaledVector(n, o.rayon));
++   }
++  } else if(o.astre){
++   if(d < o.rayon+11){ if(!o.frole){o.frole=true; froles++;} }
++   else if(d > o.rayon+26) o.frole=false;
++  }
++  if(o.rougeJusqu !== undefined && tGlobal > o.rougeJusqu){ remiseAPic(o); o.rougeJusqu=undefined; }
++ }
++}
++
++function sautHyper(dt){
++ intro -= dt;
++ const t = Math.min(1, Math.max(0, 1 - intro/2));
++ const k = 1 - (1-Math.pow(1-t,3)), f = Math.min(1, Math.max(0, intro/0.5));
++ matFlash.opacity = k*.8*f; traits.visible = k > .01 && f > .01;
++ matStars.opacity = 1 - .88*k*f;
++ camera.fov = 62 + 24*k*f; camera.updateProjectionMatrix();
++ elTitre.style.opacity = (k*.95*f).toFixed(3);
++ const L = 12 + 420*k*f;
++ for(let i=0;i<NStars;i++){
++  const x=baseStars[i*3], y=baseStars[i*3+1], z=baseStars[i*3+2], l=Math.sqrt(x*x+y*y+z*z);
++  const a=i*6, nx=x/l, ny=y/l, nz=z/l;
++  posFlash[a]=x; posFlash[a+1]=y; posFlash[a+2]=z;
++  posFlash[a+3]=x+nx*L; posFlash[a+4]=y+ny*L; posFlash[a+5]=z+nz*L;
++ }
++ geoFlash.attributes.position.needsUpdate = true;
++}
++
++const clock = new THREE.Clock();
++function boucle(){
++ const dt = Math.min(.05, clock.getDelta()); tGlobal += dt;
++ if(intro>0) sautHyper(dt); else elTitre.style.opacity = 0;
++ if(DEMO && intro<=0) piloteAuto(dt); else diriger(dt);
++ const pousse = (cles.Space || (DEMO && intro<=0)) && intro<=0;
++ if(pousse){
++  avant.set(0,0,-1).applyQuaternion(nav.quaternion);
++  if(!DEMO) vitesse.addScaledVector(avant, POUSSEE*dt);
++  if(vitesse.length() > (DEMO?viteDemo:VITESSE_MAX)) vitesse.setLength(DEMO?viteDemo:VITESSE_MAX);
++ }
++ if(cles.ShiftLeft || cles.ShiftRight) vitesse.multiplyScalar(Math.max(0, 1-3.4*dt));
++ vitesse.multiplyScalar(Math.max(0, 1-.09*dt));
++ nav.position.addScaledVector(vitesse, dt);
++ contact();
++ tRemise = Math.max(0, tRemise-dt);
++ corpPlanete.rotation.y += .035*dt;
++ stationRot.rotation.z += .22*dt;
++ planete.rotation.y += .01*dt;
++ astres.forEach(a=>{a.rotation.x+=a.userData.spin.x*dt; a.rotation.y+=a.userData.spin.y*dt; a.rotation.z+=a.userData.spin.z*dt;});
++ const vitesseN = vitesse.length();
++ flamm.forEach(f=>{const s=.45+Math.min(3.2, vitesseN*.075) + (pousse?.55:0); f.scale.y=s; f.scale.x=f.scale.z=.85+vitesseN*.008;
++  f.position.z = f.userData.base.z + s; f.material.opacity = .35 + Math.min(.45, vitesseN*.012) + (pousse?.2:0);});
++ [reactorL,reactorR].forEach(r=>{const s=2.6+Math.min(6,vitesseN*.12)+(pousse?2.2:0); r.userData.halo.scale.set(s,s,1);});
++ if(pousse && vitesseN>1){
++  [reactorL,reactorR].forEach(r=>{
++   const bouche = nav.localToWorld(r.userData.bouche.clone());
++   for(let i=0;i<5;i++){
++    const v = bouche.clone().add(new THREE.Vector3((Math.random()-.5)*1.4,(Math.random()-.5)*1.4,(Math.random()-.5)*1.4));
++    projeter(poolReac, v.x,v.y,v.z, -avant.x*(8+vitesseN*.5)+(Math.random()-.5)*5, -avant.y*(8+vitesseN*.5)+(Math.random()-.5)*5,
++     -avant.z*(8+vitesseN*.5)+(Math.random()-.5)*5, .72,.86,1, .35+Math.random()*.55);
++   }
++  });
++ }
++ avancer(poolReac,dt); avancer(poolEclats,dt);
++ firm.position.copy(nav.position); gal.position.copy(nav.position);
++ const decalage = new THREE.Vector3(0,3.4,13.5).applyQuaternion(nav.quaternion);
++ if(intro>0){const t=1-Math.min(1,Math.max(0,1-intro/2)); decalage.multiplyScalar(1+3.4*(1-t*t*t)); decalage.y += 9*(1-t*t*t);}
++ desired.copy(nav.position).add(decalage);
++ camera.position.lerp(desired, 1-Math.exp(-4.6*dt));
++ avant.set(0,0,-1).applyQuaternion(nav.quaternion);
++ look.lerp(nav.position.clone().addScaledVector(avant,9), 1-Math.exp(-5.5*dt));
++ camera.up.set(0,1,0); camera.lookAt(look);
++ if(tremblement>0){
++  tremblement-=dt; const a=Math.max(0,tremblement/.3)*.9;
++  camera.position.x+=(Math.random()-.5)*a; camera.position.y+=(Math.random()-.5)*a; camera.position.z+=(Math.random()-.5)*a;
++  camera.rotateZ((Math.random()-.5)*a*.05);
++ }
++ if(ecranRouge>0){ecranRouge*=Math.pow(.02,dt); elFlash.style.opacity=ecranRouge.toFixed(3); if(ecranRouge<.01) elFlash.style.opacity=0;}
++ feux.forEach(f=>{const b=Math.sin(tGlobal*3.1+f.userData.phase); f.material.opacity = b>.2?1:.08;});
++ majHud-=dt;
++ if(majHud<=0){
++  majHud=.2;
++  hud.v.textContent = vitesseN.toFixed(0);
++  hud.d.textContent = nav.position.distanceTo(STATION_POS).toFixed(0);
++  hud.g.textContent = froles; hud.c.textContent = collisions;
++ }
++ renderer.render(scene, camera);
++ requestAnimationFrame(boucle);
++}
++out(); boucle();
++</script>
++</body>
++</html>

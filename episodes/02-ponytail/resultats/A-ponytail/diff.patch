@@ -1,0 +1,119 @@
+diff --git a/README.md b/README.md
+index c72a1a8..ed37e45 100644
+--- a/README.md
++++ b/README.md
+@@ -11,4 +11,5 @@ Page qui affiche des modèles d’IA (données de démonstration) : vitesse, mé
+ - `src/format.js` : mise en forme des nombres (vitesse, mémoire, note)
+ - `src/tri.js` : tri et filtre génériques
+ - `src/carte.js` : HTML d'une carte de modèle
++- `src/podium.js` : HTML du podium des 3 plus rapides
+ - `src/app.js` : assemble la page
+diff --git a/index.html b/index.html
+index bc0e493..03a8f15 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,7 @@
+   <main>
+     <p class="surtitre">Opensource Lab · données de démonstration</p>
+     <h1>Tableau du Lab</h1>
++    <ol id="podium" class="podium" aria-label="Les 3 modèles les plus rapides"></ol>
+     <section id="grille" class="grille" aria-label="Modèles testés"></section>
+   </main>
+   <script type="module" src="src/app.js"></script>
+diff --git a/src/app.js b/src/app.js
+index 536307e..a79a614 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -1,6 +1,7 @@
+ import { modeles } from "./donnees.js";
+ import { renderCarte } from "./carte.js";
++import { renderPodium } from "./podium.js";
+ import { trierPar } from "./tri.js";
+ 
+-const grille = document.querySelector("#grille");
+-grille.innerHTML = trierPar(modeles, "note").map(renderCarte).join("\n");
++document.querySelector("#podium").innerHTML = renderPodium(modeles);
++document.querySelector("#grille").innerHTML = trierPar(modeles, "note").map(renderCarte).join("\n");
+diff --git a/src/carte.js b/src/carte.js
+index e27fa13..477dbbc 100644
+--- a/src/carte.js
++++ b/src/carte.js
+@@ -2,7 +2,7 @@ import { formatMemoire, formatNote, formatVitesse } from "./format.js";
+ 
+ const VITESSE_MAX = 50; // tok/s, pleine largeur de la barre
+ 
+-const echapper = (texte) =>
++export const echapper = (texte) =>
+   String(texte).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+ 
+ export function renderCarte(modele) {
+diff --git a/src/podium.js b/src/podium.js
+new file mode 100644
+index 0000000..a3d848f
+--- /dev/null
++++ b/src/podium.js
+@@ -0,0 +1,13 @@
++import { echapper } from "./carte.js";
++import { formatVitesse } from "./format.js";
++import { trierPar } from "./tri.js";
++
++export function renderPodium(liste) {
++  return trierPar(liste, "vitesse")
++    .slice(0, 3)
++    .map(
++      (m, i) =>
++        `<li><span class="rang">${i + 1}</span><span class="nom">${echapper(m.nom)}</span><span class="tok">${formatVitesse(m.vitesse)}</span></li>`,
++    )
++    .join("\n");
++}
+diff --git a/style.css b/style.css
+index 0682500..14d5bfd 100644
+--- a/style.css
++++ b/style.css
+@@ -5,6 +5,11 @@ main { max-width: 1120px; margin: 0 auto; padding: 56px 32px; }
+ .surtitre { color: var(--menthe); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+ h1 { font-size: 44px; letter-spacing: -.02em; margin: 6px 0 32px; }
+ .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
++.podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 32px; padding: 0; list-style: none; }
++.podium li { display: grid; gap: 4px; border: 1px solid var(--filet); border-radius: 14px; padding: 16px; background: #0d0f14; }
++.podium .rang { color: var(--menthe); font-size: 13px; }
++.podium .nom { font-weight: 700; }
++.podium .tok { color: var(--gris); font-variant-numeric: tabular-nums; }
+ .carte { border: 1px solid var(--filet); border-radius: 14px; padding: 20px; background: #0d0f14; }
+ .carte header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+ .carte h3 { margin: 0; font-size: 18px; }
+@@ -16,4 +21,5 @@ h1 { font-size: 44px; letter-spacing: -.02em; margin: 6px 0 32px; }
+ @keyframes pousse { from { width: 0; } }
+ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 16px 0 0; color: var(--gris); font-size: 14px; }
+ dd { margin: 0; color: var(--texte); text-align: right; font-variant-numeric: tabular-nums; }
++@media (max-width: 600px) { .podium { grid-template-columns: 1fr; } }
+ @media (prefers-reduced-motion: reduce) { .barre span { animation: none; } }
+diff --git a/tests/podium.test.js b/tests/podium.test.js
+new file mode 100644
+index 0000000..bad927a
+--- /dev/null
++++ b/tests/podium.test.js
+@@ -0,0 +1,23 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { renderPodium } from "../src/podium.js";
++
++const liste = [
++  { nom: "Lent", vitesse: 10.1 },
++  { nom: "Rapide", vitesse: 42 },
++  { nom: "Moyen", vitesse: 26.8 },
++  { nom: "Milieu", vitesse: 25.7 },
++];
++
++test("le podium a les 3 plus rapides, du plus rapide au moins rapide", () => {
++  const html = renderPodium(liste);
++  const noms = [...html.matchAll(/class="nom">([^<]*)</g)].map((m) => m[1]);
++  assert.deepEqual(noms, ["Rapide", "Moyen", "Milieu"]);
++  assert.ok(html.includes("42,0 tok/s"));
++  assert.equal((html.match(/<li>/g) || []).length, 3);
++});
++
++test("le podium échappe le nom et laisse la liste intacte", () => {
++  assert.ok(renderPodium([{ nom: "<b>", vitesse: 1 }]).includes("&lt;b&gt;"));
++  assert.equal(liste[0].nom, "Lent");
++});

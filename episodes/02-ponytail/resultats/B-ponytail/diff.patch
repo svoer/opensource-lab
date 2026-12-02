@@ -1,0 +1,179 @@
+diff --git a/README.md b/README.md
+index c72a1a8..66480b4 100644
+--- a/README.md
++++ b/README.md
+@@ -10,5 +10,6 @@ Page qui affiche des modèles d’IA (données de démonstration) : vitesse, mé
+ - `src/donnees.js` : les mesures
+ - `src/format.js` : mise en forme des nombres (vitesse, mémoire, note)
+ - `src/tri.js` : tri et filtre génériques
++- `src/mesure.js` : validation d'une mesure saisie par le formulaire
+ - `src/carte.js` : HTML d'une carte de modèle
+ - `src/app.js` : assemble la page
+diff --git a/index.html b/index.html
+index bc0e493..38e9ffe 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,13 @@
+   <main>
+     <p class="surtitre">Opensource Lab · données de démonstration</p>
+     <h1>Tableau du Lab</h1>
++    <form id="ajout" class="ajout" novalidate>
++      <label>Nom du modèle<input name="nom" autocomplete="off"></label>
++      <label>Vitesse (tok/s)<input name="vitesse" inputmode="decimal"></label>
++      <label>Mémoire (Go)<input name="memoire" inputmode="decimal"></label>
++      <button type="submit">Ajouter</button>
++      <p id="erreur" class="erreur" role="alert" aria-live="polite"></p>
++    </form>
+     <section id="grille" class="grille" aria-label="Modèles testés"></section>
+   </main>
+   <script type="module" src="src/app.js"></script>
+diff --git a/src/app.js b/src/app.js
+index 536307e..d40c282 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -1,6 +1,27 @@
+ import { modeles } from "./donnees.js";
+ import { renderCarte } from "./carte.js";
+ import { trierPar } from "./tri.js";
++import { validerMesure } from "./mesure.js";
+ 
+ const grille = document.querySelector("#grille");
++const form = document.querySelector("#ajout");
++const erreur = document.querySelector("#erreur");
++
+ grille.innerHTML = trierPar(modeles, "note").map(renderCarte).join("\n");
++
++form.addEventListener("submit", (e) => {
++  e.preventDefault();
++  const champs = new FormData(form);
++  const resultat = validerMesure({
++    nom: champs.get("nom"),
++    vitesse: champs.get("vitesse"),
++    memoire: champs.get("memoire"),
++  });
++  if (!resultat.ok) {
++    erreur.textContent = resultat.erreur;
++    return;
++  }
++  erreur.textContent = "";
++  grille.insertAdjacentHTML("beforeend", renderCarte(resultat.mesure));
++  form.reset();
++});
+diff --git a/src/carte.js b/src/carte.js
+index e27fa13..6f68609 100644
+--- a/src/carte.js
++++ b/src/carte.js
+@@ -7,10 +7,11 @@ const echapper = (texte) =>
+ 
+ export function renderCarte(modele) {
+   const largeur = Math.min(100, (modele.vitesse / VITESSE_MAX) * 100).toFixed(1);
+-  return `<article class="carte" data-id="${echapper(modele.id)}">
+-  <header><h3>${echapper(modele.nom)}</h3><span class="editeur">${echapper(modele.editeur)}</span></header>
++  const note = modele.note === undefined ? "" : `<dt>Grille</dt><dd>${formatNote(modele.note)}</dd>`;
++  return `<article class="carte" data-id="${echapper(modele.id ?? modele.nom)}">
++  <header><h3>${echapper(modele.nom)}</h3><span class="editeur">${echapper(modele.editeur ?? "")}</span></header>
+   <p class="vitesse">${formatVitesse(modele.vitesse)}</p>
+   <div class="barre"><span style="--largeur:${largeur}%"></span></div>
+-  <dl><dt>Mémoire</dt><dd>${formatMemoire(modele.memoire)}</dd><dt>Grille</dt><dd>${formatNote(modele.note)}</dd></dl>
++  <dl><dt>Mémoire</dt><dd>${formatMemoire(modele.memoire)}</dd>${note}</dl>
+ </article>`;
+ }
+diff --git a/src/mesure.js b/src/mesure.js
+new file mode 100644
+index 0000000..1769a33
+--- /dev/null
++++ b/src/mesure.js
+@@ -0,0 +1,19 @@
++// Validation d'une mesure saisie depuis le formulaire.
++// accepte la virgule décimale telle qu'on la saisit en français
++const nombre = (valeur) =>
++  valeur === null || valeur === undefined || valeur === "" ? null : Number(String(valeur).replace(",", "."));
++
++export function validerMesure({ nom, vitesse, memoire } = {}) {
++  const nomPropre = String(nom ?? "").trim();
++  if (!nomPropre) return { ok: false, erreur: "Le nom du modèle est obligatoire." };
++
++  const vitesseNum = nombre(vitesse);
++  if (vitesseNum === null || !Number.isFinite(vitesseNum) || vitesseNum <= 0)
++    return { ok: false, erreur: "La vitesse doit être un nombre supérieur à 0 (tok/s)." };
++
++  const memoireNum = nombre(memoire);
++  if (memoireNum === null || !Number.isFinite(memoireNum) || memoireNum <= 0)
++    return { ok: false, erreur: "La mémoire doit être un nombre supérieur à 0 (Go)." };
++
++  return { ok: true, mesure: { nom: nomPropre, vitesse: vitesseNum, memoire: memoireNum } };
++}
+diff --git a/style.css b/style.css
+index 0682500..41a5c5a 100644
+--- a/style.css
++++ b/style.css
+@@ -17,3 +17,8 @@ h1 { font-size: 44px; letter-spacing: -.02em; margin: 6px 0 32px; }
+ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 16px 0 0; color: var(--gris); font-size: 14px; }
+ dd { margin: 0; color: var(--texte); text-align: right; font-variant-numeric: tabular-nums; }
+ @media (prefers-reduced-motion: reduce) { .barre span { animation: none; } }
++.ajout { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0 0 32px; }
++.ajout label { display: grid; gap: 4px; font-size: 13px; color: var(--gris); }
++.ajout input { padding: 8px 10px; border: 1px solid var(--filet); border-radius: 8px; background: #0d0f14; color: var(--texte); font: inherit; }
++.ajout button { padding: 9px 16px; border: 0; border-radius: 8px; background: var(--menthe); color: var(--fond); font: inherit; font-weight: 600; }
++.erreur { flex-basis: 100%; margin: 0; color: #ff6b6b; font-size: 14px; }
+diff --git a/tests/carte.test.js b/tests/carte.test.js
+index a97db73..7af15ec 100644
+--- a/tests/carte.test.js
++++ b/tests/carte.test.js
+@@ -2,6 +2,14 @@ import { test } from "node:test";
+ import assert from "node:assert/strict";
+ import { renderCarte } from "../src/carte.js";
+ 
++test("la carte d'une mesure saisie n'affiche ni éditeur ni grille", () => {
++  const html = renderCarte({ nom: "X", vitesse: 12, memoire: 3 });
++  assert.ok(!html.includes("undefined"));
++  assert.ok(!html.includes("Grille"));
++  assert.ok(html.includes("12,0 tok/s"));
++  assert.ok(html.includes("3,0 Go"));
++});
++
+ test("la carte échappe le nom", () => {
+   const html = renderCarte({ id: "x", nom: "<b>", editeur: "E", vitesse: 10, memoire: 1, note: 3 });
+   assert.ok(html.includes("&lt;b&gt;"));
+diff --git a/tests/mesure.test.js b/tests/mesure.test.js
+new file mode 100644
+index 0000000..700d0d4
+--- /dev/null
++++ b/tests/mesure.test.js
+@@ -0,0 +1,36 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { validerMesure } from "../src/mesure.js";
++
++test("mesure valide : nom en texte, vitesse et mémoire en nombres", () => {
++  const r = validerMesure({ nom: "  Qwen 3.8 Flash  ", vitesse: "42.5", memoire: "11,4" });
++  assert.equal(r.ok, true);
++  assert.deepEqual(r.mesure, { nom: "Qwen 3.8 Flash", vitesse: 42.5, memoire: 11.4 });
++});
++
++test("nom manquant", () => {
++  const r = validerMesure({ nom: "   ", vitesse: 10, memoire: 2 });
++  assert.equal(r.ok, false);
++  assert.match(r.erreur, /nom/);
++  assert.equal(r.mesure, undefined);
++});
++
++test("vitesse manquante ou non numérique", () => {
++  for (const vitesse of ["", undefined, "rapide", NaN, -3, 0]) {
++    const r = validerMesure({ nom: "X", vitesse, memoire: 8 });
++    assert.equal(r.ok, false, `vitesse=${vitesse}`);
++    assert.match(r.erreur, /vitesse/);
++  }
++});
++
++test("mémoire manquante ou non numérique", () => {
++  for (const memoire of ["", "beaucoup", -1, 0]) {
++    const r = validerMesure({ nom: "X", vitesse: 12, memoire });
++    assert.equal(r.ok, false, `memoire=${memoire}`);
++    assert.match(r.erreur, /mémoire/);
++  }
++});
++
++test("aucune donnée reçue", () => {
++  assert.equal(validerMesure().ok, false);
++});

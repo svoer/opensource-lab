@@ -1,0 +1,1 @@
+Ajoute en haut de la page un podium des 3 modèles les plus rapides (vitesse en tok/s), du plus rapide au moins rapide, avec leur nom et leur vitesse. Ajoute un test. npm test doit passer.

@@ -1,0 +1,41 @@
+{
+  "essai": "B-ponytail",
+  "duree_agent_s": 204.5,
+  "duree_film_s": 284.8,
+  "tours": 17,
+  "appels_outils": 31,
+  "tokens": {
+    "input": 8282,
+    "output": 8282,
+    "reasoning": 4019
+  },
+  "sections_systeme": {
+    "preamble": 126,
+    "tools": 274,
+    "rules": 589,
+    "docs": 1329,
+    "cwd": 48,
+    "ponytail": 2882
+  },
+  "lignes_ajoutees": 101,
+  "lignes_supprimees": 3,
+  "fichiers": [
+    "README.md",
+    "index.html",
+    "src/app.js",
+    "src/carte.js",
+    "src/mesure.js",
+    "style.css",
+    "tests/carte.test.js",
+    "tests/mesure.test.js"
+  ],
+  "tokens_complets": {
+    "input": 8282,
+    "output": 8282,
+    "reasoning": 4019,
+    "cacheRead": 167630,
+    "totalTokens": 184194
+  },
+  "tests_total": 11,
+  "tests_nouveaux": 7
+}

@@ -1,0 +1,19 @@
+:root { --fond: #07080b; --texte: #edeef2; --gris: #8b90a0; --menthe: #3ce6b4; --filet: #ffffff1a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 "Geist", system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 56px 32px; }
+.surtitre { color: var(--menthe); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+h1 { font-size: 44px; letter-spacing: -.02em; margin: 6px 0 32px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.carte { border: 1px solid var(--filet); border-radius: 14px; padding: 20px; background: #0d0f14; }
+.carte header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.carte h3 { margin: 0; font-size: 18px; }
+.editeur { color: var(--gris); font-size: 13px; }
+.vitesse { font-size: 28px; font-weight: 700; margin: 14px 0 8px; font-variant-numeric: tabular-nums; }
+.barre { height: 6px; border-radius: 3px; background: var(--filet); overflow: hidden; }
+.barre span { display: block; height: 100%; width: var(--largeur); background: var(--menthe); border-radius: 3px;
+  animation: pousse .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes pousse { from { width: 0; } }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 16px 0 0; color: var(--gris); font-size: 14px; }
+dd { margin: 0; color: var(--texte); text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .barre span { animation: none; } }

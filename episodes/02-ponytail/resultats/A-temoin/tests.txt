@@ -1,0 +1,40 @@
+  ...
+# Subtest: le podium échappe les noms
+ok 7 - le podium échappe les noms
+  ---
+  duration_ms: 0.194803
+  type: 'test'
+  ...
+# Subtest: le podium ne modifie pas la liste d'origine
+ok 8 - le podium ne modifie pas la liste d'origine
+  ---
+  duration_ms: 0.329514
+  type: 'test'
+  ...
+# Subtest: sur les données du lab, le podium est le bon
+ok 9 - sur les données du lab, le podium est le bon
+  ---
+  duration_ms: 0.13375
+  type: 'test'
+  ...
+# Subtest: tri décroissant par défaut, égalités par nom
+ok 10 - tri décroissant par défaut, égalités par nom
+  ---
+  duration_ms: 7.113008
+  type: 'test'
+  ...
+# Subtest: ne modifie pas la liste d'origine
+ok 11 - ne modifie pas la liste d'origine
+  ---
+  duration_ms: 0.137402
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.946006
