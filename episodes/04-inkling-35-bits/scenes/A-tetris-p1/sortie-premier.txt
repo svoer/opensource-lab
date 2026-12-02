@@ -1,0 +1,11 @@
+Terminé. `index.html` est créé et vérifié (`OK` via le verifier-page).
+
+**Ce que contient le jeu :**
+- Grille 10×20, 7 pièces (I, O, T, S, Z, J, L), sac de 7 équitable
+- Clavier : ←/→ déplacement, ↑ rotation (avec wall kicks), ↓ chute rapide, Espace chute instantanée, P pause
+- Lignes pleines effacées avec flash animé, barème classique (100/300/500/800 × niveau), niveau toutes les 10 lignes, chute accélère
+- Aperçu de la pièce suivante + ombre (ghost)
+- Fin de partie avec écran « Partie terminée », Entrée pour recommencer, meilleur score en `localStorage`
+- Style Game Boy : palette 4 verts (`#0f380f`, `#306230`, `#8bac0f`, `#9bbc0f`), écran avec trame de pixels, console stylisée autour, typographie moderne, centré
+
+Note : le contrôle de syntaxe passe, mais les erreurs d'exécution (ex. élément introuvable) ne sont pas détectées — le code a été relu (variables `let`, boucle principale, `spawn`/`next` cohérents).

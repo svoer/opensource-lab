@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempête en mer — Phare</title>
+<style>
+  html,body{margin:0;padding:0;overflow:hidden;background:#0a0e14;height:100%;}
+  #c{display:block;width:100vw;height:100vh;}
+  #panel{position:fixed;top:14px;left:14px;z-index:10;color:#dfe8f2;
+    background:rgba(10,16,26,.55);border:1px solid rgba(160,190,220,.25);
+    border-radius:10px;padding:12px 16px;font-family:Georgia,serif;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:280px;}
+  #panel h1{margin:0 0 6px;font-size:15px;letter-spacing:.06em;color:#f2e8c9;font-weight:600;}
+  #panel .row{font-size:12px;line-height:1.55;color:#c9d6e4;}
+  #panel .row b{color:#f2e8c9;font-weight:600;}
+  #panel .keys{margin-top:6px;font-size:11px;color:#8fa3b8;border-top:1px solid rgba(160,190,220,.2);padding-top:6px;}
+  #panel .keys span{color:#dfe8f2;}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+  <h1>Tempête en mer</h1>
+  <div class="row">Force du vent : <b id="vent">—</b></div>
+  <div class="row">Hauteur des vagues : <b id="vague">—</b></div>
+  <div class="row">Éclairs : <b id="eclair">0</b></div>
+  <div class="keys"><span>Glisser</span> tourner · <span>Molette</span> zoom · <span>T</span> tempête</div>
+</div>
+<script src="./three.min.js"></script>
+<script>
+(function(){
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x0d1420,60,260);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,600);
+
+const sky=new THREE.Mesh(new THREE.SphereGeometry(380,32,16),
+  new THREE.MeshBasicMaterial({color:0x1a2433,side:THREE.BackSide,fog:false}));
+scene.add(sky);
+
+const storm={level:1,wind:1.0,wave:1.0};
+const levels=[{wind:0.55,wave:0.55,label:'calme'},{wind:1.0,wave:1.0,label:'tempête'},{wind:1.6,wave:1.5,label:'violente'}];
+
+const seaUniforms={uTime:{value:0},uAmp:{value:1.0},uWind:{value:1.0}};
+const seaMat=new THREE.ShaderMaterial({
+  uniforms:seaUniforms,
+  vertexShader:`
+    uniform float uTime; uniform float uAmp; uniform float uWind;
+    varying float vH; varying vec3 vPos;
+    float wave(vec2 p, float t){
+      float a = sin(p.x*0.10 + t*1.35)*0.55;
+      float b = sin(p.y*0.13 - t*1.05 + p.x*0.04)*0.45;
+      float c = sin((p.x+p.y)*0.055 + t*0.75)*0.65;
+      float d = sin(p.x*0.23 - p.y*0.19 + t*2.1)*0.22;
+      return (a+b+c+d)*uAmp*uWind;
+    }
+    void main(){
+      vec3 pos=position;
+      float h=wave(pos.xz,uTime);
+      pos.y=h;
+      vH=h; vPos=pos;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(pos,1.0);
+    }`,
+  fragmentShader:`
+    uniform float uTime;
+    varying float vH; varying vec3 vPos;
+    void main(){
+      float crest=smoothstep(0.9,2.2,vH);
+      vec3 deep=vec3(0.035,0.075,0.11);
+      vec3 crestCol=vec3(0.55,0.72,0.78);
+      vec3 col=mix(deep,crestCol,crest);
+      float sparkle=smoothstep(1.6,2.6,vH)*0.35;
+      col+=vec3(sparkle);
+      gl_FragColor=vec4(col,1.0);
+    }`
+});
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(320,320,180,180),seaMat);
+sea.rotation.x=-Math.PI/2;
+scene.add(sea);
+
+function waveHeight(x,z,t){
+  const a=Math.sin(x*0.10+t*1.35)*0.55;
+  const b=Math.sin(z*0.13-t*1.05+x*0.04)*0.45;
+  const c=Math.sin((x+z)*0.055+t*0.75)*0.65;
+  const d=Math.sin(x*0.23-z*0.19+t*2.1)*0.22;
+  return (a+b+c+d)*storm.wave*storm.wind;
+}
+
+const island=new THREE.Group();
+const rockGeo=new THREE.IcosahedronGeometry(9,2);
+const pos=rockGeo.attributes.position;
+for(let i=0;i<pos.count;i++){
+  const v=new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i));
+  const n=Math.sin(v.x*1.7+v.y*2.3)*Math.cos(v.z*1.9+v.y*1.1);
+  v.multiplyScalar(1+n*0.28);
+  v.y*=0.55;
+  pos.setXYZ(i,v.x,v.y,v.z);
+}
+rockGeo.computeVertexNormals();
+const rock=new THREE.Mesh(rockGeo,new THREE.MeshStandardMaterial({color:0x3a3f45,roughness:0.95,metalness:0.05}));
+rock.position.y=2.2;
+island.add(rock);
+scene.add(island);
+
+const lighthouse=new THREE.Group();
+const white=new THREE.MeshStandardMaterial({color:0xe8e4da,roughness:0.6});
+const red=new THREE.MeshStandardMaterial({color:0xb3322a,roughness:0.6});
+const tower=new THREE.Mesh(new THREE.CylinderGeometry(1.5,2.1,9,20),white);
+tower.position.y=9.5;
+lighthouse.add(tower);
+for(let i=0;i<3;i++){
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.62,1.1,20),red);
+  band.position.y=6.6+i*2.6;
+  lighthouse.add(band);
+}
+const gallery=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,0.5,20),new THREE.MeshStandardMaterial({color:0x2b2f36,roughness:0.8}));
+gallery.position.y=14.2;
+lighthouse.add(gallery);
+const rail=new THREE.Mesh(new THREE.TorusGeometry(2.15,0.09,8,24),new THREE.MeshStandardMaterial({color:0x1c2026}));
+rail.rotation.x=Math.PI/2; rail.position.y=14.75;
+lighthouse.add(rail);
+const lantern=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,1.9,12),
+  new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xffd77a,emissiveIntensity:0.9,roughness:0.3,transparent:true,opacity:0.85}));
+lantern.position.y=15.4;
+lighthouse.add(lantern);
+const roof=new THREE.Mesh(new THREE.ConeGeometry(1.5,1.1,12),red);
+roof.position.y=17.0;
+lighthouse.add(roof);
+const door=new THREE.Mesh(new THREE.BoxGeometry(1.1,2.0,0.25),
+  new THREE.MeshStandardMaterial({color:0x2a1c12,emissive:0xff9a3c,emissiveIntensity:1.4}));
+door.position.set(0,5.6,2.05);
+lighthouse.add(door);
+const doorLight=new THREE.PointLight(0xffa050,6,9,2);
+doorLight.position.set(0,5.6,2.6);
+lighthouse.add(doorLight);
+const lanternLight=new THREE.PointLight(0xffd9a0,10,14,2);
+lanternLight.position.set(0,15.4,0);
+lighthouse.add(lanternLight);
+lighthouse.position.set(0,6.5,0);
+scene.add(lighthouse);
+
+const beam=new THREE.Mesh(new THREE.ConeGeometry(3.2,26,24,1,true),
+  new THREE.MeshBasicMaterial({color:0xffe9b0,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
+beam.geometry.translate(0,13,0);
+beam.rotation.z=Math.PI/2;
+const beamPivot=new THREE.Group();
+beamPivot.position.set(0,15.4,0);
+beamPivot.add(beam);
+lighthouse.add(beamPivot);
+const spot=new THREE.SpotLight(0xffe2a8,180,120,0.32,0.45,1.4);
+spot.position.set(0,15.4,0);
+lighthouse.add(spot);
+const spotTarget=new THREE.Object3D();
+spotTarget.position.set(30,0,0);
+lighthouse.add(spotTarget);
+spot.target=spotTarget;
+
+const boat=new THREE.Group();
+const hull=new THREE.Mesh(new THREE.BoxGeometry(4.4,1.1,1.9),new THREE.MeshStandardMaterial({color:0x4a2f22,roughness:0.8}));
+hull.position.y=0.55;
+boat.add(hull);
+const bow=new THREE.Mesh(new THREE.ConeGeometry(0.95,1.6,4),new THREE.MeshStandardMaterial({color:0x4a2f22,roughness:0.8}));
+bow.rotation.z=-Math.PI/2; bow.rotation.y=Math.PI/4; bow.position.set(2.9,0.55,0);
+boat.add(bow);
+const mast=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,3.4,8),new THREE.MeshStandardMaterial({color:0x2b2b2b}));
+mast.position.set(-0.6,2.4,0);
+boat.add(mast);
+const sail=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.2),new THREE.MeshStandardMaterial({color:0xd8d2c4,roughness:0.9,side:THREE.DoubleSide}));
+sail.position.set(-0.6,2.3,0.12);
+boat.add(sail);
+const redLight=new THREE.Mesh(new THREE.SphereGeometry(0.16,8,8),new THREE.MeshBasicMaterial({color:0xff2a1a}));
+redLight.position.set(-2.1,1.35,0);
+boat.add(redLight);
+const greenLight=new THREE.Mesh(new THREE.SphereGeometry(0.16,8,8),new THREE.MeshBasicMaterial({color:0x2aff5a}));
+greenLight.position.set(2.1,1.35,0);
+boat.add(greenLight);
+const redGlow=new THREE.PointLight(0xff2a1a,3,6,2); redGlow.position.set(-2.1,1.35,0); boat.add(redGlow);
+const greenGlow=new THREE.PointLight(0x2aff5a,3,6,2); greenGlow.position.set(2.1,1.35,0); boat.add(greenGlow);
+boat.position.set(-14,0,10);
+scene.add(boat);
+
+const rainCount=3000;
+const rainGeo=new THREE.BufferGeometry();
+const rainPos=new Float32Array(rainCount*3);
+const rainVel=new Float32Array(rainCount);
+for(let i=0;i<rainCount;i++){
+  rainPos[i*3]=(Math.random()-0.5)*90;
+  rainPos[i*3+1]=Math.random()*40;
+  rainPos[i*3+2]=(Math.random()-0.5)*90;
+  rainVel[i]=18+Math.random()*14;
+}
+rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
+const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0x9fb4c8,size:0.14,transparent:true,opacity:0.55}));
+scene.add(rain);
+
+const ambient=new THREE.AmbientLight(0x5a6f8a,0.85);
+scene.add(ambient);
+const moon=new THREE.DirectionalLight(0x8fa3c0,0.35);
+moon.position.set(-30,40,-20);
+scene.add(moon);
+
+const panel={vent:document.getElementById('vent'),vague:document.getElementById('vague'),eclair:document.getElementById('eclair')};
+function updatePanel(){
+  panel.vent.textContent=levels[storm.level].label+' ('+Math.round(storm.wind*100)+'%)';
+  panel.vague.textContent=(storm.wave*2.2).toFixed(1)+' m';
+  panel.eclair.textContent=String(lightningCount);
+}
+
+let lightningCount=0,lightningTimer=4+Math.random()*4,lightningFlash=0;
+const clock=new THREE.Clock();
+
+let theta=0.6,phi=1.15,radius=46;
+let dragging=false,lastX=0,lastY=0;
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  theta-=(e.clientX-lastX)*0.005;
+  phi=Math.max(0.35,Math.min(1.45,phi+(e.clientY-lastY)*0.004));
+  lastX=e.clientX;lastY=e.clientY;
+});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('pointercancel',()=>dragging=false);
+canvas.addEventListener('wheel',e=>{
+  radius=Math.max(18,Math.min(95,radius+e.deltaY*0.03));
+  e.preventDefault();
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.code==='KeyT'){
+    storm.level=(storm.level+1)%3;
+    const L=levels[storm.level];
+    storm.wind=L.wind;storm.wave=L.wave;
+    seaUniforms.uAmp.value=storm.wave;
+    seaUniforms.uWind.value=storm.wind;
+    updatePanel();
+  }
+});
+
+const demo=new URLSearchParams(location.search).get('demo')==='1';
+const demoDur=20;
+
+function demoCam(t){
+  const u=(t%demoDur)/demoDur;
+  let p;
+  if(u<0.25){
+    const k=u/0.25;
+    p=new THREE.Vector3(-14+k*6,1.6+k*2,10-k*4);
+  }else if(u<0.5){
+    const k=(u-0.25)/0.25;
+    p=new THREE.Vector3(-8+k*8,2+k*13,6-k*6);
+  }else if(u<0.75){
+    const k=(u-0.5)/0.25;
+    const a=k*Math.PI*2;
+    p=new THREE.Vector3(Math.cos(a)*16,15.4+Math.sin(k*Math.PI)*3,Math.sin(a)*16);
+  }else{
+    const k=(u-0.75)/0.25;
+    p=new THREE.Vector3(-14+k*30,3+k*22,10-k*14);
+  }
+  return p;
+}
+
+function updateCamera(t){
+  if(demo){
+    const p=demoCam(t);
+    camera.position.copy(p);
+    camera.lookAt(0,12,0);
+    return;
+  }
+  const y=Math.sin(phi)*radius;
+  const r=Math.cos(phi)*radius;
+  camera.position.set(Math.sin(theta)*r,Math.max(y,2.2),Math.cos(theta)*r);
+  camera.lookAt(0,10,0);
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),0.05);
+  const t=clock.elapsedTime;
+  seaUniforms.uTime.value=t;
+
+  const beamAngle=t*0.9;
+  beamPivot.rotation.y=beamAngle;
+  spotTarget.position.set(Math.cos(beamAngle)*30,0,Math.sin(beamAngle)*30);
+
+  const bw=waveHeight(boat.position.x,boat.position.z,t);
+  boat.position.y=bw+0.35;
+  boat.rotation.z=Math.sin(t*1.3)*0.12*storm.wave;
+  boat.rotation.x=Math.sin(t*0.9+1.2)*0.09*storm.wave;
+  boat.position.x=-14+Math.sin(t*0.12)*3;
+  boat.position.z=10+Math.cos(t*0.1)*2;
+
+  const slant=storm.wind*0.55;
+  const arr=rainGeo.attributes.position.array;
+  for(let i=0;i<rainCount;i++){
+    arr[i*3+1]-=rainVel[i]*dt;
+    arr[i*3]+=slant*rainVel[i]*dt*0.35;
+    if(arr[i*3+1]<0){
+      arr[i*3+1]=38+Math.random()*4;
+      arr[i*3]=(Math.random()-0.5)*90;
+      arr[i*3+2]=(Math.random()-0.5)*90;
+    }
+  }
+  rainGeo.attributes.position.needsUpdate=true;
+
+  lightningTimer-=dt;
+  if(lightningTimer<=0){
+    lightningCount++;
+    lightningFlash=1;
+    lightningTimer=6+Math.random()*4;
+    updatePanel();
+  }
+  if(lightningFlash>0){
+    lightningFlash=Math.max(0,lightningFlash-dt*1.6);
+    ambient.intensity=0.85+lightningFlash*2.6;
+  }else{
+    ambient.intensity=0.85;
+  }
+
+  updateCamera(t);
+  renderer.render(scene,camera);
+}
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+updatePanel();
+animate();
+})();
+</script>
+</body>
+</html>

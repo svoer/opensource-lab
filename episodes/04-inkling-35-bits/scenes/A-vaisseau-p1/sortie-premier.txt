@@ -1,0 +1,11 @@
+Fichier `index.html` créé (~230 lignes). Syntaxe vérifiée avec `node`.
+
+Points clés :
+- **Nébuleuse** : sphère `BackSide` avec `ShaderMaterial` (bruit 3D violet/magenta/bleu profond, animé)
+- **4 000 étoiles** en `THREE.Points` + `PointsMaterial`, soleil `Sprite` additif avec halo dessiné dans un canvas
+- **Planète** avec anneau semi-transparent, **station** en primitives tournante avec lumières clignotantes, **200 astéroïdes** `IcosahedronGeometry` déformée (`flatShading`, gris clair), **vaisseau** en primitives avec deux réacteurs lumineux
+- **Éclairage** : DirectionalLight chaude (soleil) + bleutée (caméra) + AmbientLight forte
+- **Pilotage** : flèches/ZQSD, Espace accélérer, Maj freiner, caméra de poursuite avec retard, particules lumineuses des réacteurs en accélération, astéroïdes touchés clignotent en rouge + compteur de collisions
+- **Interface française** translucide : vitesse, distance station, frôlés, collisions, rappel des touches
+- **Mode `?demo=1`** : trajectoire de 20 s en boucle (près des astéroïdes, devant la planète, autour de la station)
+- Vignettage CSS, rendu plein fenêtre, adaptation au redimensionnement

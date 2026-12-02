@@ -1,0 +1,13 @@
+Fichier `index.html` créé (~230 lignes). Syntaxe JS vérifiée avec `node --check`.
+
+Points clés :
+- **Mer** : `PlaneGeometry` 180×180, `ShaderMaterial` unique — 4 vagues croisées (sinus), écume claire via `smoothstep` sur les crêtes.
+- **Phare** : icosaèdre déformée, tour blanc à bandes rouges, galerie + balustrade, lanterne vitrée (émissive), porte éclairée (PointLight), cône additif semi-transparent + SpotLight tournant avec lui.
+- **Bateau** : primitives, feux rouge/vert, suit la hauteur des vagues (même formule JS que le shader) et tangue.
+- **Pluie** : 3000 `THREE.Points` en biais, retombe en boucle.
+- **Éclairs** : toutes les 6–10 s, `AmbientLight` monte d'un coup puis retombe en <1 s ; compteur dans le panneau.
+- **Pilotage** : glisser pour orbiter, molette pour zoom (clamp 18–95), `T` cycle 3 niveaux de tempête (calme/tempête/violente).
+- **Démo** : `?demo=1` — caméra automatique 20 s (ras de l'eau → montée le long du phare → tour de la lanterne → recul), en boucle.
+- Panneau translucide en français (vent, vagues, éclairs, touches), rendu plein fenêtre, `resize` géré.
+
+Note : le shader de mer et la fonction JS `waveHeight` utilisent la même formule, donc le bateau suit exactement la surface.

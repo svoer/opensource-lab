@@ -1,0 +1,1 @@
+ok 65 pièces {"lignes":25,"score":5200,"niveau":3,"plateau_lu":true} aucune erreur JS

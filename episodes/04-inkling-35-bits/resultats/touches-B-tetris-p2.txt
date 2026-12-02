@@ -1,0 +1,8 @@
+{
+ "gauche = à gauche": "OK",
+ "droite = à droite": "OK",
+ "haut = tourner": "OK",
+ "bas = descendre": "RATÉ (avant x=3 y=0, après x=3 y=0)",
+ "espace = tomber": "RATÉ (avant x=3 y=0, après x=3 y=1)",
+ "P = pause": "OK"
+} erreurs : Maximum call stack size exceeded

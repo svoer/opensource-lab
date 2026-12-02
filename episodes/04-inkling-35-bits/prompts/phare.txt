@@ -1,0 +1,17 @@
+Crée une scène 3D interactive dans un seul fichier index.html, en français. Three.js est déjà disponible en global (THREE, version r180) via <script src="./three.min.js"></script> : n'utilise aucun autre fichier ni module, pas de OrbitControls externe, pas de post-traitement.
+
+Direction artistique : une nuit de tempête en mer, cinématographique. Un ciel sombre bleu-gris sur une grande sphère vue de l'intérieur, avec du brouillard (scene.fog) qui cache l'horizon.
+
+La mer : un grand plan très subdivisé avec un ShaderMaterial qui déplace les sommets en plusieurs vagues qui se croisent, avec de l'écume claire sur les crêtes ; c'est le seul ShaderMaterial de la scène.
+
+Contenu : un îlot rocheux en IcosahedronGeometry déformée ; dessus, un phare blanc à bandes rouges en primitives, avec une galerie, une lanterne vitrée et une porte éclairée ; un faisceau lumineux visible (un cône semi-transparent à mélange additif) qui tourne en continu et une SpotLight qui tourne avec lui et éclaire la mer et les rochers ; un petit bateau de pêche en primitives, avec un feu rouge et un feu vert, qui suit la hauteur des vagues et tangue ; 3 000 gouttes de pluie en THREE.Points qui tombent en biais ; un éclair toutes les 6 à 10 secondes : la lumière ambiante monte d'un coup puis retombe en moins d'une seconde.
+
+Éclairage : une AmbientLight bleutée assez forte pour que rien ne soit noir, la SpotLight du phare, une petite PointLight chaude dans la lanterne.
+
+Pilotage : glisser à la souris pour tourner autour du phare, molette pour s'approcher ou s'éloigner, sans passer sous l'eau. Touche T pour accélérer ou calmer la tempête (trois niveaux).
+
+Interface en français, sur un panneau translucide : force du vent, hauteur des vagues, nombre d'éclairs, rappel des touches.
+
+Mode démonstration : avec ?demo=1, la caméra suit seule un trajet de 20 secondes : elle part au ras de l'eau derrière le bateau, monte le long du phare, fait le tour de la lanterne puis recule pour montrer toute la scène, en boucle.
+
+Le rendu remplit la fenêtre et s'adapte au redimensionnement. Moins de 600 lignes, sans commentaires. Écris le fichier index.html complet dans le dossier courant (three.min.js y est déjà).

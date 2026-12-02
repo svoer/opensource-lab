@@ -1,0 +1,8 @@
+{
+ "gauche = à gauche": "OK",
+ "droite = à droite": "OK",
+ "haut = tourner": "OK",
+ "bas = descendre": "OK",
+ "espace = tomber": "OK",
+ "P = pause": "OK"
+} aucune erreur JS

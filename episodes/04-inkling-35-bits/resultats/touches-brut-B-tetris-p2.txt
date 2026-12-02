@@ -1,0 +1,5 @@
+ArrowLeft pas d'erreur
+ArrowRight pas d'erreur
+ArrowUp pas d'erreur
+ArrowDown pas d'erreur
+Space ERREUR : Maximum call stack size exceeded

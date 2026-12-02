@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetris · Console LCD</title>
+<style>
+  :root{
+    --dark:#0f380f;
+    --mid:#306230;
+    --light:#8bac0f;
+    --bg:#9bbc0f;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", monospace;
+    --sans: "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --cell: clamp(15px, 3.6vh, 30px);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{ height: 100%; }
+
+  body{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 26px 14px 34px;
+    background: var(--dark);
+    background-image: radial-gradient(rgba(48,98,48,.42) 1px, transparent 1.7px);
+    background-size: 20px 20px;
+    color: var(--bg);
+    font-family: var(--sans);
+  }
+
+  /* ---------- console ---------- */
+  .console{
+    width: min(94vw, 520px);
+    background: var(--mid);
+    border: 2px solid var(--dark);
+    border-radius: 32px;
+    padding: 18px 20px 16px;
+    box-shadow:
+      0 30px 70px rgba(0,0,0,.5),
+      0 2px 0 rgba(155,188,15,.18) inset,
+      0 -2px 0 rgba(15,56,15,.35) inset;
+  }
+
+  .brand-strip{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 4px 12px;
+    gap: 10px;
+  }
+  .brand{
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .34em;
+    color: var(--bg);
+    white-space: nowrap;
+  }
+  .brand span{ color: var(--light); }
+  .pwr{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .28em;
+    color: var(--light);
+  }
+  .led{
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--light);
+    box-shadow: 0 0 8px 1px rgba(155,188,15,.85);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity: 1; }
+    50%{ opacity: .35; }
+  }
+
+  /* ---------- LCD screen ---------- */
+  .lcd{
+    position: relative;
+    background: var(--bg);
+    border: 3px solid var(--dark);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 3px 10px rgba(15,56,15,.32),
+      inset 0 -2px 6px rgba(255,255,255,.14);
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  /* halftone scanlines + vignette */
+  .lcd::before{
+    content:"";
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, rgba(15,56,15,.085) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .lcd::after{
+    content:"";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 38%, transparent 52%, rgba(15,56,15,.20) 100%);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* ---------- game grid ---------- */
+  .board{
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, var(--cell));
+    grid-auto-rows: var(--cell);
+    gap: 2px;
+    padding: 6px;
+    background: var(--light);
+    border-radius: 10px;
+    border: 2px solid var(--dark);
+    align-self: flex-start;
+  }
+  .cell{
+    border-radius: 2px;
+    background: transparent;
+  }
+  .cell.filled,
+  .cell.active{
+    background: var(--dark);
+    box-shadow:
+      inset 2px 2px 0 rgba(155,188,15,.32),
+      inset -2px -2px 0 rgba(0,0,0,.30);
+  }
+  .cell.ghost{
+    background: transparent;
+    border: 2px dashed var(--mid);
+    border-radius: 3px;
+  }
+  @keyframes flash{
+    0%,100%{ background: var(--dark); }
+    50%{ background: var(--bg); }
+  }
+  .cell.clearing{
+    animation: flash .09s linear infinite;
+    box-shadow: none;
+  }
+
+  /* overlays on the board */
+  .board-overlay{
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(155,188,15,.82);
+    border-radius: 9px;
+    text-align: center;
+    padding: 10px;
+  }
+  .board-overlay.show{ display: flex; }
+  .overlay-title{
+    font-family: var(--mono);
+    font-weight: 800;
+    letter-spacing: .14em;
+    color: var(--dark);
+    font-size: 17px;
+  }
+  .overlay-sub{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ---------- rail ---------- */
+  .rail{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 132px;
+    flex: 1 1 0;
+  }
+  .stat{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-bottom: 1px solid rgba(15,56,15,.22);
+    padding-bottom: 8px;
+  }
+  .stat:last-child{ border-bottom: none; padding-bottom: 0; }
+  .stat-label{
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .26em;
+    color: var(--mid);
+  }
+  .stat-value{
+    font-family: var(--mono);
+    font-weight: 800;
+    color: var(--dark);
+    font-size: 21px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-value.small{ font-size: 17px; }
+
+  .next-wrap{ display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; justify-content: flex-end; }
+  .next-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 13px);
+    grid-auto-rows: 13px;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 7px;
+    background: rgba(48,98,48,.20);
+    border: 1px solid rgba(15,56,15,.22);
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .next-cell{ border-radius: 2px; background: transparent; }
+  .next-cell.filled{
+    background: var(--dark);
+    box-shadow:
+      inset 1px 1px 0 rgba(155,188,15,.32),
+      inset -1px -1px 0 rgba(0,0,0,.30);
+  }
+
+  /* ---------- game-over overlay over whole screen ---------- */
+  .gameover{
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(155,188,15,.88);
+    text-align: center;
+    padding: 22px;
+  }
+  .gameover.show{ display: flex; }
+  .gameover h1{
+    margin: 0;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: clamp(19px, 4vw, 26px);
+    letter-spacing: .16em;
+    color: var(--dark);
+  }
+  .gameover .final-score{
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: clamp(24px, 5vw, 34px);
+    color: var(--dark);
+    line-height: 1;
+  }
+  .gameover .final-score small{ font-size: 10px; letter-spacing: .22em; color: var(--mid); display: block; margin-bottom: 6px; }
+  .gameover .best-line{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--mid);
+  }
+  .gameover .hint{
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .18em;
+    color: var(--dark);
+    border: 1.5px solid var(--dark);
+    border-radius: 999px;
+    padding: 7px 16px;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  button.restart{
+    display:none;
+  }
+
+  /* ---------- controls ---------- */
+  .touch-controls{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-top: 13px;
+  }
+  .tbtn{
+    appearance: none;
+    border: 2px solid var(--dark);
+    background: var(--dark);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .02em;
+    min-height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--dark);
+    transition: transform .06s ease, filter .08s ease;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .tbtn:hover{ filter: brightness(1.35); }
+  .tbtn:active{ transform: translateY(3px); box-shadow: 0 0 0 var(--dark); }
+
+  .speaker{
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .speaker i{
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--dark);
+    opacity: .85;
+  }
+
+  .hint{
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--light);
+    text-align: center;
+  }
+  .hint b{ color: var(--bg); font-weight: 700; }
+
+  /* responsive: rail wraps below board on narrow screens */
+  @media (max-width: 620px){
+    .lcd{ flex-direction: column; }
+    .rail{
+      flex-direction: row;
+      flex-wrap: wrap;
+      min-width: 0;
+      width: 100%;
+      gap: 6px 12px;
+      align-items: flex-end;
+    }
+    .stat{ flex: 1 1 28%; border-bottom: none; padding-bottom: 0; }
+    .next-wrap{ flex: 1 1 34%; }
+    .board{ align-self: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+  }
+</style>
+</head>
+<body>
+
+  <main class="console" aria-label="Console de blocs">
+    <div class="brand-strip">
+      <div class="brand">TETRIS<span>·LCD</span></div>
+      <div class="pwr"><span class="led"></span>PWR</div>
+    </div>
+
+    <div class="lcd" id="lcd">
+      <div class="board" id="board"></div>
+
+      <aside class="rail">
+        <div class="stat">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">NIVEAU</span>
+          <span class="stat-value" id="level">1</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">LIGNES</span>
+          <span class="stat-value small" id="lines">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">RECORD</span>
+          <span class="stat-value small" id="best">0</span>
+        </div>
+        <div class="next-wrap">
+          <span class="stat-label">SUIVANT</span>
+          <div class="next-grid" id="next"></div>
+        </div>
+      </aside>
+
+      <div class="board-overlay" id="pauseOverlay" role="status">
+        <div class="overlay-title">PAUSE</div>
+        <div class="overlay-sub">APPUIER SUR P<br>POUR REPRENDRE</div>
+      </div>
+
+      <div class="gameover" id="gameOver" role="alert">
+        <h1>PARTIE TERMINÉE</h1>
+        <div class="final-score">
+          <small>SCORE FINAL</small>
+          <span id="finalScore">0</span>
+        </div>
+        <div class="best-line" id="finalBest">RECORD · 0</div>
+        <div class="hint">ENTRÉE POUR RECOMMENCER</div>
+      </div>
+    </div>
+
+    <div class="touch-controls">
+      <button class="tbtn" id="btnLeft" data-action="left" aria-label="Gauche">◀</button>
+      <button class="tbtn" id="btnRotate" data-action="rotate" aria-label="Tourner">↻</button>
+      <button class="tbtn" id="btnDown" data-action="down" aria-label="Descendre">▼</button>
+      <button class="tbtn" id="btnRight" data-action="right" aria-label="Droite">▶</button>
+      <button class="tbtn" id="btnHard" data-action="hard" aria-label="Chute">⤓</button>
+      <button class="tbtn" id="btnPause" data-action="pause" aria-label="Pause">❚❚</button>
+    </div>
+
+    <div class="speaker" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </main>
+
+  <p class="hint"><b>← →</b> déplacer &nbsp;·&nbsp; <b>↑</b> tourner &nbsp;·&nbsp; <b>↓</b> descendre &nbsp;·&nbsp; <b>Espace</b> tomber &nbsp;·&nbsp; <b>P</b> pause</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var COLS = 10, ROWS = 20;
+  var CELL = { SCORE: [0, 100, 300, 500, 800] };
+
+  var SHAPES = {
+    I: [[1,1,1,1]],
+    O: [[1,1],[1,1]],
+    T: [[0,1,0],[1,1,1]],
+    S: [[0,1,1],[1,1,0]],
+    Z: [[1,1,0],[0,1,1]],
+    J: [[1,0,0],[1,1,1]],
+    L: [[0,0,1],[1,1,1]]
+  };
+
+  var boardEl = document.getElementById("board");
+  var boardOverlay = document.getElementById("pauseOverlay");
+  var gameOverEl = document.getElementById("gameOver");
+  var scoreEl = document.getElementById("score");
+  var levelEl = document.getElementById("level");
+  var linesEl = document.getElementById("lines");
+  var bestEl = document.getElementById("best");
+  var nextEl = document.getElementById("next");
+  var finalScoreEl = document.getElementById("finalScore");
+  var finalBestEl = document.getElementById("finalBest");
+
+  /* build board cells once */
+  var cellEls = [];
+  for (var y = 0; y < ROWS; y++){
+    var row = [];
+    for (var x = 0; x < COLS; x++){
+      var d = document.createElement("div");
+      d.className = "cell";
+      boardEl.appendChild(d);
+      row.push(d);
+    }
+    cellEls.push(row);
+  }
+
+  /* next-piece preview grid: 4x4 mini cells */
+  var nextCells = [];
+  for (var i = 0; i < 16; i++){
+    var nc = document.createElement("div");
+    nc.className = "next-cell";
+    nextEl.appendChild(nc);
+    nextCells.push(nc);
+  }
+
+  /* ---- state ---- */
+  var grid, active, nextPiece, bag, score, best, lines, level,
+      gameOver, paused, clearing, clearTimeoutId,
+      lastTime, dropTimer, repeatTimer,
+      keysDown = { left:false, right:false, down:false };
+
+  best = loadBest();
+  level = 1;
+
+  /* ---- audio (tiny, dependency-free) ---- */
+  var actx = null;
+  function initAudio(){
+    try{
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+    } catch(e){}
+  }
+  function beep(freq, dur, type, vol){
+    try{
+      if (!actx) return;
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "square";
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(vol || 0.035, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + dur);
+    } catch(e){}
+  }
+  function soundLock(){ beep(210, 0.05, "square", 0.045); }
+  function soundClear(n){
+    for (var i = 0; i < Math.min(n, 4); i++){
+      (function(i){ setTimeout(function(){ beep(430 + i * 170, 0.06, "square", 0.05); }, i * 75); })(i);
+    }
+  }
+  function soundGameOver(){
+    [330, 247, 165, 110].forEach(function(f, i){ setTimeout(function(){ beep(f, 0.14, "sawtooth", 0.05); }, i * 130); });
+  }
+  function soundLevelUp(){ beep(660, 0.09, "square", 0.05); setTimeout(function(){ beep(880, 0.12, "square", 0.05); }, 110); }
+
+  /* ---- persistence ---- */
+  function loadBest(){
+    try { return parseInt(localStorage.getItem("lcd-tetris-best") || "0", 10) || 0; }
+    catch(e){ return 0; }
+  }
+  function saveBest(v){
+    try { localStorage.setItem("lcd-tetris-best", String(v)); } catch(e){}
+  }
+
+  /* ---- geometry ---- */
+  function cloneMatrix(m){ return m.map(function(r){ return r.slice(); }); }
+
+  function rotateMatrix(m){
+    var r = m.length, c = m[0].length, out = [];
+    for (var i = 0; i < c; i++){
+      var row = [];
+      for (var j = 0; j < r; j++) row.push(m[r - 1 - j][i]);
+      out.push(row);
+    }
+    return out;
+  }
+
+  function collides(matrix, px, py){
+    for (var y = 0; y < matrix.length; y++){
+      for (var x = 0; x < matrix[y].length; x++){
+        if (!matrix[y][x]) continue;
+        var bx = px + x, by = py + y;
+        if (bx < 0 || bx >= COLS || by >= ROWS) return true;
+        if (by >= 0 && grid[by][bx]) return true;
+      }
+    }
+    return false;
+  }
+
+  function cellAt(y, x){
+    if (y < 0 || y >= ROWS || x < 0 || x >= COLS) return null;
+    return grid[y][x];
+  }
+
+  /* ---- bag (sac de 7) ---- */
+  function refillBag(){
+    bag = ["I","O","T","S","Z","J","L"].sort(function(){ return Math.random() - 0.5; });
+  }
+  function drawFromBag(){
+    if (!bag.length) refillBag();
+    return bag.pop();
+  }
+
+  /* ---- pieces ---- */
+  function createPiece(type){
+    var matrix = cloneMatrix(SHAPES[type]);
+    var w = matrix[0].length;
+    return { type: type, matrix: matrix, x: Math.floor((COLS - w) / 2), y: 0 };
+  }
+
+  function spawn(){
+    active = createPiece(nextPiece);
+    nextPiece = drawFromBag();
+    if (collides(active.matrix, active.x, active.y)){
+      gameOver = true;
+      gameOverEl.classList.add("show");
+      finalScoreEl.textContent = score;
+      finalBestEl.textContent = "RECORD · " + best;
+      saveBest(best);
+      soundGameOver();
+      render();
+      return;
+    }
+    render();
+  }
+
+  function moveActive(dx, dy){
+    if (!active) return false;
+    if (!collides(active.matrix, active.x + dx, active.y + dy)){
+      active.x += dx; active.y += dy;
+      return true;
+    }
+    return false;
+  }
+
+  function rotateActive(){
+    if (!active) return;
+    var rotated = rotateMatrix(active.matrix);
+    var kicks = [[0,0],[-1,0],[1,0],[0,-1],[-2,0],[2,0],[0,1]];
+    for (var i = 0; i < kicks.length; i++){
+      var nx = active.x + kicks[i][0], ny = active.y + kicks[i][1];
+      if (!collides(rotated, nx, ny)){
+        active.matrix = rotated;
+        active.x = nx; active.y = ny;
+        render();
+        return;
+      }
+    }
+  }
+
+  function ghostY(){
+    var y = active.y;
+    while (!collides(active.matrix, active.x, y + 1)) y++;
+    return y;
+  }
+
+  function stepDown(){
+    if (!active) return;
+    if (moveActive(0, 1)) { render(); }
+    else lockPiece();
+  }
+
+  function hardDrop(){
+    if (!active) return;
+    var dist = 0;
+    while (!collides(active.matrix, active.x, active.y + 1)){ active.y++; dist++; }
+    score += dist * 2;
+    if (score > best){ best = score; saveBest(best); }
+    lockPiece();
+  }
+
+  function lockPiece(){
+    var matrix = active.matrix;
+    for (var y = 0; y < matrix.length; y++){
+      for (var x = 0; x < matrix[y].length; x++){
+        if (!matrix[y][x]) continue;
+        var by = active.y + y;
+        if (by >= 0) grid[by][active.x + x] = active.type;
+      }
+    }
+    soundLock();
+
+    var fullRows = [];
+    for (var ry = 0; ry < ROWS; ry++){
+      var full = true;
+      for (var rx = 0; rx < COLS; rx++){
+        if (!grid[ry][rx]){ full = false; break; }
+      }
+      if (full) fullRows.push(ry);
+    }
+
+    if (fullRows.length){
+      clearing = fullRows;
+      lines += fullRows.length;
+      score += CELL.SCORE[fullRows.length] * level;
+      if (score > best){ best = score; saveBest(best); }
+      soundClear(fullRows.length);
+
+      var newLevel = Math.floor(lines / 10) + 1;
+      if (newLevel > level){
+        level = newLevel;
+        soundLevelUp();
+      }
+
+      /* mark cells for the flash animation */
+      fullRows.forEach(function(ry){
+        for (var cx = 0; cx < COLS; cx++) cellEls[ry][cx].classList.add("clearing");
+      });
+      render();
+
+      clearTimeoutId = setTimeout(function(){
+        removeRows(fullRows);
+        clearing = null;
+        active = null;
+        spawn();
+      }, 330);
+    } else {
+      active = null;
+      spawn();
+    }
+  }
+
+  function removeRows(rows){
+    var keep = ROWS - rows.length;
+    var newGrid = [];
+    for (var y = 0; y < ROWS; y++){
+      if (rows.indexOf(y) === -1) newGrid.push(grid[y]);
+    }
+    while (newGrid.length < ROWS) newGrid.unshift(new Array(COLS).fill(null));
+    newGrid = newGrid.slice(newGrid.length - ROWS);
+    grid = newGrid;
+  }
+
+  function restart(){
+    if (clearTimeoutId){ clearTimeoutId = null; }
+    for (var y = 0; y < ROWS; y++){
+      for (var x = 0; x < COLS; x++) cellEls[y][x].className = "cell";
+    }
+    grid = [];
+    for (var gy = 0; gy < ROWS; gy++) grid.push(new Array(COLS).fill(null));
+    bag = [];
+    score = 0; lines = 0; level = 1;
+    gameOver = false; paused = false;
+    clearing = null; clearTimeoutId = null;
+    lastTime = 0; dropTimer = 0; repeatTimer = 0;
+    keysDown = { left:false, right:false, down:false };
+    nextPiece = drawFromBag();
+    gameOverEl.classList.remove("show");
+    boardOverlay.classList.remove("show");
+    spawn();
+    render();
+  }
+
+  function togglePause(){
+    if (gameOver || clearing) return;
+    paused = !paused;
+    boardOverlay.classList.toggle("show", paused);
+  }
+
+  /* ---- rendering ---- */
+  function render(){
+    var ghost = active ? ghostY() : -1;
+    /* build a temp state per cell */
+    for (var y = 0; y < ROWS; y++){
+      for (var x = 0; x < COLS; x++){
+        var cls = "cell";
+        if (clearing && clearing.indexOf(y) !== -1){
+          cls = "cell clearing";
+        } else if (grid[y][x]){
+          cls = "cell filled";
+        }
+        if (active){
+          var mm = active.matrix;
+          if (mm[y - active.y] && active.x + 0 < COLS){
+            if (mm[y - active.y][x - active.x] === 1) cls = "cell active";
+          }
+        }
+        var ghostShown = active && y !== active.y && ghost !== -1 && ghost === y && containsCell(active, x, y);
+        if (ghostShown && !cellIsActive(active, x, y)){
+          if (cls === "cell") cls = "cell ghost";
+        }
+        cellEls[y][x].className = cls;
+      }
+    }
+
+    scoreEl.textContent = score;
+    levelEl.textContent = level;
+    linesEl.textContent = lines;
+    bestEl.textContent = best;
+    renderNextPreview();
+  }
+
+  function cellIsActive(a, x, y){
+    var m = a.matrix;
+    if (y - a.y < 0 || y - a.y >= m.length) return false;
+    var row = m[y - a.y];
+    if (x - a.x < 0 || x - a.x >= row.length) return false;
+    return row[x - a.x] === 1;
+  }
+
+  function containsCell(a, x, y){
+    /* ghost occupies cells of the matrix at ghostY */
+    var m = a.matrix;
+    for (var dy = 0; dy < m.length; dy++){
+      for (var dx = 0; dx < m[dy].length; dx++){
+        if (m[dy][dx] && a.x + dx === x && ghostY() + dy === y) return true;
+      }
+    }
+    return false;
+  }
+
+  function renderNextPreview(){
+    nextCells.forEach(function(c){ c.className = "next-cell"; });
+    var type = nextPiece;
+    if (!type) return;
+    var m = cloneMatrix(SHAPES[type]);
+    var h = m.length, w = m[0].length;
+    var offX = Math.floor((4 - w) / 2), offY = Math.floor((4 - h) / 2);
+    for (var y = 0; y < h; y++){
+      for (var x = 0; x < w; x++){
+        if (m[y][x]){
+          var idx = (offY + y) * 4 + (offX + x);
+          if (idx >= 0 && idx < 16) nextCells[idx].className = "next-cell filled";
+        }
+      }
+    }
+  }
+
+  /* ---- controls ---- */
+  var prevType = null;
+
+  function pressLeft(){ keysDown.left = true; moveActive(-1, 0); repeatTimer = 0; render(); }
+  function pressRight(){ keysDown.right = true; moveActive(1, 0); repeatTimer = 0; render(); }
+  function pressDown(){ keysDown.down = true; }
+  function releaseLeft(){ keysDown.left = false; }
+  function releaseRight(){ keysDown.right = false; }
+  function releaseDown(){ keysDown.down = false; }
+
+  function rotate(){
+    if (gameOver || paused || clearing) return;
+    rotateActive();
+  }
+  function hardDrop(){
+    if (gameOver || paused || clearing) return;
+    hardDrop();
+  }
+
+  function onKeyDown(e){
+    var k = e.key;
+    if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowDown" || k === "ArrowUp" || k === " "){
+      e.preventDefault();
+    }
+    initAudio();
+    if (k === "p" || k === "P"){ togglePause(); return; }
+    if (gameOver){
+      if (k === "Enter") restart();
+      return;
+    }
+    if (paused || clearing) return;
+    if (k === "ArrowLeft"){ keysDown.left = true; if (!e.repeat){ moveActive(-1, 0); repeatTimer = 0; render(); } return; }
+    if (k === "ArrowRight"){ keysDown.right = true; if (!e.repeat){ moveActive(1, 0); repeatTimer = 0; render(); } return; }
+    if (k === "ArrowDown"){ keysDown.down = true; return; }
+    if (k === "ArrowUp"){ if (!e.repeat) rotateActive(); return; }
+    if (k === " "){ if (!e.repeat) hardDrop(); return; }
+    if (k === "Enter"){ restart(); return; }
+  }
+
+  function onKeyUp(e){
+    var k = e.key;
+    if (k === "ArrowLeft") keysDown.left = false;
+    if (k === "ArrowRight") keysDown.right = false;
+    if (k === "ArrowDown") keysDown.down = false;
+  }
+
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", function(){
+    keysDown = { left:false, right:false, down:false };
+    if (!gameOver && !clearing && !paused){ togglePause(); }
+  });
+
+  /* touch buttons */
+  function bindHold(el, downFn, upFn){
+    var used = false;
+    el.addEventListener("pointerdown", function(e){ e.preventDefault(); initAudio(); used = true; downFn(); });
+    el.addEventListener("pointerup", function(){ if (used){ upFn(); used = false; } });
+    el.addEventListener("pointerleave", function(){ if (used){ upFn(); used = false; } });
+    el.addEventListener("pointercancel", function(){ if (used){ upFn(); used = false; } });
+  }
+  bindHold(document.getElementById("btnLeft"), function(){ keysDown.left = true; moveActive(-1,0); repeatTimer = 0; render(); }, releaseLeft);
+  bindHold(document.getElementById("btnRight"), function(){ keysDown.right = true; moveActive(1,0); repeatTimer = 0; render(); }, releaseRight);
+  bindHold(document.getElementById("btnDown"), function(){ keysDown.down = true; }, releaseDown);
+  bindHold(document.getElementById("btnRotate"), function(){ rotate(); }, function(){});
+  bindHold(document.getElementById("btnHard"), function(){ hardDrop(); }, function(){});
+  bindHold(document.getElementById("btnPause"), function(){ togglePause(); }, function(){});
+
+  /* game loop */
+  function loop(ts){
+    requestAnimationFrame(loop);
+    if (!lastTime) lastTime = ts;
+    var dt = ts - lastTime;
+    lastTime = ts;
+    if (gameOver || paused || clearing) return;
+    if (!active) return;
+
+    /* horizontal hold repeat */
+    if (keysDown.left || keysDown.right){
+      repeatTimer += dt;
+      if (repeatTimer >= 115){
+        repeatTimer = 0;
+        moveActive(keysDown.left ? -1 : 1, 0);
+        render();
+      }
+    } else {
+      repeatTimer = 0;
+    }
+
+    /* vertical drop */
+    dropTimer += dt;
+    var interval = keysDown.down ? 45 : Math.max(70, 760 * Math.pow(0.84, level - 1));
+    while (dropTimer >= interval){
+      dropTimer -= interval;
+      stepDown();
+      if (gameOver || paused) return;
+      if (!active) return;
+    }
+  }
+
+  /* ---- init ---- */
+  restart();
+  requestAnimationFrame(loop);
+  /* ajout de test (banc) : expose l'etat en lecture seule, le jeu lui-meme n'est pas modifie */
+  Object.defineProperty(window,"grid",{get:function(){return grid}});Object.defineProperty(window,"current",{get:function(){return active}});
+  Object.defineProperty(window,"lines",{get:function(){return lines}});Object.defineProperty(window,"score",{get:function(){return score}});
+  Object.defineProperty(window,"level",{get:function(){return level}});Object.defineProperty(window,"paused",{get:function(){return paused}});
+  Object.defineProperty(window,"over",{get:function(){return gameOver}});
+})();
+</script>
+</body>
+</html>

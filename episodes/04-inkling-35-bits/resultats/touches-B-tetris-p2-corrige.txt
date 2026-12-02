@@ -1,0 +1,9 @@
+{
+ "gauche = à gauche": "OK",
+ "droite = à droite": "OK",
+ "haut = tourner": "OK",
+ "bas = descendre": "RATÉ (avant x=3 y=1, après x=3 y=1)",
+ "espace = tomber": "OK",
+ "P = pause": "OK"
+} aucune erreur JS
+au repos : +1 case(s) en 0,5 s ; Bas maintenu : +2 case(s) en 0,5 s
