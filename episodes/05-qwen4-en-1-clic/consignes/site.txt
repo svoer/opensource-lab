@@ -1,0 +1,24 @@
+Crée le site web de la chaîne YouTube OPENSOURCE LAB : une page d'accueil magnifique, dans un seul fichier `index.html` (HTML, CSS et JavaScript dans le même fichier, aucune bibliothèque, aucune image ni police à télécharger).
+
+Avant d'écrire, lis et applique les deux skills de design installées : `impeccable` et `emil-design-eng`.
+
+**La chaîne**
+OPENSOURCE LAB teste des IA locales et des logiciels libres, chez soi, sur une carte graphique à 12 Go (RTX 3060), et donne les réglages exacts. Ton : français, tutoiement, simple, honnête.
+
+**Les sections**
+- Un héros plein écran : un titre fort, une phrase, un bouton « S'abonner » et un bouton « Voir la dernière vidéo ».
+- « La dernière vidéo » : une miniature YouTube dessinée en HTML et CSS (16:9, le texte « QWEN 4 » en très grand, « sur 12 Go · 50 tokens/s » dessous, une puce « RTX 3060 · 12 Go », un bouton lecture au survol), avec le titre « Qwen 4 chez toi en un clic » et sa durée.
+- « Vidéos récentes » : trois cartes avec chacune sa miniature dessinée en CSS (Inkling 2 Mini, Ponytail, Quel outil pour coder en local), qui réagissent au survol.
+- « Comment je teste » : trois étapes (j'installe, je mesure, je te donne la commande), avec un chiffre animé pour chacune.
+- « La machine de test » : RTX 3060 12 Go, 62 Go de mémoire vive, Linux, dessinée en CSS ou en SVG.
+- Un bloc « Installe-le en une ligne » avec une fausse fenêtre de terminal qui tape `bash qwen4.sh` et un bouton Copier.
+- Un pied de page.
+
+**La direction**
+- Fond presque noir `#07080B`, texte `#EDEEF2`, un seul accent menthe `#3CE6B4`, police Geist avec repli sur les polices du système.
+- Des animations soignées à l'arrivée et au défilement, des états de survol et d'appui sur tout ce qui se clique, un curseur lumineux discret qui suit la souris, rien de criard.
+- La page s'adapte au téléphone.
+
+Mode démonstration : avec `?demo=1`, la page défile toute seule de haut en bas en 20 secondes, en douceur, en déclenchant les animations de chaque section, puis recommence.
+
+Quand tu as fini, vérifie que la page n'a aucune erreur JavaScript avant de dire que c'est terminé.

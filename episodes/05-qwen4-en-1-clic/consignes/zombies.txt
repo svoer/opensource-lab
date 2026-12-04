@@ -1,0 +1,14 @@
+Crée un jeu de tir à la première personne en 3D, jouable dans le navigateur, dans un seul fichier index.html, en français. Three.js est déjà disponible en global (THREE, version r180) via <script src="./three.min.js"></script> : n'utilise aucun autre fichier ni module, aucune image ni son à télécharger (les sons se fabriquent avec l'API Web Audio).
+
+Le décor : une station de métro abandonnée, la nuit. Un quai, des rails, des piliers, des bancs, un distributeur de boissons lumineux, des néons qui grésillent, un panneau d'affichage, des affiches sur les murs. Ambiance sombre, brouillard léger, lumières colorées.
+
+Le jeu :
+- On se déplace avec ZQSD (et WASD), on regarde à la souris (verrouillage du pointeur au clic), on tire au clic gauche, on recharge avec R.
+- L'arme est visible en bas de l'écran, avec un recul, un éclair de tir, des douilles qui tombent et des impacts sur les murs.
+- Des zombies arrivent par vagues depuis le tunnel. Ils marchent vers le joueur en titubant, avec des bras tendus ; ils sont faits de formes simples mais reconnaissables. Deux ou trois balles les font tomber, avec une petite animation.
+- Un affichage en français : vie, munitions, vague, score. Écran de fin avec « Rejouer ».
+- Toutes les trois vagues, une rame de métro traverse la station, phares allumés, et renverse les zombies sur les rails.
+
+Mode démonstration : avec ?demo=1, le jeu se joue tout seul pendant 30 secondes, sans verrouillage du pointeur : la caméra tourne vers le zombie le plus proche, tire, recharge, recule quand ils sont trop près. Une rame de métro passe pendant la démonstration.
+
+La scène doit rester fluide. Quand tu as fini, vérifie que la page n'a aucune erreur JavaScript et qu'aucun shader n'a d'erreur de compilation avant de dire que c'est terminé.

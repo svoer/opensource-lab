@@ -1,0 +1,20 @@
+Crée une scène 3D interactive dans un seul fichier index.html, en français. Three.js est déjà disponible en global (THREE, version r180) via <script src="./three.min.js"></script> : n'utilise aucun autre fichier ni module, pas de OrbitControls externe, pas de post-traitement.
+
+Le sujet : une boule à neige de Noël, posée sur un socle en bois sombre, dans une pièce presque noire. C'est un objet précieux, filmé comme une publicité.
+
+Dans la boule :
+- un petit village sous la neige : au moins six maisons aux toits enneigés, avec des fenêtres éclairées en jaune chaud qui éclairent vraiment la neige autour (lumières ponctuelles) ;
+- au centre, un grand sapin décoré : guirlandes de petites lumières de couleur qui scintillent, une étoile lumineuse au sommet ;
+- un sol de neige bosselé, quelques sapins plus petits, un bonhomme de neige, des réverbères allumés ;
+- de la neige qui tombe en continu à l'intérieur de la boule (au moins 1 500 flocons), sans jamais sortir de la sphère ;
+- dans le ciel de la boule, une aurore boréale verte qui ondule (un ShaderMaterial animé), et le traîneau du Père Noël tiré par des rennes qui traverse le ciel en boucle.
+
+La boule elle-même : une sphère de verre transparente avec des reflets (matériau physique, transmission ou opacité faible, reflet spéculaire net), un socle rond avec un liseré doré.
+
+La caméra : en mode normal, on tourne autour de la boule en maintenant le bouton de la souris et on zoome à la molette (à écrire à la main). Un petit panneau discret en français affiche le titre « Boule à neige » et les commandes.
+
+Mode démonstration : avec ?demo=1, la caméra fait toute seule, en 20 secondes, un tour complet autour de la boule en montant doucement jusqu'à une vue de dessus, puis recommence. Le mouvement est fluide, sans à-coups.
+
+Soigne la lumière : ambiance de nuit bleue, lumières chaudes du village, lueur verte de l'aurore, ombres douces. La scène doit rester fluide.
+
+Quand tu as fini, vérifie que la page n'a aucune erreur JavaScript et qu'aucun shader n'a d'erreur de compilation avant de dire que c'est terminé.

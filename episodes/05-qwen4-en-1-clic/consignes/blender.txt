@@ -1,0 +1,17 @@
+Crée une boule à neige de Noël en 3D dans Blender, entièrement par un script Python.
+
+Blender 5.1.2 est installé ici : ~/blender/blender-5.1.2-linux-x64/blender (sans écran). Tu le lances ainsi :
+~/blender/blender-5.1.2-linux-x64/blender -b -P boule.py
+
+Écris le fichier `boule.py` dans ce dossier. Le script part d'une scène vide (il supprime tout), construit la scène avec bpy, et rend une image `rendu.png` en 1280 × 720 avec Cycles sur le processeur (64 échantillons, débruitage activé).
+
+La scène :
+- une boule de verre (vrai matériau verre, avec réfraction) posée sur un socle rond en bois sombre avec un liseré doré ;
+- dans la boule : un petit village sous la neige (au moins six maisons aux toits enneigés, fenêtres éclairées en jaune chaud par des matériaux émissifs), un grand sapin décoré au centre avec des boules de couleur émissives et une étoile lumineuse au sommet, des sapins plus petits, un bonhomme de neige, des réverbères allumés, un sol de neige bosselé ;
+- des flocons de neige en suspension dans la boule (plusieurs centaines de petites sphères) ;
+- un fond sombre, une table sous le socle, un éclairage de studio doux (une lumière principale chaude, un contre-jour bleu), profondeur de champ légère centrée sur la boule ;
+- une caméra de trois quarts, légèrement au-dessus, qui cadre toute la boule et son socle.
+
+Le script doit aussi accepter une variable d'environnement IMAGES : si elle vaut N (par exemple 96), il rend à la place une animation de N images où la caméra fait un tour complet autour de la boule, dans le dossier `tour/` (tour/0001.png, …), avec 32 échantillons.
+
+Lance le script, lis la sortie de Blender, corrige les erreurs Python jusqu'à ce que `rendu.png` soit écrit. Vérifie que le fichier existe et qu'il n'est pas vide avant de dire que c'est terminé. Ne lance pas l'animation toi-même.

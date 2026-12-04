@@ -1,0 +1,17 @@
+Crée une scène 3D interactive dans un seul fichier index.html, en français. Three.js est déjà disponible en global (THREE, version r180) via <script src="./three.min.js"></script> : n'utilise aucun autre fichier ni module, pas de OrbitControls externe, pas de post-traitement.
+
+Direction artistique : science-fiction cinématographique. Une nébuleuse en fond : une grande sphère vue de l'intérieur (side: THREE.BackSide) avec un ShaderMaterial de bruit en violet, magenta et bleu profond ; c'est le seul ShaderMaterial de la scène. 4 000 étoiles en THREE.Points avec un PointsMaterial (pas de shader écrit à la main). Un soleil : un Sprite à mélange additif avec une texture de halo dessinée dans un canvas. Un vignettage sombre sur les bords, en CSS.
+
+Contenu : une planète à anneaux (MeshStandardMaterial et RingGeometry semi-transparent) ; une station orbitale en primitives qui tourne, avec des lumières qui clignotent ; 200 astéroïdes de formes irrégulières (IcosahedronGeometry déformée), en MeshStandardMaterial gris clair avec flatShading, qui tournent sur eux-mêmes ; un vaisseau en primitives avec deux réacteurs lumineux.
+
+Éclairage : une DirectionalLight blanche chaude du côté du soleil, une seconde DirectionalLight bleutée du côté de la caméra, et une AmbientLight assez forte pour qu'aucun astéroïde ne soit noir.
+
+Placement : le vaisseau démarre à la position (0, 0, 60), la caméra derrière lui. Les astéroïdes sont répartis entre z = -40 et z = -400, jamais à moins de 30 unités du point de départ. La planète est devant, bien visible dès la première image.
+
+Pilotage : flèches ou ZQSD pour orienter, Espace pour accélérer, Maj pour freiner. Caméra de poursuite avec un léger retard. En accélération, des particules lumineuses sortent des réacteurs. Un astéroïde touché clignote en rouge et le compteur de collisions monte.
+
+Interface en français, sur un panneau translucide : vitesse, distance à la station, astéroïdes frôlés, collisions, rappel des touches.
+
+Mode démonstration : avec ?demo=1, le vaisseau suit seul une trajectoire de 20 secondes qui passe près des astéroïdes, devant la planète puis autour de la station, en boucle.
+
+Le rendu remplit la fenêtre et s'adapte au redimensionnement. Moins de 600 lignes, sans commentaires. Écris le fichier index.html complet dans le dossier courant (three.min.js y est déjà).

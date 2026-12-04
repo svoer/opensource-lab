@@ -1,0 +1,27 @@
+Crée un bac à matières, un jeu de simulation de particules façon « falling sand », jouable dans le navigateur, dans un seul fichier `index.html` (HTML, CSS et JavaScript, aucune bibliothèque, rien à télécharger).
+
+**La simulation**
+- Une grille de cellules dessinée dans un canvas (cellules de 4 pixels environ), qui remplit presque toute la fenêtre. Une cellule contient une seule matière ou rien.
+- Sable : tombe, et glisse en diagonale quand il est posé sur un grain, pour former des tas en pente, jamais des colonnes droites. Il coule au fond de l'eau et de l'huile.
+- Eau : tombe et s'étale sur les côtés jusqu'à se mettre à niveau.
+- Huile : se comporte comme l'eau mais flotte au-dessus d'elle, et elle brûle.
+- Feu : monte, s'éteint en moins de deux secondes, enflamme l'huile qu'il touche, et s'éteint au contact de l'eau.
+- Lave : coule lentement. Elle enflamme l'huile. Quand elle touche l'eau, l'eau devient de la vapeur et la lave devient de la pierre.
+- Vapeur : monte puis disparaît.
+- Pierre et mur : ne bougent pas, arrêtent tout. Le mur se dessine à la main.
+- Chaque matière a sa couleur, avec de légères variations d'un grain à l'autre pour donner de la texture.
+
+**Les commandes**
+- Une barre d'outils en français avec un bouton par matière (Sable, Eau, Huile, Feu, Lave, Mur) et une Gomme. La matière choisie est mise en évidence.
+- Dessiner en maintenant le bouton de la souris enfoncé ; ça marche aussi au doigt sur un écran tactile.
+- Un curseur « Taille du pinceau » de 1 à 20.
+- Un bouton Pause (et la touche Espace) et un bouton Effacer tout.
+- Les touches 1 à 7 choisissent les matières et la gomme, dans l'ordre de la barre.
+- Un compteur affiche le nombre de particules et les images par seconde.
+
+**Le style**
+- Fond sombre, barre d'outils soignée, lisible, bords arrondis. La simulation reste fluide avec plusieurs milliers de particules.
+
+Mode démonstration : avec `?demo=1`, la page pose toute seule, en 20 secondes, un tas de sable, un mur, de l'eau, de l'huile sur l'eau, du feu sur l'huile et de la lave dans l'eau, puis recommence.
+
+Quand tu as fini, vérifie que la page n'a aucune erreur JavaScript avant de dire que c'est terminé.

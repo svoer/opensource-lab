@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OPENSOURCE LAB — je teste des IA locales et des logiciels libres chez moi, sur une RTX 3060 12 Go, et je te donne les réglages exacts.">
+<title>OPENSOURCE LAB — des IA locales, testées chez toi</title>
+<style>
+  /* ============ Jetons ============ */
+  :root{
+    --bg: #07080B;
+    --ink: #EDEEF2;
+    --mint: #3CE6B4;
+    --mint-dim: rgba(60, 230, 180, .14);
+    --muted: rgba(237, 238, 242, .60);
+    --faint: rgba(237, 238, 242, .38);
+    --line: rgba(237, 238, 242, .09);
+    --panel: #0C0E13;
+    --panel-2: #10131A;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+    --sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection{ background: var(--mint); color: #06251B; }
+  ::-webkit-scrollbar{ width: 10px; }
+  ::-webkit-scrollbar-track{ background: var(--bg); }
+  ::-webkit-scrollbar-thumb{ background: #1B1F29; border-radius: 5px; border: 2px solid var(--bg); }
+  ::-webkit-scrollbar-thumb:hover{ background: #2A3040; }
+
+  a{ color: inherit; }
+  :focus-visible{ outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap{ width: min(1080px, calc(100% - 3rem)); margin-inline: auto; }
+
+  /* ============ Curseur lumineux ============ */
+  #glow{
+    position: fixed; top: 0; left: 0;
+    width: 560px; height: 560px;
+    margin: -280px 0 0 -280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(60,230,180,.075) 0%, rgba(60,230,180,.028) 38%, transparent 68%);
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+  }
+
+  /* ============ Barre du haut ============ */
+  header{
+    position: fixed; inset: 0 0 auto 0;
+    z-index: 50;
+    transition: background-color 250ms var(--ease-out), border-color 250ms var(--ease-out), backdrop-filter 250ms var(--ease-out);
+    border-bottom: 1px solid transparent;
+  }
+  header.scrolled{
+    background: rgba(7, 8, 11, .82);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--line);
+  }
+  .bar{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0;
+  }
+  .mark{
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-weight: 700; letter-spacing: -.02em; font-size: .95rem;
+    text-decoration: none;
+  }
+  .mark .dot{
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 12px rgba(60,230,180,.7);
+  }
+  .bar nav{ display: flex; align-items: center; gap: 1.4rem; }
+  .bar nav a:not(.btn){
+    font-size: .9rem; color: var(--muted); text-decoration: none;
+    transition: color 160ms ease;
+  }
+  .bar nav a:not(.btn):hover{ color: var(--ink); }
+
+  /* ============ Boutons ============ */
+  .btn{
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    font-family: var(--sans);
+    font-size: .95rem; font-weight: 600; letter-spacing: -.01em;
+    padding: .78rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 200ms var(--ease-out);
+  }
+  .btn:active{ transform: scale(.97); }
+  .btn-primary{
+    background: var(--mint); color: #052018;
+  }
+  .btn-ghost{
+    background: transparent; color: var(--ink);
+    border-color: rgba(237,238,242,.18);
+  }
+  .btn-sm{ padding: .5rem 1rem; font-size: .85rem; border-radius: 8px; }
+  @media (hover: hover) and (pointer: fine){
+    .btn-primary:hover{
+      background: #5AF0C4;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px -8px rgba(60,230,180,.45);
+    }
+    .btn-primary:active{ transform: scale(.97); }
+    .btn-ghost:hover{
+      border-color: rgba(60,230,180,.55);
+      color: var(--mint);
+      transform: translateY(-1px);
+    }
+    .btn-ghost:active{ transform: scale(.97); }
+  }
+
+  /* ============ Révélations au défilement ============ */
+  .reveal{
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  /* ============ Héros ============ */
+  .hero{
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+    padding: 6rem 0 4rem;
+    overflow: hidden;
+  }
+  .hero::before{
+    /* trame fine, presque invisible */
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(237,238,242,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237,238,242,.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, black 30%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero::after{
+    content: "";
+    position: absolute; top: -20%; right: -12%;
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, rgba(60,230,180,.06) 0%, transparent 62%);
+    pointer-events: none;
+  }
+  .hero .wrap{ position: relative; z-index: 2; }
+
+  .hero h1{
+    font-size: clamp(2.7rem, 7.2vw, 5.6rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+  .hero .sub{
+    margin-top: 1.6rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    color: var(--muted);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .hero .sub strong{ color: var(--ink); font-weight: 600; }
+  .hero .cta{
+    display: flex; flex-wrap: wrap; gap: .9rem;
+    margin-top: 2.6rem;
+  }
+  .hero .status{
+    display: inline-flex; align-items: center; gap: .6rem;
+    margin-top: 3.4rem;
+    font-family: var(--mono);
+    font-size: .82rem;
+    color: var(--faint);
+  }
+  .hero .status .pulse{
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--mint);
+    animation: pulse 2.4s var(--ease-in-out) infinite;
+  }
+  @keyframes pulse{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(60,230,180,.5); }
+    50%{ box-shadow: 0 0 0 7px rgba(60,230,180,0); }
+  }
+  .hero .scroll-cue{
+    position: absolute; left: 50%; bottom: 2rem;
+    transform: translateX(-50%);
+    color: var(--faint);
+    animation: cue 2.6s var(--ease-in-out) infinite;
+  }
+  @keyframes cue{
+    0%, 100%{ transform: translate(-50%, 0); opacity: .4; }
+    50%{ transform: translate(-50%, 8px); opacity: .9; }
+  }
+
+  /* entrée du héros */
+  .hero .rise{
+    opacity: 0;
+    transform: translateY(30px);
+    animation: rise .9s var(--ease-out) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes rise{
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ Sections ============ */
+  section{ padding: 6.5rem 0; position: relative; }
+  .sec-head{
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    margin-bottom: 2.8rem;
+  }
+  .sec-head h2{
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    font-weight: 700; letter-spacing: -.03em;
+  }
+  .sec-head .hint{
+    font-family: var(--mono); font-size: .8rem; color: var(--faint);
+    white-space: nowrap;
+  }
+
+  /* ============ Miniatures ============ */
+  .thumb{
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    container-type: inline-size;
+  }
+  .thumb .stage{
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.2cqw;
+    transition: transform 400ms var(--ease-out);
+  }
+  .thumb .big{
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: .95;
+    text-align: center;
+    font-size: clamp(2rem, 9vw, 4rem); /* repli si pas de container query */
+  }
+  @container (min-width: 300px){
+    .thumb .big{ font-size: 21cqw; }
+  }
+  .thumb .small{
+    font-family: var(--mono);
+    font-size: clamp(.7rem, 2vw, .95rem);
+    color: var(--muted);
+  }
+  @container (min-width: 300px){
+    .thumb .small{ font-size: 4.4cqw; }
+  }
+  .thumb .chip{
+    position: absolute; top: 4%; left: 4%;
+    display: inline-flex; align-items: center; gap: .5em;
+    font-family: var(--mono);
+    font-size: clamp(.6rem, 1.6vw, .78rem);
+    color: var(--mint);
+    background: rgba(7,8,11,.72);
+    border: 1px solid rgba(60,230,180,.35);
+    border-radius: 999px;
+    padding: .35em .9em;
+    backdrop-filter: blur(6px);
+  }
+  .thumb .chip::before{
+    content: ""; width: .55em; height: .55em; border-radius: 50%;
+    background: var(--mint);
+  }
+  .thumb .duration{
+    position: absolute; right: 4%; bottom: 6%;
+    font-family: var(--mono);
+    font-size: clamp(.62rem, 1.7vw, .8rem);
+    background: rgba(7,8,11,.82);
+    color: var(--ink);
+    padding: .3em .6em;
+    border-radius: 5px;
+    letter-spacing: .02em;
+  }
+  .thumb .play{
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    background: rgba(7,8,11,.35);
+    opacity: 0;
+    transition: opacity 220ms ease, background-color 220ms ease;
+  }
+  .thumb .play .ring{
+    width: clamp(48px, 12cqw, 76px); height: clamp(48px, 12cqw, 76px);
+    border-radius: 50%;
+    background: rgba(60,230,180,.95);
+    display: grid; place-items: center;
+    transform: scale(.85);
+    transition: transform 220ms var(--ease-out);
+    box-shadow: 0 10px 34px -6px rgba(60,230,180,.5);
+  }
+  .thumb .play .ring svg{ display: block; margin-left: 3px; }
+  @media (hover: hover) and (pointer: fine){
+    .thumb:hover .play{ opacity: 1; }
+    .thumb:hover .play .ring{ transform: scale(1); }
+    .thumb:hover .stage{ transform: scale(1.03); }
+  }
+
+  /* dernière vidéo */
+  .feature{
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 2.6rem;
+    align-items: center;
+  }
+  .feature .thumb .stage{
+    background:
+      radial-gradient(ellipse 80% 90% at 70% 20%, rgba(60,230,180,.10), transparent 55%),
+      radial-gradient(ellipse 70% 80% at 15% 90%, rgba(60,230,180,.06), transparent 50%),
+      linear-gradient(160deg, #0B0E13 0%, #0A0C11 100%);
+  }
+  .feature .thumb .big{
+    font-size: clamp(2.6rem, 12vw, 5rem);
+  }
+  @container (min-width: 420px){
+    .feature .thumb .big{ font-size: 24cqw; }
+  }
+  .feature .thumb .streams{
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; gap: 4px; padding: 0 4% 5%;
+    align-items: flex-end; height: 18%;
+    opacity: .5;
+  }
+  .feature .thumb .streams i{
+    flex: 1; background: rgba(60,230,180,.5); border-radius: 2px;
+    height: var(--h, 40%);
+    animation: bar 1.8s var(--ease-in-out) infinite alternate;
+    animation-delay: var(--bd, 0s);
+  }
+  @keyframes bar{ from{ transform: scaleY(.45); } to{ transform: scaleY(1); } }
+  .feature .meta h3{
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 700; letter-spacing: -.03em; line-height: 1.15;
+    text-wrap: balance;
+  }
+  .feature .meta p{ color: var(--muted); margin-top: 1rem; max-width: 42ch; }
+  .feature .meta .facts{
+    display: flex; flex-wrap: wrap; gap: .6rem;
+    margin-top: 1.5rem;
+  }
+  .fact{
+    font-family: var(--mono); font-size: .78rem;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .4em 1em;
+    background: var(--panel);
+  }
+  .feature .meta .btn{ margin-top: 1.9rem; }
+
+  /* vidéos récentes */
+  .grid-3{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+  }
+  .card{
+    display: block; text-decoration: none;
+    border-radius: 14px;
+    transition: transform 250ms var(--ease-out);
+  }
+  .card .thumb{ transition: border-color 250ms ease, box-shadow 300ms var(--ease-out); }
+  .card h4{
+    margin-top: .95rem;
+    font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em;
+    transition: color 160ms ease;
+  }
+  .card .when{
+    font-family: var(--mono); font-size: .76rem; color: var(--faint);
+    margin-top: .25rem;
+  }
+  @media (hover: hover) and (pointer: fine){
+    .card:hover{ transform: translateY(-4px); }
+    .card:hover .thumb{
+      border-color: rgba(60,230,180,.4);
+      box-shadow: 0 18px 44px -18px rgba(60,230,180,.28);
+    }
+    .card:hover h4{ color: var(--mint); }
+  }
+
+  /* miniatures des trois vidéos */
+  .t-inkling .stage{
+    background:
+      radial-gradient(circle at 26% 30%, rgba(120,130,255,.16), transparent 42%),
+      radial-gradient(circle at 76% 74%, rgba(60,230,180,.12), transparent 40%),
+      linear-gradient(150deg, #0B0D14, #0A0B10);
+  }
+  .t-inkling .big{ color: #C9CDD8; }
+  .t-ponytail .stage{
+    background:
+      repeating-linear-gradient(115deg, rgba(237,238,242,.045) 0 2px, transparent 2px 26px),
+      radial-gradient(ellipse 90% 80% at 80% 10%, rgba(60,230,180,.09), transparent 55%),
+      linear-gradient(200deg, #0C0F14, #090A0E);
+  }
+  .t-tools .stage{
+    background:
+      radial-gradient(circle at 50% 120%, rgba(60,230,180,.10), transparent 60%),
+      linear-gradient(180deg, #0B0D12, #0A0B0F);
+  }
+  .t-tools .toolgrid{
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6%;
+    padding: 10% 8%;
+    opacity: .16;
+  }
+  .t-tools .toolgrid i{
+    border: 1px solid var(--ink);
+    border-radius: 18%;
+  }
+  .t-tools .toolgrid i:nth-child(3n){ border-color: var(--mint); opacity: .9; }
+  .t-tools .big{ position: relative; z-index: 2; }
+
+  /* ============ Comment je teste ============ */
+  .steps{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+    counter-reset: step;
+  }
+  .step{
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    padding: 1.8rem 1.6rem 1.9rem;
+    overflow: hidden;
+  }
+  .step .num{
+    font-family: var(--mono);
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--mint);
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .step h3{ margin-top: 1.1rem; font-size: 1.15rem; font-weight: 650; letter-spacing: -.02em; }
+  .step p{ margin-top: .55rem; color: var(--muted); font-size: .95rem; }
+  .step::after{
+    content: "";
+    position: absolute; left: 1.6rem; right: 1.6rem; bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(60,230,180,.5), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms var(--ease-out) 250ms;
+  }
+  .step.in::after{ transform: scaleX(1); }
+
+  /* ============ Machine de test ============ */
+  .machine{
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 0%, rgba(60,230,180,.05), transparent 55%),
+      var(--panel);
+    padding: clamp(1.6rem, 4vw, 3rem);
+  }
+  .machine svg{ width: 100%; height: auto; display: block; }
+  .fan-blades{
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: spin 6s linear infinite;
+  }
+  .fan-blades.slow{ animation-duration: 9s; }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .specs{ list-style: none; }
+  .specs li{
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .specs li:last-child{ border-bottom: 0; }
+  .specs .k{
+    font-family: var(--mono); font-size: .78rem;
+    color: var(--faint); text-transform: uppercase; letter-spacing: .08em;
+  }
+  .specs .v{ font-weight: 600; letter-spacing: -.015em; text-align: right; }
+  .specs .v em{ font-style: normal; color: var(--mint); }
+  .machine .note{ margin-top: 1.4rem; color: var(--muted); font-size: .92rem; max-width: 40ch; }
+
+  /* ============ Terminal ============ */
+  .install{
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .install h2{
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    font-weight: 700; letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+  .install p{ margin-top: 1.1rem; color: var(--muted); max-width: 40ch; }
+  .terminal{
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #0A0C10;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -30px rgba(0,0,0,.8);
+  }
+  .terminal .tbar{
+    display: flex; align-items: center; gap: .5rem;
+    padding: .7rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .terminal .tbar i{
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #2A2F3A;
+  }
+  .terminal .tbar i:nth-child(1){ background: #3A3F4C; }
+  .terminal .tbar .tname{
+    margin-left: .6rem;
+    font-family: var(--mono); font-size: .74rem; color: var(--faint);
+  }
+  .terminal .tbody{
+    padding: 1.2rem 1.3rem 1.4rem;
+    font-family: var(--mono);
+    font-size: clamp(.8rem, 1.6vw, .92rem);
+    line-height: 1.9;
+    min-height: 11.5em;
+  }
+  .terminal .prompt{ color: var(--mint); }
+  .terminal .typed{ color: var(--ink); }
+  .terminal .caret{
+    display: inline-block;
+    width: .55em; height: 1.15em;
+    background: var(--mint);
+    vertical-align: text-bottom;
+    animation: blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity: 0; } }
+  .terminal .out{ opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); }
+  .terminal .out.show{ opacity: 1; transform: translateY(0); }
+  .terminal .out .ok{ color: var(--mint); }
+  .terminal .out .dim{ color: var(--faint); }
+  .copy-row{
+    display: flex; align-items: center; gap: .8rem;
+    margin-top: 1.1rem;
+  }
+  .copy-row .cmd{
+    font-family: var(--mono); font-size: .85rem; color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .55rem .9rem;
+  }
+  .btn-copy.done{ background: var(--mint); color: #052018; border-color: var(--mint); }
+
+  /* ============ Pied de page ============ */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 3.2rem 0 2.6rem;
+    margin-top: 2rem;
+  }
+  .foot{
+    display: flex; flex-wrap: wrap; gap: 1.6rem;
+    align-items: center; justify-content: space-between;
+  }
+  .foot .links{ display: flex; gap: 1.4rem; }
+  .foot .links a{
+    font-size: .88rem; color: var(--muted); text-decoration: none;
+    transition: color 160ms ease;
+  }
+  .foot .links a:hover{ color: var(--mint); }
+  .foot .colophon{
+    width: 100%;
+    margin-top: 1.8rem;
+    font-family: var(--mono); font-size: .74rem; color: var(--faint);
+    display: flex; flex-wrap: wrap; gap: .4rem 1.6rem;
+  }
+
+  /* ============ Adaptation ============ */
+  @media (max-width: 880px){
+    section{ padding: 4.5rem 0; }
+    .feature, .machine, .install{ grid-template-columns: 1fr; gap: 2rem; }
+    .grid-3, .steps{ grid-template-columns: 1fr; }
+    .sec-head{ flex-direction: column; gap: .4rem; }
+    .hero{ padding-top: 7rem; }
+    .bar nav a.navlink{ display: none; }
+  }
+
+  /* ============ Mouvement réduit ============ */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .reveal{ opacity: 1; transform: none; transition: none; }
+    .hero .rise{ animation-duration: .01s; }
+    .fan-blades, .hero .status .pulse, .hero .scroll-cue,
+    .feature .thumb .streams i, .terminal .caret{ animation: none; }
+    .caret{ opacity: 1; }
+    #glow{ display: none; }
+    *{ transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="glow" aria-hidden="true"></div>
+
+<header id="topbar">
+  <div class="wrap bar">
+    <a class="mark" href="#top"><span class="dot" aria-hidden="true"></span>OPENSOURCE&nbsp;LAB</a>
+    <nav>
+      <a class="navlink" href="#derniere-video">Dernière vidéo</a>
+      <a class="navlink" href="#videos">Vidéos</a>
+      <a class="btn btn-primary btn-sm" href="#s-abonner">S'abonner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Héros ===== -->
+  <section class="hero" aria-label="Accueil">
+    <div class="wrap">
+      <h1 class="rise" style="--d:80ms">Des IA locales,<br>testées chez toi.</h1>
+      <p class="sub rise" style="--d:220ms">
+        Je teste des modèles et des logiciels libres chez moi, sur une carte graphique
+        à <strong>12 Go</strong>. Et je te donne les <strong>réglages exacts</strong>
+        pour que ça tourne sur ta machine aussi.
+      </p>
+      <div class="cta rise" style="--d:360ms">
+        <a class="btn btn-primary" id="s-abonner" href="#derniere-video">S'abonner</a>
+        <a class="btn btn-ghost" href="#derniere-video">Voir la dernière vidéo</a>
+      </div>
+      <p class="status rise" style="--d:520ms">
+        <span class="pulse" aria-hidden="true"></span>
+        en test en ce moment&nbsp;: Qwen 4 · 50 tokens/s sur 12 Go
+      </p>
+    </div>
+    <svg class="scroll-cue" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M3 6.5L9 12.5L15 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </section>
+
+  <!-- ===== Dernière vidéo ===== -->
+  <section id="derniere-video" aria-labelledby="derniere-titre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="derniere-titre">La dernière vidéo</h2>
+        <span class="hint">sortie cette semaine</span>
+      </div>
+      <div class="feature">
+        <a class="thumb reveal" href="#derniere-video" aria-label="Lire : Qwen 4 chez toi en un clic">
+          <div class="stage">
+            <span class="chip">RTX 3060 · 12 Go</span>
+            <span class="big">QWEN&nbsp;4</span>
+            <span class="small">sur 12 Go · 50 tokens/s</span>
+            <div class="streams" aria-hidden="true">
+              <i style="--h:55%;--bd:0s"></i><i style="--h:80%;--bd:.15s"></i><i style="--h:40%;--bd:.3s"></i>
+              <i style="--h:95%;--bd:.45s"></i><i style="--h:60%;--bd:.6s"></i><i style="--h:75%;--bd:.75s"></i>
+              <i style="--h:45%;--bd:.9s"></i><i style="--h:85%;--bd:1.05s"></i><i style="--h:65%;--bd:1.2s"></i>
+              <i style="--h:90%;--bd:1.35s"></i><i style="--h:50%;--bd:1.5s"></i><i style="--h:70%;--bd:1.65s"></i>
+            </div>
+          </div>
+          <span class="duration">14:37</span>
+          <span class="play" aria-hidden="true">
+            <span class="ring">
+              <svg width="22" height="24" viewBox="0 0 22 24" fill="#052018"><path d="M0 0L22 12L0 24Z"/></svg>
+            </span>
+          </span>
+        </a>
+        <div class="meta reveal" style="--d:120ms">
+          <h3>Qwen 4 chez toi en un clic</h3>
+          <p>
+            Installation complète, réglages de quantification, et les vraies mesures :
+            vitesse, mémoire, température. Sans tricher, sans config exotique.
+          </p>
+          <div class="facts">
+            <span class="fact">14:37</span>
+            <span class="fact">llama.cpp</span>
+            <span class="fact">Q4_K_M</span>
+            <span class="fact">50 tokens/s</span>
+          </div>
+          <a class="btn btn-primary" href="#derniere-video">Regarder la vidéo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Vidéos récentes ===== -->
+  <section id="videos" aria-labelledby="videos-titre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="videos-titre">Vidéos récentes</h2>
+        <span class="hint">trois derniers tests</span>
+      </div>
+      <div class="grid-3">
+        <a class="card reveal" href="#videos" style="--d:0ms">
+          <div class="thumb t-inkling">
+            <div class="stage">
+              <span class="big">INKLING<br>2 MINI</span>
+              <span class="small">petit modèle, grand débrouillard</span>
+            </div>
+            <span class="duration">9:42</span>
+            <span class="play" aria-hidden="true">
+              <span class="ring"><svg width="22" height="24" viewBox="0 0 22 24" fill="#052018"><path d="M0 0L22 12L0 24Z"/></svg></span>
+            </span>
+          </div>
+          <h4>Inkling 2 Mini : le modèle qui tient dans 6 Go</h4>
+          <p class="when">il y a 6 jours</p>
+        </a>
+        <a class="card reveal" href="#videos" style="--d:90ms">
+          <div class="thumb t-ponytail">
+            <div class="stage">
+              <span class="big">PONYTAIL</span>
+              <span class="small">test complet chez soi</span>
+            </div>
+            <span class="duration">12:05</span>
+            <span class="play" aria-hidden="true">
+              <span class="ring"><svg width="22" height="24" viewBox="0 0 22 24" fill="#052018"><path d="M0 0L22 12L0 24Z"/></svg></span>
+            </span>
+          </div>
+          <h4>Ponytail : ça vaut le détour ?</h4>
+          <p class="when">il y a 2 semaines</p>
+        </a>
+        <a class="card reveal" href="#videos" style="--d:180ms">
+          <div class="thumb t-tools">
+            <div class="toolgrid" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="stage">
+              <span class="big">QUEL<br>OUTIL&nbsp;?</span>
+              <span class="small">coder en local en 2025</span>
+            </div>
+            <span class="duration">18:23</span>
+            <span class="play" aria-hidden="true">
+              <span class="ring"><svg width="22" height="24" viewBox="0 0 22 24" fill="#052018"><path d="M0 0L22 12L0 24Z"/></svg></span>
+            </span>
+          </div>
+          <h4>Quel outil pour coder en local ?</h4>
+          <p class="when">il y a 3 semaines</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Comment je teste ===== -->
+  <section id="methode" aria-labelledby="methode-titre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="methode-titre">Comment je teste</h2>
+        <span class="hint">toujours la même méthode</span>
+      </div>
+      <div class="steps">
+        <article class="step reveal" style="--d:0ms">
+          <div class="num" data-count="1" aria-label="1">0</div>
+          <h3>J'installe</h3>
+          <p>Le modèle, depuis zéro, sur ma machine du quotidien. Si l'install demande un virement crypto, je te le dis tout de suite.</p>
+        </article>
+        <article class="step reveal" style="--d:110ms">
+          <div class="num" data-count="2" aria-label="2">0</div>
+          <h3>Je mesure</h3>
+          <p>Tokens par seconde, mémoire utilisée, température. Des chiffres, pas des impressions.</p>
+        </article>
+        <article class="step reveal" style="--d:220ms">
+          <div class="num" data-count="3" aria-label="3">0</div>
+          <h3>Je te donne la commande</h3>
+          <p>Une ligne à copier-coller, les réglages exacts, et ce que tu dois voir à l'écran.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Machine de test ===== -->
+  <section id="machine" aria-labelledby="machine-titre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="machine-titre">La machine de test</h2>
+        <span class="hint">la même que la tienne, à peu près</span>
+      </div>
+      <div class="machine reveal">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Schéma de la machine de test : une RTX 3060 12 Go, 62 Go de mémoire vive, sous Linux">
+          <defs>
+            <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#12151D"/>
+              <stop offset="1" stop-color="#0C0E14"/>
+            </linearGradient>
+          </defs>
+          <!-- bus -->
+          <path d="M40 250 H480" stroke="rgba(237,238,242,.14)" stroke-width="2"/>
+          <path d="M120 250 V210 M270 250 V196 M420 250 V214" stroke="rgba(237,238,242,.14)" stroke-width="2"/>
+          <circle cx="120" cy="250" r="4" fill="#3CE6B4" opacity=".8"/>
+          <circle cx="270" cy="250" r="4" fill="#3CE6B4" opacity=".8"/>
+          <circle cx="420" cy="250" r="4" fill="#3CE6B4" opacity=".8"/>
+          <!-- carte graphique -->
+          <g>
+            <rect x="52" y="70" width="220" height="140" rx="10" fill="url(#pcb)" stroke="rgba(237,238,242,.16)"/>
+            <rect x="52" y="70" width="220" height="10" rx="5" fill="#3CE6B4" opacity=".35"/>
+            <circle cx="118" cy="140" r="38" fill="#0A0C11" stroke="rgba(237,238,242,.18)"/>
+            <g class="fan-blades" stroke="rgba(237,238,242,.4)" stroke-width="5" stroke-linecap="round">
+              <path d="M118 140 L118 108"/><path d="M118 140 L146 156"/><path d="M118 140 L90 156"/>
+            </g>
+            <circle cx="118" cy="140" r="7" fill="#1A1E28" stroke="rgba(237,238,242,.25)"/>
+            <circle cx="216" cy="140" r="30" fill="#0A0C11" stroke="rgba(237,238,242,.18)"/>
+            <g class="fan-blades slow" stroke="rgba(237,238,242,.4)" stroke-width="5" stroke-linecap="round">
+              <path d="M216 140 L216 116"/><path d="M216 140 L237 152"/><path d="M216 140 L195 152"/>
+            </g>
+            <circle cx="216" cy="140" r="6" fill="#1A1E28" stroke="rgba(237,238,242,.25)"/>
+            <text x="162" y="238" text-anchor="middle" fill="#EDEEF2" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700">RTX 3060</text>
+            <text x="162" y="258" text-anchor="middle" fill="#3CE6B4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">12 Go GDDR6</text>
+          </g>
+          <!-- mémoire vive -->
+          <g>
+            <rect x="318" y="96" width="18" height="118" rx="3" fill="url(#pcb)" stroke="rgba(237,238,242,.16)"/>
+            <rect x="344" y="96" width="18" height="118" rx="3" fill="url(#pcb)" stroke="rgba(237,238,242,.16)"/>
+            <rect x="370" y="96" width="18" height="118" rx="3" fill="url(#pcb)" stroke="rgba(237,238,242,.16)"/>
+            <rect x="396" y="96" width="18" height="118" rx="3" fill="url(#pcb)" stroke="rgba(237,238,242,.16)"/>
+            <rect x="318" y="96" width="96" height="6" fill="#3CE6B4" opacity=".3"/>
+            <text x="366" y="238" text-anchor="middle" fill="#EDEEF2" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700">62 Go</text>
+            <text x="366" y="258" text-anchor="middle" fill="rgba(237,238,242,.55)" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">DDR4</text>
+          </g>
+          <!-- système -->
+          <g>
+            <rect x="446" y="130" width="52" height="84" rx="8" fill="url(#pcb)" stroke="rgba(237,238,242,.16)"/>
+            <circle cx="472" cy="158" r="11" fill="none" stroke="#3CE6B4" stroke-width="2.5"/>
+            <path d="M472 152 a6 6 0 0 1 0 12" fill="none" stroke="#3CE6B4" stroke-width="2.5"/>
+            <text x="472" y="192" text-anchor="middle" fill="#EDEEF2" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700">Linux</text>
+            <text x="472" y="238" text-anchor="middle" fill="rgba(237,238,242,.55)" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">Debian</text>
+          </g>
+          <text x="40" y="284" fill="rgba(237,238,242,.38)" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">atelier de test · tout tourne ici, rien dans le cloud</text>
+        </svg>
+        <div>
+          <ul class="specs">
+            <li><span class="k">Carte graphique</span><span class="v">RTX 3060 · <em>12 Go</em></span></li>
+            <li><span class="k">Mémoire vive</span><span class="v"><em>62 Go</em> DDR4</span></li>
+            <li><span class="k">Système</span><span class="v">Linux · Debian</span></li>
+            <li><span class="k">Ce que je mesure</span><span class="v">tokens/s · VRAM · °C</span></li>
+          </ul>
+          <p class="note">
+            Pas de machine de labo. Ce que je montre ici, tu peux grosso modo
+            le refaire chez toi — c'est tout l'intérêt.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Installe-le en une ligne ===== -->
+  <section id="installation" aria-labelledby="install-titre">
+    <div class="wrap">
+      <div class="install">
+        <div class="reveal">
+          <h2 id="install-titre">Installe-le en une ligne</h2>
+          <p>
+            Le script fait tout : il télécharge le modèle, choisit la quantification
+            qui rentre dans 12 Go, et lance le serveur. À copier-coller dans un terminal.
+          </p>
+          <div class="copy-row">
+            <button class="btn btn-ghost btn-sm btn-copy" id="copy-btn" type="button">Copier</button>
+            <span class="cmd" id="cmd-text">bash qwen4.sh</span>
+          </div>
+        </div>
+        <div class="reveal" style="--d:120ms">
+          <div class="terminal" aria-label="Fenêtre de terminal de démonstration">
+            <div class="tbar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="tname">qwen4@atelier — bash</span>
+            </div>
+            <div class="tbody">
+              <div><span class="prompt">$</span> <span class="typed" id="typed"></span><span class="caret" id="caret" aria-hidden="true"></span></div>
+              <div class="out" id="out1"><span class="ok">✓</span> llama.cpp compilé <span class="dim">(42 s)</span></div>
+              <div class="out" id="out2"><span class="ok">✓</span> qwen4 12B · Q4_K_M <span class="dim">chargé en 4,2 s</span></div>
+              <div class="out" id="out3"><span class="ok">→</span> prêt : <span class="ok">50 tokens/s</span> <span class="dim">sur 12 Go</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="mark" href="#top"><span class="dot" aria-hidden="true"></span>OPENSOURCE&nbsp;LAB</a>
+    <nav class="links" aria-label="Liens">
+      <a href="#videos">Vidéos</a>
+      <a href="#methode">Méthode</a>
+      <a href="#machine">Machine</a>
+      <a href="#installation">Installation</a>
+    </nav>
+    <div class="colophon">
+      <span>© <span id="year">2025</span> OPENSOURCE LAB</span>
+      <span>testé chez soi, expliqué simplement</span>
+      <span>aucun tracker, rien à casher</span>
+    </div>
+  </div>
+</footer>
+
+<noscript><style>.reveal{opacity:1;transform:none}.hero .rise{opacity:1;transform:none;animation:none}</style></noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------- Année du pied de page ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
+
+  /* ---------- Barre du haut au défilement ---------- */
+  var topbar = document.getElementById("topbar");
+  function onScroll() {
+    if (topbar) { topbar.classList.toggle("scrolled", window.scrollY > 10); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Curseur lumineux ---------- */
+  var glow = document.getElementById("glow");
+  if (glow) {
+    if (!finePointer || reduceMotion) {
+      glow.style.display = "none";
+    } else {
+      var gx = window.innerWidth / 2, gy = window.innerHeight / 2;
+      var tx = gx, ty = gy;
+      var moved = false;
+      window.addEventListener("pointermove", function (e) {
+        tx = e.clientX; ty = e.clientY;
+        if (!moved) { moved = true; gx = tx; gy = ty; }
+      }, { passive: true });
+      (function glowLoop() {
+        gx += (tx - gx) * 0.12;
+        gy += (ty - gy) * 0.12;
+        glow.style.transform = "translate3d(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px,0)";
+        window.requestAnimationFrame(glowLoop);
+      })();
+    }
+  }
+
+  /* ---------- Compteur des étapes ---------- */
+  function countUp(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reduceMotion) { el.textContent = String(target); return; }
+    var dur = 900;
+    var t0 = null;
+    function tick(ts) {
+      if (t0 === null) { t0 = ts; }
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3); /* ease-out cubique */
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) { window.requestAnimationFrame(tick); }
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  /* ---------- Terminal : dactylographie ---------- */
+  var terminalStarted = false;
+  function startTerminal() {
+    if (terminalStarted) { return; }
+    terminalStarted = true;
+    var typed = document.getElementById("typed");
+    var caret = document.getElementById("caret");
+    var outs = [
+      document.getElementById("out1"),
+      document.getElementById("out2"),
+      document.getElementById("out3")
+    ];
+    var cmd = "bash qwen4.sh";
+    if (!typed) { return; }
+    if (reduceMotion) {
+      typed.textContent = cmd;
+      if (caret) { caret.style.display = "none"; }
+      outs.forEach(function (o) { if (o) { o.classList.add("show"); } });
+      return;
+    }
+    var i = 0;
+    function typeChar() {
+      if (i < cmd.length) {
+        typed.textContent += cmd.charAt(i);
+        i += 1;
+        window.setTimeout(typeChar, 85);
+      } else {
+        window.setTimeout(function () {
+          outs.forEach(function (o, idx) {
+            window.setTimeout(function () {
+              if (o) { o.classList.add("show"); }
+            }, idx * 420);
+          });
+        }, 350);
+      }
+    }
+    window.setTimeout(typeChar, 450);
+  }
+
+  /* ---------- Révélations au défilement ---------- */
+  var revealEls = document.querySelectorAll(".reveal, .step");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        var el = entry.target;
+        el.classList.add("in");
+        var counter = el.querySelector("[data-count]");
+        if (counter) { countUp(counter); }
+        if (el.querySelector(".terminal")) { startTerminal(); }
+        io.unobserve(el);
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-count");
+    });
+    startTerminal();
+  }
+
+  /* ---------- Bouton Copier ---------- */
+  var copyBtn = document.getElementById("copy-btn");
+  if (copyBtn) {
+    var resetTimer = null;
+    copyBtn.addEventListener("click", function () {
+      var text = "bash qwen4.sh";
+      function done() {
+        copyBtn.textContent = "Copié ✓";
+        copyBtn.classList.add("done");
+        if (resetTimer) { window.clearTimeout(resetTimer); }
+        resetTimer = window.setTimeout(function () {
+          copyBtn.textContent = "Copier";
+          copyBtn.classList.remove("done");
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    });
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) { /* rien à faire de plus */ }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- Mode démonstration (?demo=1) ---------- */
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("demo") === "1") {
+    runDemo();
+  }
+
+  function runDemo() {
+    if (glow) { glow.style.display = "none"; } /* pas de souris en démo */
+    var DOWN = 20000;   /* descente : 20 s */
+    var HOLD = 2200;    /* pause en bas */
+    var UP = 1600;      /* remontée douce */
+    var cancelled = false;
+    var startTs = null;
+
+    function cancelDemo() { cancelled = true; }
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (evt) {
+      window.addEventListener(evt, cancelDemo, { passive: true });
+    });
+
+    function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
+
+    function frame(ts) {
+      if (cancelled) { return; }
+      if (startTs === null) { startTs = ts; }
+      var elapsed = ts - startTs;
+      var max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+
+      /* behavior "instant" : on ignore le scroll-behavior:smooth du CSS,
+         qui se battrait avec la boucle image par image */
+      if (elapsed <= DOWN) {
+        window.scrollTo({ top: max * easeInOutSine(elapsed / DOWN), behavior: "instant" });
+      } else if (elapsed <= DOWN + HOLD) {
+        window.scrollTo({ top: max, behavior: "instant" });
+      } else if (elapsed <= DOWN + HOLD + UP) {
+        var p = (elapsed - DOWN - HOLD) / UP;
+        window.scrollTo({ top: max * (1 - easeInOutSine(p)), behavior: "instant" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        startTs = null; /* la boucle recommence toute seule */
+      }
+      window.requestAnimationFrame(frame);
+    }
+    window.requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

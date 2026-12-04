@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Bac à matières</title>
+<style>
+  :root{
+    --bg:#0d0f14; --panel:#1a1e28; --panel2:#232836; --text:#dfe3ec;
+    --muted:#8a91a3; --accent:#5ab0ff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%; overflow:hidden;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    display:flex; flex-direction:column;
+  }
+  header{
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+    padding:10px 14px; background:var(--panel);
+    border-bottom:1px solid #2a3040;
+    user-select:none; -webkit-user-select:none;
+  }
+  .tools{display:flex; flex-wrap:wrap; gap:6px;}
+  .tools button{
+    display:flex; align-items:center; gap:7px;
+    background:var(--panel2); color:var(--text);
+    border:2px solid transparent; border-radius:10px;
+    padding:7px 12px; font-size:14px; cursor:pointer;
+    transition:background .12s, border-color .12s, transform .05s;
+  }
+  .tools button:hover{background:#2c3242;}
+  .tools button:active{transform:scale(.96);}
+  .tools button.active{
+    border-color:var(--accent);
+    background:#274058;
+    box-shadow:0 0 8px rgba(90,176,255,.35);
+  }
+  .swatch{
+    width:14px; height:14px; border-radius:4px; flex:none;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);
+  }
+  kbd{
+    font-family:inherit; font-size:11px; color:var(--muted);
+    background:#171b24; border:1px solid #303748; border-radius:4px;
+    padding:0 5px; line-height:16px;
+  }
+  .ctrl{
+    display:flex; align-items:center; gap:8px;
+    background:var(--panel2); border-radius:10px; padding:6px 12px;
+    font-size:13px; color:var(--muted);
+  }
+  .ctrl input[type=range]{width:110px; accent-color:var(--accent);}
+  .ctrl b{color:var(--text); min-width:20px; text-align:center;}
+  .actions{display:flex; gap:6px;}
+  .actions button{
+    background:var(--panel2); color:var(--text); border:none;
+    border-radius:10px; padding:8px 14px; font-size:14px; cursor:pointer;
+  }
+  .actions button:hover{background:#2c3242;}
+  .stats{
+    margin-left:auto; font-size:13px; color:var(--muted);
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .stats b{color:var(--text);}
+  #badge{
+    display:none; background:#3a2c14; color:#f0b45a;
+    border:1px solid #6b4d1d; border-radius:8px; padding:4px 10px; font-size:12px;
+  }
+  main{flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  canvas{
+    image-rendering:pixelated; image-rendering:crisp-edges;
+    touch-action:none; cursor:crosshair; display:block;
+    border-radius:6px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="tools" id="tools"></div>
+  <div class="ctrl">
+    <label for="brush">Taille du pinceau</label>
+    <input type="range" id="brush" min="1" max="40" value="5">
+    <b id="brushVal">5</b>
+  </div>
+  <div class="actions">
+    <button id="pauseBtn" title="Espace">⏸ Pause</button>
+    <button id="clearBtn">🗑 Effacer tout</button>
+  </div>
+  <span id="badge">▶ Mode démo</span>
+  <div class="stats">Particules&nbsp;: <b id="pCount">0</b> &nbsp;·&nbsp; <b id="fps">0</b> i/s</div>
+</header>
+<main id="stage"><canvas id="cv"></canvas></main>
+
+<script>
+"use strict";
+// ---------- Matières ----------
+const EMPTY=0, SAND=1, WATER=2, OIL=3, FIRE=4, LAVA=5, STONE=6, WALL=7, VAPOR=8,
+      WOOD=9, ACID=10, GLASS=11, SMOKE=12, SMOKEG=13;
+
+const TOOLBAR=[
+  {mat:SAND,  name:"Sable", color:"#d8b878"},
+  {mat:WATER, name:"Eau",   color:"#3f8fd6"},
+  {mat:OIL,   name:"Huile", color:"#7a4f22"},
+  {mat:FIRE,  name:"Feu",   color:"#ff7a2a"},
+  {mat:LAVA,  name:"Lave",  color:"#ff4517"},
+  {mat:WALL,  name:"Mur",   color:"#a9aeb8"},
+  {mat:EMPTY, name:"Gomme", color:"#0d0f14"},
+  {mat:WOOD,  name:"Bois",  color:"#96612f"},
+  {mat:ACID,  name:"Acide", color:"#54e846"},
+];
+
+// ---------- État global ----------
+const CELL=4;                       // taille d'une cellule en pixels écran
+const cv=document.getElementById("cv");
+const ctx=cv.getContext("2d");
+let W=0, H=0;                       // dimensions de la grille (en cellules)
+let type, shade, life, stamp;       // tampons de la simulation
+let img;                            // ImageData du rendu
+let frameId=0;
+let paused=false;
+let currentMat=SAND;
+let brushSize=5;
+let particles=0;
+
+const DEMO = new URLSearchParams(location.search).get("demo")==="1";
+
+// ---------- Palette ----------
+// 16 variantes par matière pour la texture
+const PAL=[]; // PAL[mat] = Uint8Array(16*3)
+(function buildPalette(){
+  const defs={
+    [SAND]:  [216,184,120, 20],
+    [WATER]: [ 58,128,200, 14],
+    [OIL]:   [118, 78, 36, 12],
+    [LAVA]:  [235, 92, 18, 26],
+    [STONE]: [112,114,120, 12],
+    [WALL]:  [168,173,183, 10],
+    [VAPOR]: [196,200,210, 12],
+    [WOOD]:  [132, 88, 48, 16],
+    [ACID]:  [ 72,226, 64, 22],
+    [GLASS]: [178,210,232,  9],
+    [SMOKE]: [116,118,124, 12],
+    [SMOKEG]: [ 96,214, 86, 20],
+  };
+  for(const key of Object.keys(defs)){
+    const m=+key;
+    const [r,g,b,v]=defs[key];
+    const arr=new Uint8Array(16*3);
+    for(let k=0;k<16;k++){
+      arr[k*3  ]=Math.max(0,Math.min(255, r +((Math.random()*2-1)*v)|0));
+      arr[k*3+1]=Math.max(0,Math.min(255, g +((Math.random()*2-1)*v)|0));
+      arr[k*3+2]=Math.max(0,Math.min(255, b +((Math.random()*2-1)*v)|0));
+    }
+    PAL[m]=arr;
+  }
+})();
+const BG=[13,15,20];
+
+// ---------- Grille ----------
+function allocGrid(){
+  type =new Uint8Array(W*H);
+  shade=new Uint8Array(W*H);
+  life =new Uint16Array(W*H);
+  stamp=new Int32Array(W*H);
+  img=ctx.createImageData(W,H);
+  // fond opaque dès le départ
+  const d=img.data;
+  for(let i=0;i<W*H;i++){ d[i*4]=BG[0]; d[i*4+1]=BG[1]; d[i*4+2]=BG[2]; d[i*4+3]=255; }
+}
+function clearAll(){ type.fill(0); life.fill(0); }
+
+function resize(){
+  const stage=document.getElementById("stage");
+  const aw=Math.max(80, Math.floor(stage.clientWidth /CELL));
+  const ah=Math.max(80, Math.floor(stage.clientHeight/CELL));
+  W=aw; H=ah;
+  cv.width=W; cv.height=H;
+  cv.style.width =(W*CELL)+"px";
+  cv.style.height=(H*CELL)+"px";
+  allocGrid();
+}
+
+function setCell(x,y,mat){
+  if(x<0||x>=W||y<0||y>=H) return;
+  const i=y*W+x;
+  if(type[i]===mat) return;
+  type[i]=mat;
+  shade[i]=(Math.random()*255)|0;
+  if(mat===FIRE) life[i]=60+((Math.random()*50)|0);
+  else if(mat===VAPOR) life[i]=70+((Math.random()*60)|0);
+  else if(mat===SMOKE||mat===SMOKEG) life[i]=50+((Math.random()*50)|0);
+  else if(mat===ACID) life[i]=110+((Math.random()*90)|0);
+  else life[i]=0;
+}
+function spawnRect(x0,y0,x1,y1,mat,prob){
+  const p = prob===undefined ? 1 : prob;
+  for(let y=Math.max(0,y0);y<Math.min(H,y1);y++){
+    for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){
+      if(p>=1 || Math.random()<p){
+        const i=y*W+x;
+        if(type[i]===EMPTY) setCell(x,y,mat);
+      }
+    }
+  }
+}
+
+// ---------- Simulation ----------
+function swap(a,b){
+  let t=type[a]; type[a]=type[b]; type[b]=t;
+  t=shade[a]; shade[a]=shade[b]; shade[b]=t;
+  t=life[a]; life[a]=life[b]; life[b]=t;
+  stamp[a]=frameId; stamp[b]=frameId;
+}
+function ignite(i){ type[i]=FIRE; life[i]=50+((Math.random()*60)|0); shade[i]=(Math.random()*255)|0; }
+
+const isFluid=t=>t===WATER||t===OIL;
+
+function stepSand(i,x,y){
+  // au contact de la lave, le sable devient du verre ; la lave refroidit parfois en pierre
+  let lavaJ=-1;
+  if(y>0&&type[i-W]===LAVA) lavaJ=i-W;
+  else if(x>0&&type[i-1]===LAVA) lavaJ=i-1;
+  else if(x<W-1&&type[i+1]===LAVA) lavaJ=i+1;
+  else if(y<H-1&&type[i+W]===LAVA) lavaJ=i+W;
+  if(lavaJ>=0 && Math.random()<0.3){
+    type[i]=GLASS; shade[i]=(Math.random()*255)|0; life[i]=0;
+    if(Math.random()<0.3){ type[lavaJ]=STONE; shade[lavaJ]=(Math.random()*255)|0; life[lavaJ]=0; }
+    return;
+  }
+  if(y>=H-1) return;
+  const b=i+W, tb=type[b];
+  if(tb===EMPTY || isFluid(tb)){ swap(i,b); return; }
+  const d=Math.random()<0.5?1:-1;
+  for(let k=0;k<2;k++){
+    const dd=k===0?d:-d;
+    const nx=x+dd;
+    if(nx<0||nx>=W) continue;
+    const tj=type[b+dd];
+    if(tj===EMPTY || isFluid(tj)){ swap(i,b+dd); return; }
+  }
+}
+
+function stepLiquid(i,x,y,isOil){
+  // L'huile s'enflamme au contact du feu ou de la lave
+  if(isOil){
+    if(y>0 && (type[i-W]===FIRE || type[i-W]===LAVA)){ ignite(i); return; }
+    if(x>0 && (type[i-1]===FIRE || type[i-1]===LAVA)){ ignite(i); return; }
+    if(x<W-1 && (type[i+1]===FIRE || type[i+1]===LAVA)){ ignite(i); return; }
+    if(y<H-1 && (type[i+W]===FIRE || type[i+W]===LAVA)){ ignite(i); return; }
+  }
+  flowLiquid(i,x,y);
+}
+
+// Écoulement générique des liquides (eau, huile, acide)
+function flowLiquid(i,x,y){
+  if(y>=H-1) return;
+  const b=i+W, tb=type[b];
+  if(tb===EMPTY){ swap(i,b); return; }
+  // densités : l'eau et l'acide coulent à travers l'huile ; l'huile remonte à travers l'eau
+  if((tb===WATER||tb===OIL) && tb!==type[i]){ swap(i,b); return; }
+  const d=Math.random()<0.5?1:-1;
+  for(let k=0;k<2;k++){
+    const dd=k===0?d:-d;
+    const nx=x+dd;
+    if(nx<0||nx>=W) continue;
+    if(type[b+dd]===EMPTY){ swap(i,b+dd); return; }
+  }
+  if(Math.random()<0.85){
+    const nx=x+d;
+    if(nx>=0&&nx<W&&type[i+d]===EMPTY){ swap(i,i+d); }
+  }
+}
+
+function stepFire(i,x,y){
+  if(--life[i]<=0){
+    type[i]=EMPTY;
+    // un peu de fumée grise quand la flamme s'éteint
+    if(y>0 && type[i-W]===EMPTY && Math.random()<0.35){
+      type[i-W]=SMOKE; life[i-W]=40+((Math.random()*40)|0); shade[i-W]=(Math.random()*255)|0;
+    }
+    return;
+  }
+  // contact avec l'eau -> s'éteint ; contact avec l'huile -> enflamme
+  const touchesWater=(y>0&&type[i-W]===WATER)||(x>0&&type[i-1]===WATER)||
+                     (x<W-1&&type[i+1]===WATER)||(y<H-1&&type[i+W]===WATER);
+  if(touchesWater){ type[i]=EMPTY; return; }
+  if(y>0     && type[i-W]===OIL && Math.random()<0.4){ ignite(i-W); }
+  if(x>0     && type[i-1]===OIL && Math.random()<0.4){ ignite(i-1); }
+  if(x<W-1   && type[i+1]===OIL && Math.random()<0.4){ ignite(i+1); }
+  if(y<H-1   && type[i+W]===OIL && Math.random()<0.4){ ignite(i+W); }
+  // la flamme monte lentement : elle reste un moment au contact du combustible
+  if(y>0 && Math.random()<0.3){
+    if(type[i-W]===EMPTY){ swap(i,i-W); return; }
+    const d=Math.random()<0.5?1:-1;
+    const nx=x+d;
+    if(nx>=0&&nx<W&&type[i-W+d]===EMPTY){ swap(i,i-W+d); return; }
+  }
+}
+
+function stepLava(i,x,y){
+  // contact avec l'eau : l'eau devient vapeur, la lave devient pierre
+  for(let k=0;k<4;k++){
+    let j=-1;
+    if(k===0&&y>0) j=i-W;
+    else if(k===1&&y<H-1) j=i+W;
+    else if(k===2&&x>0) j=i-1;
+    else if(k===3&&x<W-1) j=i+1;
+    if(j<0) continue;
+    if(type[j]===WATER){
+      type[j]=VAPOR; life[j]=80+((Math.random()*60)|0); shade[j]=(Math.random()*255)|0;
+      type[i]=STONE; life[i]=0; shade[i]=(Math.random()*255)|0;
+      return;
+    }
+    if(type[j]===OIL && Math.random()<0.3){ ignite(j); }
+    // le sable au contact de la lave devient du verre
+    if(type[j]===SAND && Math.random()<0.06){
+      type[j]=GLASS; shade[j]=(Math.random()*255)|0; life[j]=0;
+    }
+  }
+  // coule lentement
+  const r=Math.random();
+  if(y>=H-1) return;
+  if(r<0.30 && type[i+W]===EMPTY){ swap(i,i+W); return; }
+  if(r<0.55){
+    const d=Math.random()<0.5?1:-1;
+    const nx=x+d;
+    if(nx>=0&&nx<W&&type[i+W+d]===EMPTY){ swap(i,i+W+d); return; }
+  }
+  if(r<0.68){
+    const d=Math.random()<0.5?1:-1;
+    const nx=x+d;
+    if(nx>=0&&nx<W&&type[i+d]===EMPTY){ swap(i,i+d); return; }
+  }
+}
+
+function stepVapor(i,x,y,throughWater){
+  if(--life[i]<=0){ type[i]=EMPTY; return; }
+  if(Math.random()<0.85){
+    if(y>0){
+      // la vapeur traverse l'eau en remontant ; la fumée, non
+      const tb=type[i-W];
+      if(tb===EMPTY || (throughWater && tb===WATER)){ swap(i,i-W); return; }
+      const d=Math.random()<0.5?1:-1;
+      const nx=x+d;
+      if(nx>=0&&nx<W){
+        const td=type[i-W+d];
+        if(td===EMPTY||td===WATER){ swap(i,i-W+d); return; }
+      }
+    }
+  }
+  if(Math.random()<0.4){
+    const d=Math.random()<0.5?1:-1;
+    const nx=x+d;
+    if(nx>=0&&nx<W&&type[i+d]===EMPTY){ swap(i,i+d); }
+  }
+}
+
+// Le bois est solide, mais brûle lentement au contact du feu ou de la lave,
+// en produisant des flammes et un peu de fumée grise
+function stepWood(i,x,y){
+  const hot=(y>0&&(type[i-W]===FIRE||type[i-W]===LAVA))||
+            (x>0&&(type[i-1]===FIRE||type[i-1]===LAVA))||
+            (x<W-1&&(type[i+1]===FIRE||type[i+1]===LAVA))||
+            (y<H-1&&(type[i+W]===FIRE||type[i+W]===LAVA));
+  if(hot && Math.random()<0.25){
+    type[i]=FIRE; life[i]=100+((Math.random()*100)|0); shade[i]=(Math.random()*255)|0;
+    // un peu de fumée grise qui monte
+    if(y>0 && type[i-W]===EMPTY){
+      type[i-W]=SMOKE; life[i-W]=50+((Math.random()*50)|0); shade[i-W]=(Math.random()*255)|0;
+    }
+  }
+}
+
+// L'acide coule comme l'eau et ronge le sable, le bois, la pierre et le mur
+// (jamais le verre) ; il se consume peu à peu en rongant
+function stepAcid(i,x,y){
+  if(life[i]<=0){ type[i]=EMPTY; return; }
+  for(let k=0;k<4;k++){
+    let j=-1;
+    if(k===0&&y>0) j=i-W;
+    else if(k===1&&y<H-1) j=i+W;
+    else if(k===2&&x>0) j=i-1;
+    else if(k===3&&x<W-1) j=i+1;
+    if(j<0) continue;
+    const t=type[j];
+    if((t===SAND||t===WOOD||t===STONE||t===WALL) && Math.random()<0.22){
+      type[j]=EMPTY;
+      // petite fumée verte à chaque morsure
+      if(y>0 && type[i-W]===EMPTY && Math.random()<0.25){
+        type[i-W]=SMOKEG; life[i-W]=35+((Math.random()*35)|0); shade[i-W]=(Math.random()*255)|0;
+      }
+      if(life[i]>=25) life[i]-=25;
+      else { type[i]=EMPTY; return; }
+    }
+  }
+  flowLiquid(i,x,y);
+}
+
+function step(){
+  frameId++;
+  const flip=(frameId&1)===1;
+  for(let y=H-1;y>=0;y--){
+    const row=y*W;
+    for(let k=0;k<W;k++){
+      const x=flip ? W-1-k : k;
+      const i=row+x;
+      const t=type[i];
+      if(t===EMPTY || stamp[i]===frameId) continue;
+      stamp[i]=frameId;
+      switch(t){
+        case SAND:  stepSand(i,x,y); break;
+        case WATER: stepLiquid(i,x,y,false); break;
+        case OIL:   stepLiquid(i,x,y,true);  break;
+        case FIRE:  stepFire(i,x,y); break;
+        case LAVA:  stepLava(i,x,y); break;
+        case VAPOR: stepVapor(i,x,y,true); break;
+        case SMOKE: stepVapor(i,x,y,false); break;
+        case SMOKEG: stepVapor(i,x,y,false); break;
+        case WOOD:  stepWood(i,x,y); break;
+        case ACID:  stepAcid(i,x,y); break;
+        default: break; // pierre, mur et verre : immobiles
+      }
+    }
+  }
+}
+
+// ---------- Rendu ----------
+function render(){
+  const d=img.data;
+  let count=0;
+  for(let i=0,px=0;i<W*H;i++,px+=4){
+    const t=type[i];
+    if(t===EMPTY){
+      d[px]=BG[0]; d[px+1]=BG[1]; d[px+2]=BG[2];
+      continue;
+    }
+    count++;
+    let r,g,b;
+    if(t===FIRE){
+      const tl=Math.min(1,life[i]/90);
+      const v=((shade[i]&15)-8)>>1;
+      r=255;
+      g=Math.max(0,Math.min(255,(65+165*tl)|0)+v);
+      b=Math.max(0,Math.min(255,(10+45*tl)|0)+v);
+    }else{
+      const pal=PAL[t];
+      const o=(shade[i]&15)*3;
+      r=pal[o]; g=pal[o+1]; b=pal[o+2];
+    }
+    d[px]=r; d[px+1]=g; d[px+2]=b;
+  }
+  ctx.putImageData(img,0,0);
+  return count;
+}
+
+// ---------- Interface ----------
+const toolsEl=document.getElementById("tools");
+TOOLBAR.forEach((t,idx)=>{
+  const btn=document.createElement("button");
+  btn.dataset.mat=t.mat;
+  btn.title=`Touche ${idx+1}`;
+  btn.innerHTML=`<span class="swatch" style="background:${t.color}"></span>${t.name} <kbd>${idx+1}</kbd>`;
+  btn.addEventListener("click",()=>selectTool(t.mat));
+  toolsEl.appendChild(btn);
+});
+function selectTool(mat){
+  currentMat=mat;
+  for(const btn of toolsEl.children){
+    btn.classList.toggle("active", +btn.dataset.mat===mat);
+  }
+}
+selectTool(SAND);
+
+const brushInput=document.getElementById("brush");
+const brushVal=document.getElementById("brushVal");
+brushInput.addEventListener("input",()=>{
+  brushSize=+brushInput.value;
+  brushVal.textContent=brushInput.value;
+});
+
+const pauseBtn=document.getElementById("pauseBtn");
+function togglePause(){
+  paused=!paused;
+  pauseBtn.textContent=paused?"▶ Reprendre":"⏸ Pause";
+}
+pauseBtn.addEventListener("click",togglePause);
+document.getElementById("clearBtn").addEventListener("click",clearAll);
+
+window.addEventListener("keydown",e=>{
+  if(e.key===" "||e.code==="Space"){ e.preventDefault(); togglePause(); return; }
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=TOOLBAR.length){ selectTool(TOOLBAR[n-1].mat); }
+});
+
+// ---------- Dessin (souris + tactile) ----------
+let painting=false, lastGX=-1, lastGY=-1;
+function gridPos(e){
+  const r=cv.getBoundingClientRect();
+  return {
+    gx:Math.floor((e.clientX-r.left)/CELL),
+    gy:Math.floor((e.clientY-r.top )/CELL),
+  };
+}
+function paintAt(gx,gy){
+  const r=brushSize;
+  const r2=r*r;
+  for(let dy=-r;dy<=r;dy++){
+    for(let dx=-r;dx<=r;dx++){
+      if(dx*dx+dy*dy>r2) continue;
+      const x=gx+dx, y=gy+dy;
+      if(x<0||x>=W||y<0||y>=H) continue;
+      const i=y*W+x;
+      if(currentMat===EMPTY){ type[i]=EMPTY; life[i]=0; }
+      else if(type[i]===EMPTY){ setCell(x,y,currentMat); }
+      else if(currentMat===FIRE && (type[i]===OIL||type[i]===WOOD)){ ignite(i); }
+    }
+  }
+}
+function paintLine(x0,y0,x1,y1){
+  const dx=x1-x0, dy=y1-y0;
+  const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))));
+  for(let s=0;s<=steps;s++){
+    paintAt(Math.round(x0+dx*s/steps), Math.round(y0+dy*s/steps));
+  }
+}
+cv.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  cv.setPointerCapture(e.pointerId);
+  painting=true;
+  const p=gridPos(e);
+  lastGX=p.gx; lastGY=p.gy;
+  paintAt(p.gx,p.gy);
+});
+cv.addEventListener("pointermove",e=>{
+  if(!painting) return;
+  const p=gridPos(e);
+  paintLine(lastGX,lastGY,p.gx,p.gy);
+  lastGX=p.gx; lastGY=p.gy;
+});
+const stopPaint=()=>{ painting=false; };
+cv.addEventListener("pointerup",stopPaint);
+cv.addEventListener("pointercancel",stopPaint);
+
+// ---------- Mode démonstration ----------
+let demoClock=0, demoNext=0;
+const cx=()=>Math.floor(W*0.66);
+const hw=()=>Math.min(70,Math.floor(W*0.13));
+const basinTop=()=>Math.floor(H*0.32);
+let demoEvents=[];
+function buildDemo(){
+  demoEvents=[
+    {t:0, fn:()=>{ // tas de sable à gauche
+      spawnRect(Math.floor(W*0.07)-35, 0, Math.floor(W*0.07)+35, Math.floor(H*0.28), SAND);
+    }},
+    {t:2, fn:()=>{ // hutte en bois, bac à acide et rigole pour le verre
+      // hutte en bois posée à même le sol
+      const wx0=Math.floor(W*0.20), wx1=Math.floor(W*0.31), wy=H-1-Math.floor(H*0.24);
+      for(let y=wy;y<H-1;y++){ setCell(wx0,y,WOOD); setCell(wx1,y,WOOD); setCell((wx0+wx1)>>1,y,WOOD); }
+      for(let x=wx0;x<=wx1;x++){ setCell(x,wy,WOOD); setCell(x,wy+1,WOOD); }
+      // bac en mur : sable et pilier de pierre à ronger
+      const ax0=Math.floor(W*0.38), ax1=Math.floor(W*0.50), ay=H-1-Math.floor(H*0.22);
+      for(let y=ay;y<H;y++){ setCell(ax0,y,WALL); setCell(ax1,y,WALL); }
+      for(let x=ax0;x<=ax1;x++){ setCell(x,H-1,WALL); setCell(x,H-2,WALL); }
+      spawnRect(ax0+3, H-1-Math.floor(H*0.13), ax1-2, H-3, SAND);
+      const pm=(ax0+ax1)>>1;
+      for(let y=H-1-Math.floor(H*0.18);y<H-2;y++) setCell(pm,y,STONE);
+      // rigole étroite pour faire du verre sur la lave
+      const gx0=Math.floor(W*0.84), gx1=Math.floor(W*0.97), gy=H-1-Math.floor(H*0.16);
+      for(let y=gy;y<H;y++){ setCell(gx0,y,WALL); setCell(gx1,y,WALL); }
+      for(let x=gx0;x<=gx1;x++){ setCell(x,H-1,WALL); setCell(x,H-2,WALL); }
+    }},
+    {t:3, fn:()=>{ // mur : un bassin pour retenir les liquides
+      const c=cx(), h=hw(), top=basinTop();
+      for(let y=top;y<H;y++){ setCell(c-h,y,WALL); setCell(c+h,y,WALL); }
+      for(let x=c-h;x<=c+h;x++){ setCell(x,H-1,WALL); setCell(x,H-2,WALL); }
+    }},
+    {t:5, fn:()=>{ // eau dans le bassin
+      const c=cx(), h=hw(), top=basinTop();
+      spawnRect(c-h+2, top+15, c+h-1, H-3, WATER);
+    }},
+    {t:8, fn:()=>{ // huile, qui flottera sur l'eau
+      const c=cx(), h=hw(), top=basinTop();
+      spawnRect(c-h+2, Math.max(0,top-25), c+h-1, top+5, OIL);
+    }},
+    {t:11, fn:()=>{ // feu sur l'huile
+      const c=cx(), h=hw(), top=basinTop();
+      spawnRect(c-h+2, Math.max(0,top-20), c+h-1, H-4, FIRE, 0.18);
+      // embrase directement l'huile réceptrice
+      for(let y=Math.max(0,top-20);y<H-4;y++){
+        for(let x=c-h+2;x<c+h-1;x++){
+          const i=y*W+x;
+          if(type[i]===OIL && Math.random()<0.6) ignite(i);
+        }
+      }
+    }},
+    {t:13, fn:()=>{ // feu sur la hutte : le bois brûle lentement, fumée grise
+      const wx0=Math.floor(W*0.20), wx1=Math.floor(W*0.31), wy=H-1-Math.floor(H*0.24);
+      for(let y=Math.max(0,wy-1);y<H-2;y++){
+        for(let x=wx0;x<=wx1;x++){
+          const i=y*W+x;
+          if(type[i]===WOOD && Math.random()<0.6) ignite(i);
+        }
+      }
+    }},
+    {t:14, fn:()=>{ // lave versée dans l'eau
+      const c=cx(), h=hw();
+      spawnRect(c-h+2, 0, c-h+30, Math.floor(H*0.14), LAVA);
+    }},
+    {t:15, fn:()=>{ // acide versé dans le bac : il ronge sable, pierre et mur
+      const ax0=Math.floor(W*0.38), ax1=Math.floor(W*0.50);
+      spawnRect(ax0+4, Math.floor(H*0.48), ax1-3, Math.floor(H*0.64), ACID);
+    }},
+    {t:17, fn:()=>{ // lave dans la rigole
+      const gx0=Math.floor(W*0.84), gx1=Math.floor(W*0.97);
+      spawnRect(gx0+2, Math.floor(H*0.45), gx1-1, Math.floor(H*0.68), LAVA);
+    }},
+    {t:20, fn:()=>{ // sable versé sur la lave : il devient verre
+      const gx0=Math.floor(W*0.84), gx1=Math.floor(W*0.97);
+      spawnRect(gx0+2, 0, gx1-1, Math.floor(H*0.22), SAND);
+    }},
+  ];
+}
+function runDemo(dt){
+  demoClock+=dt;
+  while(demoNext<demoEvents.length && demoClock>=demoEvents[demoNext].t){
+    demoEvents[demoNext].fn();
+    demoNext++;
+  }
+  if(demoClock>=30){
+    clearAll();
+    demoClock=0; demoNext=0;
+  }
+}
+if(DEMO){
+  document.getElementById("badge").style.display="inline-block";
+}
+
+// ---------- Boucle principale ----------
+const pCountEl=document.getElementById("pCount");
+const fpsEl=document.getElementById("fps");
+let lastTs=0, fpsFrames=0, fpsTime=0;
+
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(lastTs===0) lastTs=ts;
+  const dt=Math.min(0.1,(ts-lastTs)/1000);
+  lastTs=ts;
+  fpsFrames++; fpsTime+=dt;
+  if(fpsTime>=0.5){
+    fpsEl.textContent=Math.round(fpsFrames/fpsTime);
+    fpsFrames=0; fpsTime=0;
+  }
+  if(!paused){
+    if(DEMO) runDemo(dt);
+    step();
+  }
+  particles=render();
+  pCountEl.textContent=particles;
+}
+
+// ---------- Démarrage ----------
+let resizeTimer=0;
+window.addEventListener("resize",()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(resize,150);
+});
+resize();
+if(DEMO) buildDemo();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
