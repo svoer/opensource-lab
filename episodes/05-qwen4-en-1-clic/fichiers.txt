@@ -1,6 +1,7 @@
 consignes/bac.txt
 consignes/blender.txt
 consignes/boule.txt
+consignes/corrections.md
 consignes/site.txt
 consignes/tetris.txt
 consignes/vaisseau.txt

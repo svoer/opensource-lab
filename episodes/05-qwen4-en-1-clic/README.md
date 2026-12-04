@@ -46,7 +46,7 @@ Pour un agent de code : adresse `http://127.0.0.1:8080/v1` (format OpenAI), mod�
 - `qwen4.sh` (Linux) et `qwen4.ps1` (Windows) : l'installateur.
 - `demos/` : ce que Qwen 4 a codé seul, tel quel. Ouvre `index.html` dans un navigateur ; `demos/blender/boule.py`
   se lance avec Blender (`blender --python boule.py`).
-- `consignes/` : la consigne exacte de chaque démo. Redonne-la à ton Qwen 4 et compare.
+- `consignes/` : la consigne exacte de chaque démo, et `consignes/corrections.md` : les messages de correction envoyés ensuite. Redonne-les à ton Qwen 4 et compare.
 - `mesures/` : le protocole, les commandes, les empreintes des fichiers et chaque mesure de vitesse.
 
 ## Les mesures (RTX 3060 12 Go, 62 Go de mémoire vive, llama.cpp b12977, 9 mesures par réglage)
