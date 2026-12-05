@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Suivi des dépenses</title>
+<style>
+:root{
+  --bg:#0e1217;
+  --panel:#161b23;
+  --panel-2:#1c222d;
+  --border:#273040;
+  --border-soft:#212a37;
+  --text:#e8ecf2;
+  --text-2:#a6b0bf;
+  --text-3:#7d8896;
+  --accent:#e0b15c;
+  --accent-ink:#1a1408;
+  --accent-soft:rgba(224,177,92,.13);
+  --neg:#e88f8f;
+  --pos:#7cc9a2;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scrollbar-color:#2c3644 transparent}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 520px at 78% -12%, rgba(224,177,92,.055), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(224,177,92,.28)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 40px}
+h1{font-size:1.06rem;font-weight:650;margin:0;letter-spacing:-.01em}
+h2{font-size:.95rem;font-weight:640;margin:0;color:var(--text)}
+
+/* ---- Barre supérieure ---- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px 20px;
+  background:rgba(14,18,23,.86);
+  backdrop-filter:blur(9px);
+  border-bottom:1px solid var(--border-soft);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:var(--accent-soft);
+  display:grid;place-items:center;color:var(--accent);
+}
+.tagline{margin:0;font-size:.78rem;color:var(--text-3)}
+.topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.file-info{font-size:.8rem;color:var(--text-2);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-demo{
+  font-size:.76rem;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);border:1px solid rgba(224,177,92,.35);
+  padding:.3rem .6rem;border-radius:99px;
+}
+
+/* ---- Boutons ---- */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font:inherit;font-weight:550;color:var(--text);
+  background:var(--panel-2);border:1px solid var(--border);
+  padding:.55rem .95rem;border-radius:10px;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .05s ease;
+}
+.btn:hover{background:#232b38;border-color:#33405a}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);font-weight:650}
+.btn-primary:hover{background:#eabd6d;border-color:transparent}
+.btn svg{flex:none}
+
+/* ---- Panneaux ---- */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  box-shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -20px rgba(0,0,0,.5);
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+
+/* ---- État vide ---- */
+.empty{
+  border-style:dashed;border-width:1.5px;border-color:#2c3646;
+  text-align:center;padding:52px 24px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.empty-icon{color:var(--text-3);margin-bottom:8px}
+.empty h2{font-size:1.05rem;margin-bottom:2px}
+.empty p{margin:0;color:var(--text-2);max-width:52ch}
+.format-hint{
+  margin:14px 0 4px;padding:9px 14px;border-radius:9px;
+  background:var(--panel-2);border:1px solid var(--border-soft);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.78rem;color:var(--text-2);overflow-x:auto;max-width:100%;
+}
+.empty-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+
+/* ---- Statut ---- */
+.status{
+  margin:14px 2px 0;font-size:.85rem;color:var(--text-2);
+  padding:9px 14px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--border-soft);
+}
+.status.erreur{color:var(--neg);border-color:rgba(232,143,143,.35);background:rgba(232,143,143,.07)}
+
+/* ---- Statistiques ---- */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--border-soft);border-radius:14px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:2px;
+}
+.stat-label{font-size:.76rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em}
+.stat-value{font-size:1.42rem;font-weight:650;letter-spacing:-.02em}
+.stat-sub{font-size:.76rem;color:var(--text-3)}
+.stat.accent .stat-value{color:var(--accent)}
+
+/* ---- Graphique ---- */
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--text-2)}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.chart-wrap{position:relative}
+#chart{display:block;width:100%;height:290px}
+.chart-empty{
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:var(--text-3);font-size:.85rem;
+}
+.tooltip{
+  position:absolute;z-index:10;pointer-events:none;
+  background:var(--panel-2);border:1px solid var(--border);border-radius:10px;
+  padding:9px 11px;font-size:.78rem;min-width:170px;
+  box-shadow:0 6px 22px -6px rgba(0,0,0,.55);
+}
+.tt-titre{font-weight:640;margin-bottom:2px}
+.tt-total{color:var(--accent);font-weight:640;margin-bottom:6px}
+.tt-row{display:flex;align-items:center;gap:6px;color:var(--text-2);padding:1px 0}
+.tt-val{margin-left:auto;color:var(--text);padding-left:14px}
+
+/* ---- Deux colonnes ---- */
+.cols{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:16px;align-items:start;margin-top:16px}
+
+/* ---- Par catégorie ---- */
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.cat-row{
+  display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;
+  column-gap:10px;row-gap:5px;align-items:center;width:100%;
+  font:inherit;text-align:left;color:var(--text);
+  background:none;border:1px solid transparent;border-radius:10px;
+  padding:8px 10px;cursor:pointer;transition:background .15s ease;
+}
+.cat-row:hover{background:var(--panel-2)}
+.cat-row.actif{background:var(--panel-2);border-color:var(--border)}
+.cat-nom{font-weight:550}
+.cat-nb{grid-row:2;grid-column:2;font-size:.74rem;color:var(--text-3)}
+.cat-montant{grid-row:1;grid-column:3;font-weight:600}
+.cat-barre{grid-row:2;grid-column:1 / 4;height:3px;border-radius:2px;background:#232b38;overflow:hidden}
+.cat-barre i{display:block;height:100%;border-radius:2px;transition:width .4s ease}
+
+/* ---- Mouvements ---- */
+select{
+  font:inherit;font-size:.82rem;color:var(--text);
+  background:var(--panel-2);border:1px solid var(--border);
+  border-radius:9px;padding:.4rem .6rem;cursor:pointer;
+}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font:inherit;font-size:.78rem;font-weight:550;color:var(--text-2);
+  background:var(--panel-2);border:1px solid var(--border);
+  padding:.32rem .68rem;border-radius:99px;cursor:pointer;
+  transition:color .15s ease,border-color .15s ease,background .15s ease;
+}
+.chip:hover{color:var(--text);border-color:#33405a}
+.chip[aria-pressed="true"]{color:var(--text);border-color:var(--accent);background:var(--accent-soft)}
+.chip-nb{color:var(--text-3);font-size:.72rem}
+.list-meta{font-size:.78rem;color:var(--text-3);margin-bottom:8px}
+.tx-scroll{max-height:470px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2c3644 transparent;margin:0 -6px;padding:0 6px}
+.tx-scroll::-webkit-scrollbar{width:10px}
+.tx-scroll::-webkit-scrollbar-thumb{background:#2c3644;border-radius:6px;border:2px solid var(--panel)}
+.tx-scroll::-webkit-scrollbar-track{background:transparent}
+.tx-list{list-style:none;margin:0;padding:0}
+.tx-row{
+  display:grid;grid-template-columns:86px 1fr auto auto;gap:12px;align-items:center;
+  padding:8px 10px;border-radius:9px;
+}
+.tx-row:nth-child(odd){background:rgba(255,255,255,.018)}
+.tx-row:hover{background:var(--panel-2)}
+.tx-date{font-size:.8rem;color:var(--text-3)}
+.tx-lib{font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.72rem;font-weight:550;padding:.16rem .5rem;border-radius:99px;white-space:nowrap;
+}
+.tx-montant{font-weight:600;font-size:.85rem;text-align:right}
+.tx-montant.neg{color:var(--neg)}
+.tx-montant.pos{color:var(--pos)}
+.list-vide{text-align:center;color:var(--text-3);font-size:.85rem;padding:34px 10px}
+
+footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:.76rem;color:var(--text-3)}
+
+@media (max-width:920px){
+  .cols{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head><body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M3 15V9"/><path d="M9 15V4"/><path d="M15 15V7"/>
+      </svg>
+    </span>
+    <div>
+      <h1>Suivi des dépenses</h1>
+      <p class="tagline">Relevé bancaire · CSV « ; » · date, libellé, montant_eur</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="demoBadge" class="chip-demo" hidden>Mode démo — releve.csv</span>
+    <span id="fileInfo" class="file-info" hidden></span>
+    <label class="btn btn-primary" for="fileInput">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 10.5V2.5"/><path d="M4.8 5.7 8 2.5l3.2 3.2"/><path d="M2.5 10v2.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V10"/>
+      </svg>
+      Charger un CSV
+      <input type="file" id="fileInput" accept=".csv,text/csv,text/plain" hidden>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section id="emptyState" class="panel empty">
+    <svg class="empty-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5.5h15l7 7V38a1.5 1.5 0 0 1-1.5 1.5h-20A1.5 1.5 0 0 1 10 38V7a1.5 1.5 0 0 1 1-1.5Z"/>
+      <path d="M26 5.5V13h7"/><path d="M16 22h12"/><path d="M16 28h12"/><path d="M16 16h5"/>
+    </svg>
+    <h2>Aucune donnée chargée</h2>
+    <p>Glissez-déposez votre relevé bancaire où qu'il soit sur la page, ou choisissez un fichier CSV.</p>
+    <code class="format-hint">date;libelle;montant_eur &nbsp;·&nbsp; 08/07/2026;STATION AVIA VALMONT;-77,52</code>
+    <div class="empty-actions">
+      <label class="btn btn-primary" for="fileInput">Choisir un fichier CSV</label>
+      <button type="button" class="btn" id="btnDemo">Essayer avec l'exemple</button>
+    </div>
+  </section>
+
+  <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+  <div id="dashboard" hidden>
+    <section class="stats" aria-label="Synthèse du relevé">
+      <div class="stat accent">
+        <span class="stat-label">Dépenses totales</span>
+        <span class="stat-value num" id="statDep">—</span>
+        <span class="stat-sub" id="statDepSub"></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Crédits</span>
+        <span class="stat-value num" id="statCred">—</span>
+        <span class="stat-sub">avoirs et remboursements</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Opérations</span>
+        <span class="stat-value num" id="statNb">—</span>
+        <span class="stat-sub" id="statNbSub"></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Moyenne mensuelle</span>
+        <span class="stat-value num" id="statMoy">—</span>
+        <span class="stat-sub">dépenses moyennes par mois</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Dépenses par mois</h2>
+        <div id="legend" class="legend"></div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chart" role="img" aria-label="Histogramme des dépenses par mois"></canvas>
+        <div id="chartEmpty" class="chart-empty" hidden>Aucune dépense dans ce relevé.</div>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="panel">
+        <div class="panel-head"><h2>Par catégorie</h2></div>
+        <ul id="catList" class="cat-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Mouvements</h2>
+          <select id="monthSelect" aria-label="Filtrer par mois"></select>
+        </div>
+        <div id="chips" class="chips"></div>
+        <div id="listMeta" class="list-meta"></div>
+        <div class="tx-scroll">
+          <ul id="txList" class="tx-list"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Vos données restent dans votre navigateur : aucun envoi, aucun suivi.
+</footer>
+<script>
+(() => {
+"use strict";
+
+/* ================= Utilitaires de format ================= */
+
+const fmtEUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+const fmtEURSigned = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", signDisplay: "exceptZero" });
+const fmtEURCompact = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const fmtInt = new Intl.NumberFormat("fr-FR");
+const MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+function normaliser(s) {
+  return String(s).normalize("NFD").replace(/\p{M}/gu, "").toUpperCase();
+}
+
+function decodeCleMois(cle) {
+  const morceaux = cle.split("-");
+  return { annee: Number(morceaux[0]), mois: Number(morceaux[1]) - 1 };
+}
+
+/* ================= Lecture CSV ================= */
+
+function separerLigne(ligne) {
+  const champs = [];
+  let courant = "";
+  let dansGuillemets = false;
+  for (let i = 0; i < ligne.length; i++) {
+    const c = ligne[i];
+    if (dansGuillemets) {
+      if (c === '"') {
+        if (ligne[i + 1] === '"') { courant += '"'; i++; }
+        else { dansGuillemets = false; }
+      } else { courant += c; }
+    } else if (c === '"') {
+      dansGuillemets = true;
+    } else if (c === ";") {
+      champs.push(courant); courant = "";
+    } else {
+      courant += c;
+    }
+  }
+  champs.push(courant);
+  return champs.map((c) => c.trim());
+}
+
+function parseMontant(brut) {
+  let t = String(brut).trim().replace(/\s|\u00a0/g, "").replace(/€/g, "").replace(/−/g, "-");
+  if (!t) return null;
+  let signe = 1;
+  if (t[0] === "-") { signe = -1; t = t.slice(1); }
+  else if (t[0] === "+") { t = t.slice(1); }
+  if (t.includes(",")) {
+    t = t.replace(/\./g, "").replace(",", ".");
+  }
+  const v = Number(t);
+  return Number.isFinite(v) ? signe * v : null;
+}
+
+function parseDate(brut) {
+  const t = String(brut).trim();
+  let m = t.match(/^(\d{1,2})[/\-](\d{1,2})[/\-](\d{4})$/);
+  if (m) {
+    const r = { annee: Number(m[3]), mois: Number(m[2]) - 1, jour: Number(m[1]) };
+    if (r.mois >= 0 && r.mois <= 11 && r.jour >= 1 && r.jour <= 31) return r;
+    return null;
+  }
+  m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) {
+    const r = { annee: Number(m[1]), mois: Number(m[2]) - 1, jour: Number(m[3]) };
+    if (r.mois >= 0 && r.mois <= 11 && r.jour >= 1 && r.jour <= 31) return r;
+  }
+  return null;
+}
+
+function parseCSV(texte) {
+  const lignes = texte.replace(/^\uFEFF/, "").split(/\r\n|\r|\n/).filter((l) => l.trim().length > 0);
+  if (!lignes.length) throw new Error("Le fichier est vide.");
+  let debut = 0;
+  let idxDate = 0, idxLib = 1, idxMnt = 2;
+  const premiere = normaliser(lignes[0]);
+  if (premiere.includes("LIBELLE") || premiere.includes("DATE") || premiere.includes("MONTANT")) {
+    const entetes = separerLigne(lignes[0]).map((h) => normaliser(h));
+    const trouver = (...noms) => entetes.findIndex((h) => noms.some((n) => h.includes(n)));
+    const iD = trouver("DATE"); if (iD >= 0) idxDate = iD;
+    const iL = trouver("LIBELLE"); if (iL >= 0) idxLib = iL;
+    const iM = trouver("MONTANT", "EUR", "MNT"); if (iM >= 0) idxMnt = iM;
+    debut = 1;
+  }
+  const tx = [];
+  let ignorees = 0;
+  for (let i = debut; i < lignes.length; i++) {
+    const champs = separerLigne(lignes[i]);
+    const date = parseDate(champs[idxDate] !== undefined ? champs[idxDate] : "");
+    const montant = parseMontant(champs[idxMnt] !== undefined ? champs[idxMnt] : "");
+    const libelle = (champs[idxLib] !== undefined ? champs[idxLib] : "").trim();
+    if (!date || montant === null || !libelle) { ignorees++; continue; }
+    tx.push({
+      date,
+      cleMois: date.annee + "-" + String(date.mois + 1).padStart(2, "0"),
+      libelle,
+      montant,
+      categorie: categoriser(libelle),
+    });
+  }
+  if (!tx.length) throw new Error("Aucune ligne valide trouvée (colonnes attendues : date, libellé, montant).");
+  return { tx, ignorees };
+}
+
+/* ================= Catégorisation ================= */
+
+const CATEGORIES = [
+  { id: "carburant", nom: "Carburant", couleur: "#e0b15c",
+    mots: ["STATION", "ESSENCE", "CARBURANT", "GASOLINE", "AVIA", "TOTAL", "SHELL", "ESSO", "PLEIN"] },
+  { id: "abonnements", nom: "Abonnements", couleur: "#9d8cff",
+    mots: ["ABONNEMENT", "NETFLIX", "SPOTIFY", "DEEZER", "CANAL", "NOVABOX", "SFR", "BOUYGUES", "ORANGE", "SOSH", "MOBILE", "INTERNET", "FREE", "RED"] },
+  { id: "sante", nom: "Santé", couleur: "#5fb4e5",
+    mots: ["PHARMACIE", "DOCTEUR", "MEDECIN", "DENTISTE", "DENTAIRE", "CLINIQUE", "HOPITAL", "LABO", "OPTIQUE", "KINE", "ORTHO", "MUTUELLE", "CPAM", "VACCIN", "DR"] },
+  { id: "restaurant", nom: "Restaurant", couleur: "#f2836b",
+    mots: ["SUSHI", "PIZZA", "PIZZERIA", "BRASSERIE", "RESTAURANT", "RESTO", "BISTROT", "KEBAB", "BURGER", "MCDONALD", "CREPERIE", "TAVERNE", "CAFE", "BAR", "FAST"] },
+  { id: "courses", nom: "Courses", couleur: "#6fcf97",
+    mots: ["SUPERMARCHE", "EPICERIE", "MARCHE", "SUPERETTE", "LIDL", "CARREFOUR", "AUCHAN", "INTERMARCHE", "MONOPRIX", "CORA", "HYPER", "LECLERC", "COLLY", "PICARD", "ALIMENTATION"] },
+  { id: "loisirs", nom: "Loisirs", couleur: "#e57fb2",
+    mots: ["CINEMA", "SPORT", "FITNESS", "FORME", "GYM", "THEATRE", "MUSEE", "CONCERT", "LIBRAIRIE", "FNAC", "DECATHLON", "INTERSPORT", "CASINO", "BILLARD", "PISCINE", "YOGA", "DANSE", "LOISIR", "CULTURE", "BILLETTERIE"] },
+];
+const CATEGORIE_AUTRE = { id: "autre", nom: "Autre", couleur: "#8b95a5" };
+const ORDRE_CATEGORIES = [...CATEGORIES.map((c) => c.id), CATEGORIE_AUTRE.id];
+
+// Mots courts insensibles aux préfixes : comparaison sur des mots entiers.
+for (const cat of CATEGORIES) {
+  cat._mots = cat.mots.map((mot) =>
+    mot.length <= 4 ? { mot, re: new RegExp("\\b" + mot + "\\b") } : { mot, re: null });
+}
+
+function categoriser(libelle) {
+  const texte = normaliser(libelle);
+  for (const cat of CATEGORIES) {
+    for (const { mot, re } of cat._mots) {
+      if (re ? re.test(texte) : texte.includes(mot)) return cat.id;
+    }
+  }
+  return CATEGORIE_AUTRE.id;
+}
+
+function nomCategorie(id) {
+  if (id === CATEGORIE_AUTRE.id) return CATEGORIE_AUTRE.nom;
+  const cat = CATEGORIES.find((c) => c.id === id);
+  return cat ? cat.nom : id;
+}
+
+const COULEURS = {};
+for (const cat of [...CATEGORIES, CATEGORIE_AUTRE]) COULEURS[cat.id] = cat.couleur;
+
+/* ================= Agrégations ================= */
+
+function calculerResume(tx) {
+  let dep = 0, cred = 0;
+  const mois = new Set();
+  for (const t of tx) {
+    mois.add(t.cleMois);
+    if (t.montant < 0) dep += -t.montant;
+    else cred += t.montant;
+  }
+  return { dep, cred, nb: tx.length, nbMois: mois.size };
+}
+
+function construireGraph(tx) {
+  const parMois = new Map();
+  for (const t of tx) {
+    if (t.montant >= 0) continue;
+    let m = parMois.get(t.cleMois);
+    if (!m) { m = { cleMois: t.cleMois, total: 0, parts: new Map() }; parMois.set(t.cleMois, m); }
+    const v = -t.montant;
+    m.total += v;
+    m.parts.set(t.categorie, (m.parts.get(t.categorie) || 0) + v);
+  }
+  return [...parMois.values()].sort((a, b) => (a.cleMois < b.cleMois ? -1 : 1));
+}
+
+function resumeCategories(tx) {
+  const par = new Map();
+  for (const t of tx) {
+    if (t.montant >= 0) continue;
+    let c = par.get(t.categorie);
+    if (!c) { c = { total: 0, nb: 0 }; par.set(t.categorie, c); }
+    c.total += -t.montant;
+    c.nb++;
+  }
+  return par;
+}
+
+/* ================= État et références DOM ================= */
+
+const state = {
+  tx: [],
+  graph: [],
+  geometrie: [],
+  nomFichier: "",
+  ignorees: 0,
+  demo: false,
+  filtre: "toutes",
+  mois: "tous",
+  hover: -1,
+};
+
+const $ = (id) => document.getElementById(id);
+const emptyState = $("emptyState");
+const dashboard = $("dashboard");
+const statusEl = $("status");
+const demoBadge = $("demoBadge");
+const fileInfo = $("fileInfo");
+const fileInput = $("fileInput");
+const btnDemo = $("btnDemo");
+const legend = $("legend");
+const canvas = $("chart");
+const chartEmpty = $("chartEmpty");
+const tooltip = $("tooltip");
+const catList = $("catList");
+const chips = $("chips");
+const monthSelect = $("monthSelect");
+const listMeta = $("listMeta");
+const txList = $("txList");
+const ctx2d = canvas.getContext("2d");
+
+function afficherInfo(msg) {
+  statusEl.textContent = msg;
+  statusEl.className = "status";
+  statusEl.hidden = false;
+}
+function afficherErreur(msg) {
+  statusEl.textContent = msg;
+  statusEl.className = "status erreur";
+  statusEl.hidden = false;
+}
+
+/* ================= Rendu ================= */
+
+function renderStats() {
+  const r = calculerResume(state.tx);
+  $("statDep").textContent = fmtEUR.format(r.dep);
+  $("statDepSub").textContent = r.nbMois + " mois de relevé";
+  $("statCred").textContent = r.cred > 0 ? fmtEUR.format(r.cred) : "0,00 €";
+  $("statNb").textContent = fmtInt.format(r.nb);
+  $("statNbSub").textContent = state.ignorees > 0
+    ? state.ignorees + " ligne(s) ignorée(s)"
+    : "toutes les lignes du fichier";
+  $("statMoy").textContent = fmtEUR.format(r.nbMois > 0 ? r.dep / r.nbMois : 0);
+}
+
+function renderLegend() {
+  legend.replaceChildren();
+  const totaux = new Map();
+  for (const m of state.graph) {
+    for (const [id, val] of m.parts) totaux.set(id, (totaux.get(id) || 0) + val);
+  }
+  for (const id of ORDRE_CATEGORIES) {
+    if (!totaux.has(id)) continue;
+    const item = document.createElement("span");
+    item.className = "legend-item";
+    const dot = document.createElement("i");
+    dot.className = "dot";
+    dot.style.background = COULEURS[id];
+    const label = document.createElement("span");
+    label.textContent = nomCategorie(id);
+    item.append(dot, label);
+    legend.appendChild(item);
+  }
+  if (state.graph.length) {
+    const premier = decodeCleMois(state.graph[0].cleMois);
+    const dernier = decodeCleMois(state.graph[state.graph.length - 1].cleMois);
+    canvas.setAttribute("aria-label",
+      "Histogramme des dépenses par mois, de " + MOIS_LONG[premier.mois] + " " + premier.annee +
+      " à " + MOIS_LONG[dernier.mois] + " " + dernier.annee + ".");
+  }
+  chartEmpty.hidden = state.graph.length > 0;
+}
+
+function renderCategories() {
+  catList.replaceChildren();
+  const par = resumeCategories(state.tx);
+  const entrees = [...par.entries()].sort((a, b) => b[1].total - a[1].total);
+  const max = entrees.length ? entrees[0][1].total : 1;
+  for (const [id, c] of entrees) {
+    const li = document.createElement("li");
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "cat-row" + (state.filtre === id ? " actif" : "");
+    bouton.setAttribute("data-cat", id);
+    bouton.title = "Filtrer la liste sur « " + nomCategorie(id) + " »";
+    const dot = document.createElement("i");
+    dot.className = "dot";
+    dot.style.background = COULEURS[id];
+    const nom = document.createElement("span");
+    nom.className = "cat-nom";
+    nom.textContent = nomCategorie(id);
+    const montant = document.createElement("span");
+    montant.className = "cat-montant num";
+    montant.textContent = fmtEUR.format(c.total);
+    const nb = document.createElement("span");
+    nb.className = "cat-nb";
+    nb.textContent = c.nb + " opération" + (c.nb > 1 ? "s" : "");
+    const barre = document.createElement("span");
+    barre.className = "cat-barre";
+    const remplissage = document.createElement("i");
+    remplissage.style.width = Math.max(2, Math.round((c.total / max) * 100)) + "%";
+    remplissage.style.background = COULEURS[id];
+    barre.appendChild(remplissage);
+    bouton.append(dot, nom, montant, nb, barre);
+    bouton.addEventListener("click", () => changerFiltre(id));
+    li.appendChild(bouton);
+    catList.appendChild(li);
+  }
+  if (!entrees.length) {
+    const li = document.createElement("li");
+    li.className = "list-vide";
+    li.textContent = "Aucune dépense dans ce relevé.";
+    catList.appendChild(li);
+  }
+}
+
+function mouvementsFiltres() {
+  return state.tx.filter((t) =>
+    (state.mois === "tous" || t.cleMois === state.mois) &&
+    (state.filtre === "toutes" || t.categorie === state.filtre));
+}
+
+function renderChips() {
+  chips.replaceChildren();
+  const base = state.tx.filter((t) => state.mois === "tous" || t.cleMois === state.mois);
+  const comptes = new Map();
+  for (const t of base) comptes.set(t.categorie, (comptes.get(t.categorie) || 0) + 1);
+  const presentes = ORDRE_CATEGORIES.filter((id) => comptes.has(id));
+
+  const creer = (id, label, comptage, couleur) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.setAttribute("aria-pressed", String(state.filtre === id));
+    if (couleur) {
+      const dot = document.createElement("i");
+      dot.className = "dot";
+      dot.style.background = couleur;
+      b.appendChild(dot);
+    }
+    const texte = document.createElement("span");
+    texte.textContent = label;
+    b.appendChild(texte);
+    const nb = document.createElement("span");
+    nb.className = "chip-nb num";
+    nb.textContent = comptage;
+    b.appendChild(nb);
+    b.addEventListener("click", () => {
+      state.filtre = id;
+      renderChips();
+      renderList();
+      majActifsCategories();
+    });
+    return b;
+  };
+
+  chips.appendChild(creer("toutes", "Toutes", base.length, null));
+  for (const id of presentes) {
+    chips.appendChild(creer(id, nomCategorie(id), comptes.get(id), COULEURS[id]));
+  }
+}
+
+function majActifsCategories() {
+  for (const bouton of catList.querySelectorAll("[data-cat]")) {
+    bouton.classList.toggle("actif", bouton.getAttribute("data-cat") === state.filtre);
+  }
+}
+
+function renderList() {
+  const liste = mouvementsFiltres().slice().sort((a, b) => {
+    if (b.date.annee !== a.date.annee) return b.date.annee - a.date.annee;
+    if (b.date.mois !== a.date.mois) return b.date.mois - a.date.mois;
+    return b.date.jour - a.date.jour;
+  });
+  txList.replaceChildren();
+  for (const t of liste) {
+    const li = document.createElement("li");
+    li.className = "tx-row";
+    const date = document.createElement("span");
+    date.className = "tx-date num";
+    date.textContent = String(t.date.jour).padStart(2, "0") + "/" +
+      String(t.date.mois + 1).padStart(2, "0") + "/" + t.date.annee;
+    const lib = document.createElement("span");
+    lib.className = "tx-lib";
+    lib.textContent = t.libelle;
+    lib.title = t.libelle;
+    const badge = document.createElement("span");
+    badge.className = "tx-badge";
+    const couleur = COULEURS[t.categorie];
+    badge.style.color = couleur;
+    badge.style.background = couleur + "1f";
+    const dot = document.createElement("i");
+    dot.className = "dot";
+    dot.style.background = couleur;
+    const nomBadge = document.createElement("span");
+    nomBadge.textContent = nomCategorie(t.categorie);
+    badge.append(dot, nomBadge);
+    const montant = document.createElement("span");
+    montant.className = "tx-montant num " + (t.montant < 0 ? "neg" : "pos");
+    montant.textContent = fmtEURSigned.format(t.montant);
+    li.append(date, lib, badge, montant);
+    txList.appendChild(li);
+  }
+  if (!liste.length) {
+    const li = document.createElement("li");
+    li.className = "list-vide";
+    li.textContent = "Aucun mouvement pour ce filtre.";
+    txList.appendChild(li);
+  }
+  let solde = 0;
+  for (const t of liste) solde += t.montant;
+  listMeta.textContent = liste.length + " mouvement" + (liste.length > 1 ? "s" : "") +
+    " · solde " + fmtEURSigned.format(solde);
+}
+
+function remplirMoisSelect() {
+  monthSelect.replaceChildren();
+  const optionTous = document.createElement("option");
+  optionTous.value = "tous";
+  optionTous.textContent = "Tous les mois";
+  monthSelect.appendChild(optionTous);
+  for (let i = state.graph.length - 1; i >= 0; i--) {
+    const d = decodeCleMois(state.graph[i].cleMois);
+    const opt = document.createElement("option");
+    opt.value = state.graph[i].cleMois;
+    opt.textContent = MOIS_LONG[d.mois].charAt(0).toUpperCase() + MOIS_LONG[d.mois].slice(1) + " " + d.annee;
+    monthSelect.appendChild(opt);
+  }
+  monthSelect.value = state.mois;
+}
+
+function changerFiltre(id) {
+  state.filtre = state.filtre === id ? "toutes" : id;
+  renderChips();
+  renderList();
+  majActifsCategories();
+}
+
+/* ================= Graphique (canvas) ================= */
+
+function pasAgreable(max) {
+  const brut = max / 4;
+  const pow = Math.pow(10, Math.floor(Math.log10(brut)));
+  for (const mult of [1, 2, 2.5, 5, 10]) {
+    if (mult * pow >= brut) return mult * pow;
+  }
+  return 10 * pow;
+}
+
+function ajusterCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth || 600;
+  const h = canvas.clientHeight || 290;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function partiesDuMois(m) {
+  const parties = [];
+  for (const id of ORDRE_CATEGORIES) {
+    if (m.parts.has(id)) parties.push([id, m.parts.get(id)]);
+  }
+  return parties;
+}
+
+function dessiner(progression) {
+  const w = canvas.clientWidth || 600;
+  const h = canvas.clientHeight || 290;
+  ctx2d.clearRect(0, 0, w, h);
+  const mois = state.graph;
+  state.geometrie = [];
+  if (!mois.length) return;
+
+  const padG = 58, padD = 10, padH = 12, padB = 34;
+  const plotW = w - padG - padD;
+  const plotH = h - padH - padB;
+  let max = 0;
+  for (const m of mois) max = Math.max(max, m.total);
+  const step = pasAgreable(max || 1);
+  const maxEchelle = step * 4;
+  const echelle = plotH / maxEchelle;
+
+  ctx2d.font = "11px system-ui, sans-serif";
+  ctx2d.textAlign = "right";
+  ctx2d.textBaseline = "middle";
+  for (let k = 0; k <= 4; k++) {
+    const v = k * step;
+    const y = padH + plotH - v * echelle;
+    ctx2d.strokeStyle = k === 0 ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.06)";
+    ctx2d.lineWidth = 1;
+    ctx2d.beginPath();
+    ctx2d.moveTo(padG, y);
+    ctx2d.lineTo(w - padD, y);
+    ctx2d.stroke();
+    ctx2d.fillStyle = "#7d8896";
+    ctx2d.fillText(fmtEURCompact.format(v), padG - 8, y);
+  }
+
+  const n = mois.length;
+  const colW = plotW / n;
+  const barW = Math.min(colW * 0.58, 56);
+
+  for (let i = 0; i < n; i++) {
+    const m = mois[i];
+    const cx = padG + colW * i + colW / 2;
+    const x = cx - barW / 2;
+    const parties = partiesDuMois(m);
+    ctx2d.globalAlpha = state.hover === -1 || state.hover === i ? 1 : 0.5;
+    let yCur = padH + plotH;
+    for (let s = 0; s < parties.length; s++) {
+      const id = parties[s][0];
+      const val = parties[s][1];
+      const hSeg = val * echelle * progression;
+      if (hSeg <= 0) continue;
+      yCur -= hSeg;
+      const estDernier = s === parties.length - 1;
+      ctx2d.fillStyle = COULEURS[id];
+      ctx2d.beginPath();
+      const r = estDernier ? Math.min(4, hSeg / 2) : 0;
+      if (r > 0 && typeof ctx2d.roundRect === "function") {
+        ctx2d.roundRect(x, yCur, barW, hSeg, [r, r, 0, 0]);
+      } else {
+        ctx2d.rect(x, yCur, barW, hSeg);
+      }
+      ctx2d.fill();
+    }
+    ctx2d.globalAlpha = 1;
+    state.geometrie.push({ x, w: barW, cx, index: i });
+
+    const d = decodeCleMois(m.cleMois);
+    ctx2d.textAlign = "center";
+    ctx2d.textBaseline = "top";
+    ctx2d.fillStyle = "#7d8896";
+    ctx2d.fillText(MOIS_COURT[d.mois], cx, padH + plotH + 8);
+    if (i === 0) {
+      ctx2d.fillStyle = "#5f6a78";
+      ctx2d.fillText(String(d.annee), cx, padH + plotH + 21);
+    } else if (d.annee !== decodeCleMois(mois[i - 1].cleMois).annee) {
+      ctx2d.fillStyle = "#5f6a78";
+      ctx2d.fillText(String(d.annee), cx, padH + plotH + 21);
+    }
+  }
+}
+
+function animer() {
+  const reduit = typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduit || typeof requestAnimationFrame !== "function") {
+    dessiner(1);
+    return;
+  }
+  const debut = performance.now();
+  const pas = (maintenant) => {
+    const p = Math.min(1, (maintenant - debut) / 700);
+    dessiner(1 - Math.pow(1 - p, 3));
+    if (p < 1) requestAnimationFrame(pas);
+  };
+  requestAnimationFrame(pas);
+}
+
+function construireTooltipHTML(m) {
+  const d = decodeCleMois(m.cleMois);
+  let html = '<div class="tt-titre">' + MOIS_LONG[d.mois].charAt(0).toUpperCase() +
+    MOIS_LONG[d.mois].slice(1) + " " + d.annee + "</div>" +
+    '<div class="tt-total num">' + fmtEUR.format(m.total) + "</div>";
+  const parties = [...m.parts.entries()].sort((a, b) => b[1] - a[1]);
+  for (const [id, val] of parties) {
+    html += '<div class="tt-row"><i class="dot" style="background:' + COULEURS[id] + '"></i>' +
+      nomCategorie(id) + '<span class="num tt-val">' + fmtEUR.format(val) + "</span></div>";
+  }
+  return html;
+}
+
+function surSurvolChart(e) {
+  if (!state.geometrie.length) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  let trouve = -1;
+  for (const g of state.geometrie) {
+    if (x >= g.x - 6 && x <= g.x + g.w + 6) { trouve = g.index; break; }
+  }
+  if (trouve !== state.hover) {
+    state.hover = trouve;
+    dessiner(1);
+  }
+  if (trouve === -1) { tooltip.hidden = true; return; }
+  tooltip.innerHTML = construireTooltipHTML(state.graph[trouve]);
+  tooltip.hidden = false;
+  const g = state.geometrie[trouve];
+  const largeur = tooltip.offsetWidth || 170;
+  const hauteur = tooltip.offsetHeight || 80;
+  const gauche = Math.max(4, Math.min(g.cx - largeur / 2, canvas.clientWidth - largeur - 4));
+  const haut = Math.max(4, y - hauteur - 12);
+  tooltip.style.left = gauche + "px";
+  tooltip.style.top = haut + "px";
+}
+
+/* ================= Chargement des données ================= */
+
+function chargerTexte(texte, nom, estDemo) {
+  let resultat;
+  try {
+    resultat = parseCSV(texte);
+  } catch (e) {
+    afficherErreur("Erreur de lecture : " + e.message);
+    return;
+  }
+  state.tx = resultat.tx;
+  state.ignorees = resultat.ignorees;
+  state.nomFichier = nom;
+  state.demo = estDemo;
+  state.filtre = "toutes";
+  state.mois = "tous";
+  state.hover = -1;
+  state.graph = construireGraph(state.tx);
+  state.tx.sort((a, b) => {
+    if (b.date.annee !== a.date.annee) return b.date.annee - a.date.annee;
+    if (b.date.mois !== a.date.mois) return b.date.mois - a.date.mois;
+    return b.date.jour - a.date.jour;
+  });
+
+  emptyState.hidden = true;
+  dashboard.hidden = false;
+  demoBadge.hidden = !estDemo;
+  fileInfo.hidden = false;
+  fileInfo.textContent = nom + " · " + fmtInt.format(state.tx.length) + " opérations";
+
+  renderStats();
+  renderLegend();
+  renderCategories();
+  remplirMoisSelect();
+  renderChips();
+  renderList();
+  ajusterCanvas();
+  animer();
+
+  afficherInfo(fmtInt.format(state.tx.length) + " opérations lues dans « " + nom + " »" +
+    (state.ignorees > 0 ? " · " + state.ignorees + " ligne(s) ignorée(s)" : ""));
+}
+
+async function chargerFichier(fichier) {
+  try {
+    const texte = await fichier.text();
+    chargerTexte(texte, fichier.name, false);
+  } catch (e) {
+    afficherErreur("Impossible de lire le fichier : " + e.message);
+  }
+}
+
+async function chargerDemo() {
+  afficherInfo("Chargement de l'exemple « releve.csv »…");
+  try {
+    const reponse = await fetch("releve.csv", { cache: "no-store" });
+    if (!reponse.ok) throw new Error("HTTP " + reponse.status);
+    const texte = await reponse.text();
+    chargerTexte(texte, "releve.csv", true);
+  } catch (e) {
+    afficherErreur("Impossible de charger « releve.csv » automatiquement (" + e.message +
+      "). Ouvrez la page via un petit serveur local (par exemple « python3 -m http.server ») " +
+      "ou choisissez le fichier avec le bouton « Charger un CSV ».");
+  }
+}
+
+/* ================= Événements ================= */
+
+fileInput.addEventListener("change", () => {
+  const fichier = fileInput.files && fileInput.files[0];
+  if (fichier) chargerFichier(fichier);
+  fileInput.value = "";
+});
+
+btnDemo.addEventListener("click", () => { chargerDemo(); });
+
+monthSelect.addEventListener("change", () => {
+  state.mois = monthSelect.value;
+  renderChips();
+  renderList();
+});
+
+window.addEventListener("resize", () => {
+  if (!dashboard.hidden) {
+    ajusterCanvas();
+    dessiner(1);
+  }
+});
+
+canvas.addEventListener("mousemove", surSurvolChart);
+canvas.addEventListener("mouseleave", () => {
+  if (state.hover !== -1) {
+    state.hover = -1;
+    dessiner(1);
+  }
+  tooltip.hidden = true;
+});
+
+for (const ev of ["dragover", "dragenter"]) {
+  document.addEventListener(ev, (e) => { e.preventDefault(); });
+}
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+  const fichiers = e.dataTransfer && e.dataTransfer.files;
+  if (fichiers && fichiers.length) chargerFichier(fichiers[0]);
+});
+
+/* ================= Initialisation ================= */
+
+if (new URLSearchParams(window.location.search).get("demo") === "1") {
+  chargerDemo();
+}
+
+/* Point d'entrée utilitaire pour les tests console (non utilisé par l'interface). */
+window.__suivi = {
+  parseCSV,
+  parseMontant,
+  categoriser,
+  chargerTexte,
+  resume: () => calculerResume(state.tx),
+  etat: () => state,
+};
+})();
+</script>
+</body>
+</html>

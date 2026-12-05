@@ -1,0 +1,10 @@
+{
+  "fichier": "contrat-novabox-conditions-generales.pdf",
+  "pages": 5,
+  "page_resiliation": 4,
+  "frais_resiliation_eur": 59,
+  "preavis_jours": 10,
+  "pendant_12_premiers_mois": "mensualités restantes jusqu'au 12e mois en plus des 59 €",
+  "restitution_box_jours": 30,
+  "indemnite_box_non_rendue_eur": 149
+}

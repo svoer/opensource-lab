@@ -1,0 +1,12 @@
+Le jeu se lance, bravo. Maintenant il faut qu'il soit spectaculaire à filmer. En regardant le mode démo, voici ce qui manque :
+- La caméra est trop loin : on ne voit presque pas les squelettes. En mode démo, la caméra doit être plus proche et plus basse, et suivre l'action (les squelettes sur le chemin, les tours qui tirent), avec de lents mouvements de travelling, puis un plan large de temps en temps.
+- Les squelettes sont trop petits et se perdent dans le décor : agrandis-les nettement, et fais-les ressortir (une légère lueur bleutée ou un contour, une ombre nette). On doit les voir sortir de terre près du portail, marcher, et s'effondrer avec leur animation de mort.
+- Le chemin se voit mal : il doit se lire tout de suite (tuiles de route, bordure ou lueur).
+- Les tirs doivent se voir de loin : flèches avec une traînée, rayon de glace bleu lumineux avec des éclats de givre à l'impact, boulets de catapulte en arc avec une explosion de neige et de fragments. Un petit tremblement de caméra sur les explosions.
+- Des effets de mort : poussière d'os ou éclats bleus quand un squelette meurt, et un chiffre d'or qui s'envole.
+- Le boss doit être impressionnant : beaucoup plus grand, une aura, une barre de vie au-dessus de lui ; la caméra se rapproche quand il arrive.
+- Plus d'ambiance : lueur (glow) sur les lumières des tours et du portail, brume au sol, aurore boréale ou ciel étoilé.
+- Un mode tournage pour filmer des plans de cinéma : l'argument `-- --demo --plan=NOM` lance la démo avec une seule caméra pendant 20 secondes. Plans : `portail` (gros plan bas sur le portail, les squelettes sortent de terre face caméra), `chemin` (caméra au ras du sol qui recule devant la colonne de squelettes), `tours` (gros plan sur une tour de mage qui tire son rayon de glace, puis l'impact), `catapulte` (on suit le boulet en vol jusqu'à l'explosion), `boss` (contre-plongée sur le boss qui avance, puis sa mort au ralenti), `large` (grand plan aérien qui tourne lentement autour du plateau). Chaque plan a un zoom ou un travelling lent et fluide.
+- Le mode démo (sans --plan) dure 60 secondes et montre tout ça : pose des trois tours, plusieurs vagues, le boss, la victoire.
+
+Garde tout ce qui marche. Vérifie que le jeu se lance sans erreur avec `Godot --headless --path . --quit-after 300 -- --demo` avant de dire que c'est terminé.

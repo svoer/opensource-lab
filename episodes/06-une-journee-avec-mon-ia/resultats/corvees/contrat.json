@@ -1,0 +1,14 @@
+{
+  "score": "4/4",
+  "juste": {
+    "59": true,
+    "preavis_10_jours": true,
+    "page": true,
+    "mensualites_12_mois": true
+  },
+  "reponse": "**1. Ce que ça coûte d'arrêter**\n- 59 € de frais de résiliation, **dans tous les cas** — sauf motif légitime (déménagement hors zone éligible, chômage, surendettement).\n- Si tu partais **avant les 12 mois** : tu paies les mensualités restantes (34,99 €/mois), mais avec une limite floue (« un quart des sommes restantes au-delà du douzième mois »). Cette formulation est ambiguë, à faire préciser par écrit.\n- En plus : **restituer la box et le décodeur sous 30 jours**, sinon 149 € + 89 €.\n\n**2. Le préavis**\n- **10 jours** après réception de la demande (par lettre recommandée ou via l'espace client).\n- À noter : tu peux aussi résilier **sans aucun frais** dans les 4 mois après une notification de modification du contrat.\n\n**3. Où c'est écrit**\n- Résiliation et préavis : **page 4**, article 10.\n- Frais de matériel non rendu : **page 2**, article 4.\n- Résiliation sans frais en cas de modification du contrat : **page 3**, article 9.\n\n*(Petit rappel : le document est un faux contrat de test, sociétés et montants inventés.)*",
+  "temps_serveur_s": 21.4,
+  "temps_reel_s": 27.2,
+  "tokens_lus": 2181,
+  "tokens_ecrits": 782
+}

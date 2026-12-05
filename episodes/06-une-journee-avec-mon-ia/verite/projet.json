@@ -1,0 +1,7 @@
+{
+  "bugs": [
+    "releve.py : replace(',', '') supprime la virgule décimale (-12,50 devient -1250) ; il faut replace(',', '.')",
+    "total_par_mois additionne des montants négatifs alors que la docstring veut des dépenses en positif (abs ou -montant)"
+  ],
+  "tests": "2 tests, rouges au départ ; verts une fois les deux bugs corrigés"
+}

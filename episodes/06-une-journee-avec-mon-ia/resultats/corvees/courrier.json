@@ -1,0 +1,13 @@
+{
+  "score": "4/4",
+  "juste": {
+    "numero_client": true,
+    "nom": true,
+    "objet": true,
+    "politesse": true
+  },
+  "lettre": "Lucas Bernier\n12 rue des Lilas\n30573 Lormes\n\n[Nom du fournisseur / service NovaBox]\n[Adresse du service client]\n\nÀ [ville], le [date]\n\nObjet : Résiliation de mon abonnement box NovaBox – Client n° NB-77821\nLettre recommandée avec accusé de réception\n\nMadame, Monsieur,\n\nPar la présente, je vous informe de ma décision de résilier mon abonnement de box internet NovaBox référencé sous le numéro client NB-77821.\n\nJe souhaite que cette résiliation prenne effet à la fin du mois en cours, soit le [date de fin du mois], et vous remercie de bien vouloir mettre un terme à l'ensemble des prestations associées à cette date.\n\nJe vous prie par ailleurs de cesser tout prélèvement automatique à compter de cette échéance et de me facturer, le cas échéant, la seule part de cotisation correspondant à la période effectivement consommée.\n\nJe vous remercie de me confirmer par écrit la prise en compte de ma demande, la date effective de résiliation, ainsi que les modalités de restitution du matériel vous appartenant (box, décodeur, câbles et adaptateur), si une telle restitution est requise.\n\nDans l'attente de votre confirmation, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.\n\nLucas Bernier\n\n[Signature]",
+  "temps_serveur_s": 22.2,
+  "temps_reel_s": 142.6,
+  "tokens_ecrits": 1106
+}

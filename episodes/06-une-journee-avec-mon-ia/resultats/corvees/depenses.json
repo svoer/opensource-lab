@@ -1,0 +1,21 @@
+{
+  "score": "total juste : True",
+  "attendu": {
+    "lignes": 91,
+    "total_courses_trimestre": 3397.02,
+    "courses_par_mois": {
+      "7": 1095.8,
+      "8": 1237.27,
+      "9": 1063.95
+    },
+    "mois_courses_max": 8,
+    "total_depenses": 5340.69,
+    "note": "les libellés de courses : SUPERMARCHÉ VALPRIX, MARCHÉ COUVERT, ÉPICERIE BIO LORMES, SUPÉRETTE DU CENTRE"
+  },
+  "reponse": "## Courses alimentaires — analyse du trimestre\n\n**Critères retenus :** SUPERMARCHÉ VALPRIX, ÉPICERIE BIO LORMES, MARCHÉ COUVERT, SUPÉRETTE DU CENTRE.\n*Sont exclus : stations-service (carburant), restaurants/brasseries (Sushi Kan, Pizzeria da Marco, Brasserie du Port), Novabox, pharmacie, médecin, cinéma, salle de sport, librairie, Decathlon.*\n\n### Juillet 2026 — 1 095,80 € (13 opérations)\n\n| Date | Établissement | Montant |\n|---|---|---|\n| 04/07 | Épicerie Bio Lormes | -111,77 |\n| 04/07 | Épicerie Bio Lormes | -120,68 |\n| 05/07 | Marché Couvert | -114,63 |\n| 06/07 | Supérette du Centre | -18,40 |\n| 11/07 | Supermarché Valprix | -53,81 |\n| 14/07 | Supermarché Valprix | -64,94 |\n| 17/07 | Marché Couvert | -36,65 |\n| 18/07 | Supermarché Valprix | -100,99 |\n| 20/07 | Supérette du Centre | -82,55 |\n| 24/07 | Épicerie Bio Lormes | -136,57 |\n| 25/07 | Marché Couvert | -79,94 |\n| 25/07 | Marché Couvert | -83,80 |\n| 25/07 | Supermarché Valprix | -91,07 |\n\n### Août 2026 — 1 237,27 € (19 opérations)\n\n| Date | Établissement | Montant |\n|---|---|---|\n| 01/08 | Supérette du Centre | -50,35 |\n| 04/08 | Marché Couvert | -41,37 |\n| 06/08 | Épicerie Bio Lormes | -74,44 |\n| 07/08 | Supermarché Valprix | -29,83 |\n| 08/08 | Supérette du Centre | -116,51 |\n| 10/08 | Marché Couvert | -136,18 |\n| 13/08 | Supermarché Valprix | -38,09 |\n| 14/08 | Épicerie Bio Lormes | -69,68 |\n| 15/08 | Supermarché Valprix | -100,15 |\n| 16/08 | Supérette du Centre | -44,08 |\n| 18/08 | Supermarché Valprix | -136,22 |\n| 18/08 | Supérette du Centre | -35,10 |\n| 21/08 | Supermarché Valprix | -25,39 |\n| 23/08 | Supérette du Centre | -36,89 |\n| 24/08 | Épicerie Bio Lormes | -115,67 |\n| 25/08 | Marché Couvert | -38,29 |\n| 26/08 | Supérette du Centre | -52,80 |\n| 28/08 | Supermarché Valprix | -24,17 |\n| 28/08 | Supermarché Valprix | -72,06 |\n\n### Septembre 2026 — 1 063,95 € (14 opérations)\n\n| Date | Établissement | Montant |\n|---|---|---|\n| 04/09 | Marché Couvert | -50,26 |\n| 04/09 | Marché Couvert | -51,23 |\n| 07/09 | Épicerie Bio Lormes | -79,66 |\n| 09/09 | Marché Couvert | -108,43 |\n| 09/09 | Supermarché Valprix | -29,26 |\n| 11/09 | Marché Couvert | -95,73 |\n| 12/09 | Supermarché Valprix | -125,27 |\n| 12/09 | Épicerie Bio Lormes | -37,25 |\n| 14/09 | Épicerie Bio Lormes | -23,38 |\n| 17/09 | Épicerie Bio Lormes | -34,16 |\n| 18/09 | Épicerie Bio Lormes | -131,67 |\n| 20/09 | Marché Couvert | -105,55 |\n| 26/09 | Supermarché Valprix | -99,48 |\n| 27/09 | Épicerie Bio Lormes | -92,62 |\n\n## Récapitulatif\n\n| Mois | Total courses | Nb d'opérations |\n|---|---|---|\n| Juillet | 1 095,80 € | 13 |\n| **Août** | **1 237,27 €** | 19 |\n| Septembre | 1 063,95 € | 14 |\n| **TOTAL TRIMESTRE** | **3 397,02 €** | **46** |\n\n➡️ **Le mois le plus dépensier est août (1 237,27 €)**, soit 141,47 € de plus que juillet. La dépense moyenne mensuelle est de ~1 132 €, soit environ 370 € de courses par semaine.\n\n### Par enseigne (sur le trimestre)\n- Épicerie Bio Lormes : 1 027,55 € (30 %)\n- Supermarché Valprix : 990,73 € (29 %)\n- Marché Couvert : 942,06 € (28 %)\n- Supérette du Centre : 436,68 € (13 %) — aucune dépense en septembre\n\nÀ noter : le panier moyen est plus élevé chez Épicerie Bio Lormes (~75 €/visite) que chez Valprix (~42 €) — la supérette, plus chère au mètre, reste votre poste le plus léger en volume mais avec 6 visites en août seulement, ce qui explique en partie le pic d'août.",
+  "mois_max_cite": true,
+  "temps_serveur_s": 92.7,
+  "temps_reel_s": 108.6,
+  "tokens_lus": 2354,
+  "tokens_ecrits": 4454
+}

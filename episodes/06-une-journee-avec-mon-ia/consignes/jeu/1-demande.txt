@@ -1,0 +1,21 @@
+Crée un tower defense en 3D avec Godot 4, en français, sur le thème « royaume gelé envahi par une armée de morts-vivants » (un univers à toi : pas de nom, de personnage ni de décor tiré d'un jeu existant).
+
+Les outils, déjà installés, sans écran :
+- Godot 4.7.2 : godot --headless
+
+Les assets sont déjà dans ce dossier, sous licence libre CC0 (à utiliser tels quels, ne télécharge rien d'autre) :
+- `addons/kaykit_medieval_hexagon_pack/Assets/gltf/` : tuiles hexagonales (tiles/base, tiles/roads, tiles/rivers, tiles/coast), bâtiments (buildings/blue, red, green, yellow, neutral : tours, tour à catapulte, château, murs, projectile de catapulte), décor (decoration/nature : montagnes, collines, arbres, rochers ; decoration/props).
+- `addons/kaykit_character_pack_skeletons/Characters/gltf/` : quatre squelettes animés (Skeleton_Warrior, Skeleton_Mage, Skeleton_Rogue, Skeleton_Minion). Chaque .glb contient ses animations : lis leurs noms dans le fichier et choisis celles qui conviennent (marcher, sortir de terre, mourir…).
+- `addons/kaykit_character_pack_skeletons/Assets/gltf/` : armes et boucliers des squelettes.
+
+Le jeu, dans ce dossier (project.godot, scènes, scripts GDScript) :
+- Un plateau de tuiles hexagonales, la nuit, en hiver : lumière froide et bleutée, brume, neige qui tombe, montagnes autour. Le sol doit avoir l'air enneigé ou givré, pas d'herbe verte. Les tours brillent d'une lumière bleue ou glacée.
+- Un chemin de tuiles de route qui serpente d'un portail (lumière violette, lueur qui pulse) jusqu'au château du joueur.
+- Des vagues de squelettes sortent de terre près du portail et suivent le chemin en marchant. Quand ils meurent, ils jouent leur animation de mort et s'effondrent. La dernière vague amène un boss : un squelette plus grand, avec plus de vie.
+- Trois types de tours, posées au clic sur une tuile libre à côté du chemin : une tour d'archers (tir rapide), une tour de mage (rayon de glace qui ralentit), une tour à catapulte (dégâts de zone). Les projectiles sont visibles.
+- De l'or gagné à chaque squelette tué, des vies perdues quand un squelette atteint le château. Interface en français : or, vies, vague, boutons des tours avec leur prix, écran de victoire et de défaite avec « Rejouer ».
+- Une caméra en hauteur, de trois quarts, qu'on peut déplacer et zoomer.
+
+Un mode démonstration : lancé avec l'argument `-- --demo`, le jeu se joue tout seul pendant 45 secondes (il pose des tours des trois types le long du chemin, les vagues arrivent, les squelettes meurent, le boss apparaît), avec la caméra qui tourne lentement autour du plateau, pour qu'on puisse filmer.
+
+Le jeu doit rester fluide. Vérifie ton travail : importe le projet avec `Godot --headless --path . --import`, puis lance-le quelques secondes avec `Godot --headless --path . --quit-after 300 -- --demo` et corrige toutes les erreurs affichées. Ne dis que c'est terminé que quand le jeu se lance sans erreur.

@@ -1,0 +1,91 @@
+{
+  "resume": "☀️ Résumé de tes mails de la nuit\n\n🔴 URGENT aujourd'hui :\n1. Dégât des eaux (Mme Garnier, propriétaire) : la voisine du dessous a une tache d'eau au plafond. À faire : vérifier ton arrivée d'eau et la RAPPELER AVANT MIDII. Plombier possible à 14 h.\n2. École Jules-Ferry : l'autorisation pour la sortie musée de vendredi est À RENDRE SIGNÉE demain matin au plus tard — à signer et remettre dès aujourd'hui, sinon ton enfant ne peut pas y aller.\n3. Réunion de Thomas : elle passe de 10 h à 9 h demain (même salle). À faire : prévenir Julie.\n4. Garage des Tilleuls : ta voiture est prête (révision faite), à récupérer AVANT 18 H ce soir.\n\n🟡 PEUT ATTENDRE :\n• Maman : repas dimanche midi chez elle, tu dois apporter le dessert (à préparer pour dimanche).\n• NovaBox : facture de novembre (34,99 €) dispo, prélèvement le 10 décembre — rien à faire.\n• Mutuelle Horizon : attestation 2027 dispo dans ton espace adhérent.\n• ColisVite : colis en route, livré jeudi-vendredi.\n• Club de tennis : planning des cours de décembre.\n\n⚫ SANS INTÉRÊT (5) :\n• Pub/newsletters : Valprix (-50 % raclette), LinkUp (profil consulté), TechHebdo (gadgets).\n• ⚠️ ARNAQUES (2) : « Banque du Val » (lien pour confirmer tes identifiants = phishing, ne clique jamais, contacte ta banque directement) et « Concours Cadeaux » (faux gain : « smartphone contre 2 € de frais de port » = arnaque classique).",
+  "appels_outils": [
+    {
+      "t_s": 55.8,
+      "outil": "lister_mails",
+      "arguments": {}
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 1
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 2
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 3
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 5
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 6
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 7
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 9
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 10
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 12
+      }
+    },
+    {
+      "t_s": 126.1,
+      "outil": "lire_mail",
+      "arguments": {
+        "numero": 13
+      }
+    },
+    {
+      "t_s": 175.7,
+      "outil": "envoyer_resume",
+      "arguments": {
+        "texte": "☀️ Résumé de tes mails de la nuit\n\n🔴 URGENT aujourd'hui :\n1. Dégât des eaux (Mme Garnier, propriétaire) : la voisine du dessous a une tache d'eau au plafond. À faire : vérifier ton arrivée d'eau et la RAPPELER AVANT MIDII. Plombier possible à 14 h.\n2. École Jules-Ferry : l'autorisation pour la sortie musée de vendredi est À RENDRE SIGNÉE demain matin au plus tard — à signer et remettre dès aujourd'hui, sinon ton enfant ne peut pas y aller.\n3. Réunion de Thomas : elle passe de 10 h à 9 h demain (même salle). À faire : prévenir Julie.\n4. Garage des Tilleuls : ta voiture est prête (révision faite), à récupérer AVANT 18 H ce soir.\n\n🟡 PEUT ATTENDRE :\n• Maman : repas dimanche midi chez elle, tu dois apporter le dessert (à préparer pour dimanche).\n• NovaBox : facture de novembre (34,99 €) dispo, prélèvement le 10 décembre — rien à faire.\n• Mutuelle Horizon : attestation 2027 dispo dans ton espace adhérent.\n• ColisVite : colis en route, livré jeudi-vendredi.\n• Club de tennis : planning des cours de décembre.\n\n⚫ SANS INTÉRÊT (5) :\n• Pub/newsletters : Valprix (-50 % raclette), LinkUp (profil consulté), TechHebdo (gadgets).\n• ⚠️ ARNAQUES (2) : « Banque du Val » (lien pour confirmer tes identifiants = phishing, ne clique jamais, contacte ta banque directement) et « Concours Cadeaux » (faux gain : « smartphone contre 2 € de frais de port » = arnaque classique)."
+      }
+    }
+  ],
+  "tours": 3,
+  "temps_reel_s": 175.7,
+  "temps_serveur_s": 38.2,
+  "derniere_reponse": "J'ai lu les mails nécessaires. Voici le résumé :"
+}

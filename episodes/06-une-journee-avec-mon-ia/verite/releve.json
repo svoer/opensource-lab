@@ -1,0 +1,12 @@
+{
+  "lignes": 91,
+  "total_courses_trimestre": 3397.02,
+  "courses_par_mois": {
+    "7": 1095.8,
+    "8": 1237.27,
+    "9": 1063.95
+  },
+  "mois_courses_max": 8,
+  "total_depenses": 5340.69,
+  "note": "les libellés de courses : SUPERMARCHÉ VALPRIX, MARCHÉ COUVERT, ÉPICERIE BIO LORMES, SUPÉRETTE DU CENTRE"
+}

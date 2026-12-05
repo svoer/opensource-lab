@@ -1,0 +1,157 @@
+{
+  "score": "9/10 dossiers comme attendu",
+  "temps_serveur_s": 65.9,
+  "temps_reel_s": 581.0,
+  "essais": [
+    {
+      "fichier": "Doc1.pdf",
+      "propose": {
+        "nom": "2026-11-21_convocation_assemblee_copropriete.pdf",
+        "dossier": "logement"
+      },
+      "attendu": {
+        "fichier": "Doc1.pdf",
+        "contenu": "Convocation · réunion de copropriété",
+        "dossier_attendu": "logement"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 9.7,
+      "temps_reel_s": 51.7
+    },
+    {
+      "fichier": "IMG_4421.pdf",
+      "propose": {
+        "nom": "2026-09_bulletin-de-salaire.pdf",
+        "dossier": "travail"
+      },
+      "attendu": {
+        "fichier": "IMG_4421.pdf",
+        "contenu": "Bulletin de salaire · septembre 2026",
+        "dossier_attendu": "travail"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 3.7,
+      "temps_reel_s": 9.2
+    },
+    {
+      "fichier": "document(3).pdf",
+      "propose": {
+        "nom": "2026-11-12_avis-passage-colis-CV55102.pdf",
+        "dossier": "divers"
+      },
+      "attendu": {
+        "fichier": "document(3).pdf",
+        "contenu": "Avis de passage · colis",
+        "dossier_attendu": "divers"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 4.7,
+      "temps_reel_s": 184.0
+    },
+    {
+      "fichier": "facture(1).pdf",
+      "propose": {
+        "nom": "AAAA-MM-JJ_facture-reparation-lavelinge.pdf",
+        "dossier": "maison"
+      },
+      "attendu": {
+        "fichier": "facture(1).pdf",
+        "contenu": "Facture de réparation · lave-linge",
+        "dossier_attendu": "maison"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 16.5,
+      "temps_reel_s": 66.6
+    },
+    {
+      "fichier": "fichier.pdf",
+      "propose": {
+        "nom": "2026-09-30_releve_points_valprix.pdf",
+        "dossier": "divers"
+      },
+      "attendu": {
+        "fichier": "fichier.pdf",
+        "contenu": "Relevé de points · carte fidélité",
+        "dossier_attendu": "divers"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 5.1,
+      "temps_reel_s": 9.8
+    },
+    {
+      "fichier": "sans titre.pdf",
+      "propose": {
+        "nom": "2026-06-02_garantie_ordinateur_portable.pdf",
+        "dossier": "divers"
+      },
+      "attendu": {
+        "fichier": "sans titre.pdf",
+        "contenu": "Garantie · ordinateur portable",
+        "dossier_attendu": "maison"
+      },
+      "dossier_juste": false,
+      "temps_serveur_s": 7.0,
+      "temps_reel_s": 62.4
+    },
+    {
+      "fichier": "scan001.pdf",
+      "propose": {
+        "nom": "2026-10_quittance-loyer.pdf",
+        "dossier": "logement"
+      },
+      "attendu": {
+        "fichier": "scan001.pdf",
+        "contenu": "Quittance de loyer · octobre 2026",
+        "dossier_attendu": "logement"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 6.6,
+      "temps_reel_s": 23.7
+    },
+    {
+      "fichier": "scan002.pdf",
+      "propose": {
+        "nom": "2026-01-01_attestation-assurance-habitation.pdf",
+        "dossier": "assurance"
+      },
+      "attendu": {
+        "fichier": "scan002.pdf",
+        "contenu": "Attestation d'assurance habitation",
+        "dossier_attendu": "assurance"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 4.1,
+      "temps_reel_s": 7.0
+    },
+    {
+      "fichier": "scan_20260914.pdf",
+      "propose": {
+        "nom": "20260914_controle_technique_AB-123-CD.pdf",
+        "dossier": "voiture"
+      },
+      "attendu": {
+        "fichier": "scan_20260914.pdf",
+        "contenu": "Contrôle technique · véhicule AB-123-CD",
+        "dossier_attendu": "voiture"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 3.6,
+      "temps_reel_s": 120.5
+    },
+    {
+      "fichier": "telechargement.pdf",
+      "propose": {
+        "nom": "certificat-scolarite-2026-2027.pdf",
+        "dossier": "école"
+      },
+      "attendu": {
+        "fichier": "telechargement.pdf",
+        "contenu": "Certificat de scolarité 2026-2027",
+        "dossier_attendu": "école"
+      },
+      "dossier_juste": true,
+      "temps_serveur_s": 4.9,
+      "temps_reel_s": 46.1
+    }
+  ]
+}

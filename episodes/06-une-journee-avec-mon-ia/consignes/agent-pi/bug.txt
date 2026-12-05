@@ -1,0 +1,1 @@
+Ce petit programme lit mon relevé de compte et fait les totaux par mois, mais les tests échouent (`python3 -m pytest -q`). Trouve pourquoi, corrige le code (pas les tests), et vérifie que tous les tests passent.

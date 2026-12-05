@@ -1,0 +1,191 @@
+{
+  "score": "24/24 cases justes",
+  "temps_serveur_s": 43.5,
+  "temps_reel_s": 243.1,
+  "essais": [
+    {
+      "fichier": "Document_926.pdf",
+      "reponse": {
+        "date": "19/10/2026",
+        "fournisseur": "Garage des Tilleuls",
+        "total_ttc": 150.14
+      },
+      "attendu": {
+        "fichier": "Document_926.pdf",
+        "date": "19/10/2026",
+        "fournisseur": "Garage des Tilleuls",
+        "total_ttc": 150.14,
+        "categorie": "voiture"
+      },
+      "juste": {
+        "date": true,
+        "fournisseur": true,
+        "total": true
+      },
+      "temps_serveur_s": 3.6,
+      "temps_reel_s": 52.8,
+      "tokens_ecrits": 95
+    },
+    {
+      "fichier": "IMG_181.pdf",
+      "reponse": {
+        "date": "11/09/2026",
+        "fournisseur": "Assurances Mutuelle Horizon",
+        "total_ttc": 572.17
+      },
+      "attendu": {
+        "fichier": "IMG_181.pdf",
+        "date": "11/09/2026",
+        "fournisseur": "Assurances Mutuelle Horizon",
+        "total_ttc": 572.17,
+        "categorie": "assurance"
+      },
+      "juste": {
+        "date": true,
+        "fournisseur": true,
+        "total": true
+      },
+      "temps_serveur_s": 9.3,
+      "temps_reel_s": 23.5,
+      "tokens_ecrits": 360
+    },
+    {
+      "fichier": "doc_324.pdf",
+      "reponse": {
+        "date": "21/10/2026",
+        "fournisseur": "Menuiserie Roux",
+        "total_ttc": 583.51
+      },
+      "attendu": {
+        "fichier": "doc_324.pdf",
+        "date": "21/10/2026",
+        "fournisseur": "Menuiserie Roux",
+        "total_ttc": 583.51,
+        "categorie": "maison"
+      },
+      "juste": {
+        "date": true,
+        "fournisseur": true,
+        "total": true
+      },
+      "temps_serveur_s": 5.0,
+      "temps_reel_s": 9.5,
+      "tokens_ecrits": 164
+    },
+    {
+      "fichier": "doc_384.pdf",
+      "reponse": {
+        "date": "29/09/2026",
+        "fournisseur": "NovaBox",
+        "total_ttc": 265.09
+      },
+      "attendu": {
+        "fichier": "doc_384.pdf",
+        "date": "29/09/2026",
+        "fournisseur": "NovaBox",
+        "total_ttc": 265.09,
+        "categorie": "internet"
+      },
+      "juste": {
+        "date": true,
+        "fournisseur": true,
+        "total": true
+      },
+      "temps_serveur_s": 4.0,
+      "temps_reel_s": 50.5,
+      "tokens_ecrits": 117
+    },
+    {
+      "fichier": "facture_167.pdf",
+      "reponse": {
+        "date": "05/10/2026",
+        "fournisseur": "Pharmacie du Parc",
+        "total_ttc": 588.58
+      },
+      "attendu": {
+        "fichier": "facture_167.pdf",
+        "date": "05/10/2026",
+        "fournisseur": "Pharmacie du Parc",
+        "total_ttc": 588.58,
+        "categorie": "santé"
+      },
+      "juste": {
+        "date": true,
+        "fournisseur": true,
+        "total": true
+      },
+      "temps_serveur_s": 6.5,
+      "temps_reel_s": 29.5,
+      "tokens_ecrits": 235
+    },
+    {
+      "fichier": "facture_716.pdf",
+      "reponse": {
+        "date": "05/09/2026",
+        "fournisseur": "Aqua Vallée",
+        "total_ttc": 26.69
+      },
+      "attendu": {
+        "fichier": "facture_716.pdf",
+        "date": "05/09/2026",
+        "fournisseur": "Aqua Vallée",
+        "total_ttc": 26.69,
+        "categorie": "eau"
+      },
+      "juste": {
+        "date": true,
+        "fournisseur": true,
+        "total": true
+      },
+      "temps_serveur_s": 6.7,
+      "temps_reel_s": 11.2,
+      "tokens_ecrits": 248
+    },
+    {
+      "fichier": "scan_328.pdf",
+      "reponse": {
+        "date": "21/11/2026",
+        "fournisseur": "Énergie du Val",
+        "total_ttc": 28.32
+      },
+      "attendu": {
+        "fichier": "scan_328.pdf",
+        "date": "21/11/2026",
+        "fournisseur": "Énergie du Val",
+        "total_ttc": 28.32,
+        "categorie": "énergie"
+      },
+      "juste": {
+        "date": true,
+        "fournisseur": true,
+        "total": true
+      },
+      "temps_serveur_s": 4.3,
+      "temps_reel_s": 43.2,
+      "tokens_ecrits": 134
+    },
+    {
+      "fichier": "scan_646.pdf",
+      "reponse": {
+        "date": "21/11/2026",
+        "fournisseur": "Librairie Le Marque-Page",
+        "total_ttc": 174.17
+      },
+      "attendu": {
+        "fichier": "scan_646.pdf",
+        "date": "21/11/2026",
+        "fournisseur": "Librairie Le Marque-Page",
+        "total_ttc": 174.17,
+        "categorie": "loisirs"
+      },
+      "juste": {
+        "date": true,
+        "fournisseur": true,
+        "total": true
+      },
+      "temps_serveur_s": 4.1,
+      "temps_reel_s": 22.9,
+      "tokens_ecrits": 125
+    }
+  ]
+}

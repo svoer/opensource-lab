@@ -1,0 +1,58 @@
+[
+  {
+    "fichier": "scan_328.pdf",
+    "date": "21/11/2026",
+    "fournisseur": "Énergie du Val",
+    "total_ttc": 28.32,
+    "categorie": "énergie"
+  },
+  {
+    "fichier": "facture_716.pdf",
+    "date": "05/09/2026",
+    "fournisseur": "Aqua Vallée",
+    "total_ttc": 26.69,
+    "categorie": "eau"
+  },
+  {
+    "fichier": "doc_384.pdf",
+    "date": "29/09/2026",
+    "fournisseur": "NovaBox",
+    "total_ttc": 265.09,
+    "categorie": "internet"
+  },
+  {
+    "fichier": "Document_926.pdf",
+    "date": "19/10/2026",
+    "fournisseur": "Garage des Tilleuls",
+    "total_ttc": 150.14,
+    "categorie": "voiture"
+  },
+  {
+    "fichier": "IMG_181.pdf",
+    "date": "11/09/2026",
+    "fournisseur": "Assurances Mutuelle Horizon",
+    "total_ttc": 572.17,
+    "categorie": "assurance"
+  },
+  {
+    "fichier": "scan_646.pdf",
+    "date": "21/11/2026",
+    "fournisseur": "Librairie Le Marque-Page",
+    "total_ttc": 174.17,
+    "categorie": "loisirs"
+  },
+  {
+    "fichier": "facture_167.pdf",
+    "date": "05/10/2026",
+    "fournisseur": "Pharmacie du Parc",
+    "total_ttc": 588.58,
+    "categorie": "santé"
+  },
+  {
+    "fichier": "doc_324.pdf",
+    "date": "21/10/2026",
+    "fournisseur": "Menuiserie Roux",
+    "total_ttc": 583.51,
+    "categorie": "maison"
+  }
+]

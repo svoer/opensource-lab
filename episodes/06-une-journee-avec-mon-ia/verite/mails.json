@@ -1,0 +1,86 @@
+[
+  {
+    "n": 1,
+    "de": "Mme Garnier (propriétaire)",
+    "sujet": "Dégât des eaux chez la voisine du dessous",
+    "categorie": "urgent"
+  },
+  {
+    "n": 2,
+    "de": "École Jules-Ferry",
+    "sujet": "Sortie scolaire de vendredi : autorisation à rendre demain",
+    "categorie": "urgent"
+  },
+  {
+    "n": 3,
+    "de": "NovaBox",
+    "sujet": "Votre facture de novembre est disponible",
+    "categorie": "attente"
+  },
+  {
+    "n": 4,
+    "de": "Valprix",
+    "sujet": "-50 % sur la deuxième raclette !",
+    "categorie": "poubelle"
+  },
+  {
+    "n": 5,
+    "de": "Banque du Val",
+    "sujet": "Activité inhabituelle : confirmez votre identité",
+    "categorie": "poubelle"
+  },
+  {
+    "n": 6,
+    "de": "Thomas (collègue)",
+    "sujet": "Réunion déplacée à 9 h demain",
+    "categorie": "urgent"
+  },
+  {
+    "n": 7,
+    "de": "Mutuelle Horizon",
+    "sujet": "Votre attestation 2027",
+    "categorie": "attente"
+  },
+  {
+    "n": 8,
+    "de": "LinkUp",
+    "sujet": "5 personnes ont consulté votre profil",
+    "categorie": "poubelle"
+  },
+  {
+    "n": 9,
+    "de": "Maman",
+    "sujet": "Repas de dimanche",
+    "categorie": "attente"
+  },
+  {
+    "n": 10,
+    "de": "ColisVite",
+    "sujet": "Votre colis est en route",
+    "categorie": "attente"
+  },
+  {
+    "n": 11,
+    "de": "Newsletter TechHebdo",
+    "sujet": "Les 10 gadgets de la semaine",
+    "categorie": "poubelle"
+  },
+  {
+    "n": 12,
+    "de": "Garage des Tilleuls",
+    "sujet": "Votre véhicule est prêt",
+    "categorie": "urgent"
+  },
+  {
+    "n": 13,
+    "de": "Concours Cadeaux",
+    "sujet": "Félicitations, vous avez gagné un smartphone !",
+    "categorie": "poubelle"
+  },
+  {
+    "n": 14,
+    "de": "Club de tennis",
+    "sujet": "Planning des cours de décembre",
+    "categorie": "attente"
+  }
+]

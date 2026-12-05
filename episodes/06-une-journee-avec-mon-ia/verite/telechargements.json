@@ -1,0 +1,52 @@
+[
+  {
+    "fichier": "scan001.pdf",
+    "contenu": "Quittance de loyer · octobre 2026",
+    "dossier_attendu": "logement"
+  },
+  {
+    "fichier": "scan002.pdf",
+    "contenu": "Attestation d'assurance habitation",
+    "dossier_attendu": "assurance"
+  },
+  {
+    "fichier": "document(3).pdf",
+    "contenu": "Avis de passage · colis",
+    "dossier_attendu": "divers"
+  },
+  {
+    "fichier": "IMG_4421.pdf",
+    "contenu": "Bulletin de salaire · septembre 2026",
+    "dossier_attendu": "travail"
+  },
+  {
+    "fichier": "telechargement.pdf",
+    "contenu": "Certificat de scolarité 2026-2027",
+    "dossier_attendu": "école"
+  },
+  {
+    "fichier": "scan_20260914.pdf",
+    "contenu": "Contrôle technique · véhicule AB-123-CD",
+    "dossier_attendu": "voiture"
+  },
+  {
+    "fichier": "facture(1).pdf",
+    "contenu": "Facture de réparation · lave-linge",
+    "dossier_attendu": "maison"
+  },
+  {
+    "fichier": "fichier.pdf",
+    "contenu": "Relevé de points · carte fidélité",
+    "dossier_attendu": "divers"
+  },
+  {
+    "fichier": "Doc1.pdf",
+    "contenu": "Convocation · réunion de copropriété",
+    "dossier_attendu": "logement"
+  },
+  {
+    "fichier": "sans titre.pdf",
+    "contenu": "Garantie · ordinateur portable",
+    "dossier_attendu": "maison"
+  }
+]
