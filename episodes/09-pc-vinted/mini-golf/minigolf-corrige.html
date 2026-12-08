@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini-Golf 3D</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  canvas { display:block; }
+  #ui {
+    position:fixed; top:16px; left:16px; z-index:5;
+    background:rgba(255,255,255,0.75); backdrop-filter: blur(8px);
+    border-radius:14px; padding:12px 18px; box-shadow:0 4px 20px rgba(0,0,0,0.12);
+    color:#2c4a3b; user-select:none; pointer-events:none;
+  }
+  #ui h2 { font-size:16px; margin-bottom:4px; }
+  #ui p { font-size:13px; line-height:1.5; }
+  #powerBarWrap {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    width:260px; height:14px; background:rgba(255,255,255,0.6);
+    border-radius:8px; overflow:hidden; z-index:5; display:none;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+  }
+  #powerBar { height:100%; width:0%; background:linear-gradient(90deg,#7ed491,#f4d03f,#ec7063); transition:width 0.03s linear; }
+  #hint {
+    position:fixed; bottom:52px; left:50%; transform:translateX(-50%);
+    color:#2c4a3b; background:rgba(255,255,255,0.7); padding:6px 14px;
+    border-radius:10px; font-size:13px; z-index:5; pointer-events:none; user-select:none;
+  }
+  #toast {
+    position:fixed; top:20%; left:50%; transform:translate(-50%,-50%);
+    background:rgba(255,255,255,0.9); color:#2c4a3b; padding:14px 28px;
+    border-radius:16px; font-size:24px; font-weight:600; z-index:6;
+    box-shadow:0 6px 30px rgba(0,0,0,0.2); opacity:0; transition:opacity 0.3s; pointer-events:none;
+  }
+  #overlay {
+    position:fixed; inset:0; background:rgba(30,60,50,0.45); backdrop-filter:blur(4px);
+    display:flex; align-items:center; justify-content:center; z-index:10;
+  }
+  .card {
+    background:#fff; border-radius:20px; padding:32px 40px; text-align:center;
+    box-shadow:0 10px 50px rgba(0,0,0,0.3); color:#2c4a3b; max-width:420px;
+  }
+  .card h1 { font-size:26px; margin-bottom:16px; }
+  .card table { width:100%; border-collapse:collapse; margin-bottom:16px; }
+  .card th, .card td { padding:8px 6px; border-bottom:1px solid #e4ede8; font-size:15px; }
+  .card th { color:#7ba18c; font-weight:600; }
+  .card td.total { font-weight:700; }
+  .card p { margin-bottom:20px; font-size:16px; }
+  .card button {
+    background:#5cb87e; color:#fff; border:none; padding:12px 32px;
+    border-radius:12px; font-size:16px; font-weight:600; cursor:pointer;
+    transition:background 0.2s, transform 0.1s;
+  }
+  .card button:hover { background:#4aa56c; transform:scale(1.03); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<div id="ui">
+  <h2 id="uiHole">Trou 1 / 3</h2>
+  <p id="uiInfo">Par 2 · Coups : 0 · Total : —</p>
+</div>
+<div id="hint">🖱️ Clique sur la balle, tire vers l'arrière, relâche pour tirer !</div>
+<div id="powerBarWrap"><div id="powerBar"></div></div>
+<div id="toast"></div>
+
+<div id="overlay" class="hidden">
+  <div class="card">
+    <h1>🏌️ Partie terminée !</h1>
+    <table id="scoreTable"></table>
+    <p id="finalMsg"></p>
+    <button id="replay">Rejouer</button>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- Helpers ----------
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const clamp01 = t=>clamp(t,0,1);
+const smooth = t=>t*t*(3-2*t);
+
+// ---------- Scene ----------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfe3f0);
+scene.fog = new THREE.Fog(0xbfe3f0, 32, 75);
+
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 200);
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+// Lumières
+const hemi = new THREE.HemisphereLight(0xcfe8ff, 0x7ba97f, 0.9);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff3e0, 1.6);
+sun.position.set(9, 16, 7);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
+sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 50;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// Sol environnant
+const groundBig = new THREE.Mesh(
+  new THREE.PlaneGeometry(120, 120),
+  new THREE.MeshStandardMaterial({ color:0x74a97f, roughness:1 })
+);
+groundBig.rotation.x = -Math.PI/2;
+groundBig.position.y = -0.85;
+groundBig.receiveShadow = true;
+scene.add(groundBig);
+
+// ---------- Matériaux ----------
+const matFair = new THREE.MeshStandardMaterial({ color:0x8fd39a, roughness:0.9 });
+const matWall = new THREE.MeshStandardMaterial({ color:0xe8c9a0, roughness:0.8 });
+const matObs  = new THREE.MeshStandardMaterial({ color:0xf2a65a, roughness:0.6 });
+const matBall = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.35, metalness:0.05 });
+const matCup  = new THREE.MeshBasicMaterial({ color:0x14212e });
+const matRim  = new THREE.MeshBasicMaterial({ color:0xf0f6f2 });
+
+// ---------- Balle ----------
+const BALL_R = 0.22;
+const ball = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 32, 32), matBall);
+ball.castShadow = true;
+scene.add(ball);
+const ballPos = new THREE.Vector3();
+const ballVel = new THREE.Vector3();
+
+// ---------- Flèche de visée ----------
+const arrowMat = new THREE.MeshBasicMaterial({ color:0x7ed491 });
+const arrow = new THREE.Group();
+const shaftGeo = new THREE.CylinderGeometry(0.05, 0.05, 1, 8);
+shaftGeo.translate(0, 0.5, 0);
+const shaft = new THREE.Mesh(shaftGeo, arrowMat);
+const coneGeo = new THREE.ConeGeometry(0.16, 0.45, 12);
+coneGeo.translate(0, 0.225, 0);
+const cone = new THREE.Mesh(coneGeo, arrowMat);
+arrow.add(shaft, cone);
+arrow.visible = false;
+scene.add(arrow);
+
+// ---------- Paramètres physiques ----------
+const FRICTION   = 0.55;   // décroissance exponentielle de la vitesse (s^-1)
+const GRAV_SLOPE = 10.0;   // accélération due aux pentes
+const STOP_SPEED = 0.12;   // seuil d'arrêt
+const MAX_SPEED  = 11;     // vitesse max au coup maximal
+
+// ---------- Définition des trous ----------
+function wallSeg(x1,z1,x2,z2, group){
+  const t = 0.4, h = 0.9;
+  const len = Math.hypot(x2-x1, z2-z1) + t;
+  const horizontal = Math.abs(z2-z1) < 0.001;
+  const geo = horizontal ? new THREE.BoxGeometry(len, h, t) : new THREE.BoxGeometry(t, h, len);
+  const m = new THREE.Mesh(geo, matWall);
+  m.position.set((x1+x2)/2, h/2 - 0.1, (z1+z2)/2);
+  m.castShadow = true; m.receiveShadow = true;
+  group.add(m);
+  return { cx:(x1+x2)/2, cz:(z1+z2)/2, hx:(horizontal? len : t)/2, hz:(horizontal? t : len)/2, vx:0, vz:0 };
+}
+
+const holes = [
+  {
+    name:"L'Échauffement", par:2, tee:[0,6], cup:[0,-5.5],
+    bounds:{ minX:-2.6, maxX:2.6, minZ:-7.6, maxZ:7.6 },
+    // Montée douce de 0.9 sur 8 unités : franchissable même à mi-puissance
+    height:(x,z)=> 0.9 * smooth(clamp01((2 - z)/8)),
+    build(g){ return [
+      wallSeg(-2.2,-7.2,-2.2,7.2,g), wallSeg(2.2,-7.2,2.2,7.2,g),
+      wallSeg(-2.2,-7.2,2.2,-7.2,g), wallSeg(-2.2,7.2,2.2,7.2,g)
+    ]; },
+    obstacles:[]
+  },
+  {
+    name:"Le Coude", par:3, tee:[-5,5], cup:[3.2,-3],
+    bounds:{ minX:-7.4, maxX:5.4, minZ:-5.4, maxZ:7.4 },
+    // Légère montée (0.55) étalée sur 7 unités : peu pénalisante
+    height:(x,z)=> 0.55 * smooth(clamp01((x + 2)/7)),
+    build(g){ return [
+      wallSeg(-7,7,-7,-5,g), wallSeg(-7,-5,5,-5,g), wallSeg(5,-5,5,-1,g),
+      wallSeg(5,-1,-3,-1,g), wallSeg(-3,-1,-3,7,g), wallSeg(-3,7,-7,7,g)
+    ]; },
+    obstacles:[]
+  },
+  {
+    name:"Le Passage Étroit", par:3, tee:[0,7], cup:[0,-7],
+    bounds:{ minX:-2.6, maxX:2.6, minZ:-8.6, maxZ:8.6 },
+    // Butte basse (0.45) et large : on la passe sans perdre trop de vitesse
+    height:(x,z)=> 0.45 * Math.exp(-((z-1)*(z-1))/4),
+    build(g){ return [
+      wallSeg(-2.2,-8.2,-2.2,8.2,g), wallSeg(2.2,-8.2,2.2,8.2,g),
+      wallSeg(-2.2,-8.2,2.2,-8.2,g), wallSeg(-2.2,8.2,2.2,8.2,g)
+    ]; },
+    obstacles:[
+      { cz:4,  hw:0.7, hd:0.35, h:0.55, amp:0.9, spd:1.4, ph:0, cx:0, ovx:0 },
+      { cz:-2, hw:0.7, hd:0.35, h:0.55, amp:0.9, spd:1.8, ph:Math.PI, cx:0, ovx:0 }
+    ]
+  }
+];
+
+// ---------- État du jeu ----------
+let currentHole = 0;
+let state = 'play'; // play | aim | sink | done
+let scores = [];
+let holeStrokes = 0;
+let sinkT = 0;
+let courseGroup = null;
+let obstacleMeshes = [];
+let cupMesh = null, flagMesh = null;
+let elapsed = 0;
+
+function buildCourse(index){
+  if(courseGroup){
+    scene.remove(courseGroup);
+    courseGroup.traverse(o=>{ if(o.geometry) o.geometry.dispose(); });
+  }
+  courseGroup = new THREE.Group();
+  const h = holes[index];
+  const b = h.bounds;
+
+  // sol du parcours
+  const w = b.maxX-b.minX, d = b.maxZ-b.minZ;
+  const geo = new THREE.PlaneGeometry(w, d, Math.ceil(w*6), Math.ceil(d*6));
+  geo.rotateX(-Math.PI/2);
+  const ox = (b.minX+b.maxX)/2, oz = (b.minZ+b.maxZ)/2;
+  const pos = geo.attributes.position;
+  for(let i=0;i<pos.count;i++){
+    pos.setY(i, h.height(pos.getX(i)+ox, pos.getZ(i)+oz));
+  }
+  geo.computeVertexNormals();
+  const floor = new THREE.Mesh(geo, matFair);
+  floor.position.set(ox, 0, oz);
+  floor.receiveShadow = true;
+  courseGroup.add(floor);
+
+  // bordures
+  const walls = h.build(courseGroup);
+
+  // obstacles mobiles
+  obstacleMeshes = [];
+  for(const ob of h.obstacles){
+    const m = new THREE.Mesh(new THREE.BoxGeometry(ob.hw*2, ob.h, ob.hd*2), matObs);
+    m.position.set(ob.cx, ob.h/2 - 0.1, ob.cz);
+    m.castShadow = true; m.receiveShadow = true;
+    courseGroup.add(m);
+    obstacleMeshes.push({ ob, mesh:m });
+  }
+
+  // trou
+  const cy = h.height(h.cup[0], h.cup[1]);
+  const cupDisc = new THREE.Mesh(new THREE.CircleGeometry(0.42, 32), matCup);
+  cupDisc.rotation.x = -Math.PI/2;
+  cupDisc.position.set(h.cup[0], cy + 0.02, h.cup[1]);
+  courseGroup.add(cupDisc);
+  const rim = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.52, 32), matRim);
+  rim.rotation.x = -Math.PI/2;
+  rim.position.set(h.cup[0], cy + 0.025, h.cup[1]);
+  courseGroup.add(rim);
+
+  // drapeau
+  flagMesh = new THREE.Group();
+  const pole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.03, 0.03, 1.5, 8),
+    new THREE.MeshStandardMaterial({ color:0xdddddd })
+  );
+  pole.position.y = 0.75; pole.castShadow = true;
+  const cloth = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.55, 0.32),
+    new THREE.MeshStandardMaterial({ color:0xff6b6b, side:THREE.DoubleSide })
+  );
+  cloth.position.set(0.28, 1.3, 0);
+  flagMesh.add(pole, cloth);
+  flagMesh.position.set(h.cup[0], cy, h.cup[1]);
+  courseGroup.add(flagMesh);
+
+  scene.add(courseGroup);
+  return walls;
+}
+
+let walls = [];
+
+function loadHole(index, instantCam){
+  currentHole = index;
+  holeStrokes = 0;
+  walls = buildCourse(index);
+  const h = holes[index];
+  ballPos.set(h.tee[0], h.height(h.tee[0], h.tee[1]) + BALL_R, h.tee[1]);
+  ballVel.set(0,0,0);
+  state = 'play';
+  if(instantCam){
+    camera.position.copy(ballPos).add(new THREE.Vector3(0, 7, 8));
+  }
+  camLook.copy(ballPos);
+  updateUI();
+  toast(`Trou ${index+1} — Par ${h.par}`);
+}
+
+// ---------- UI ----------
+const uiHole = document.getElementById('uiHole');
+const uiInfo = document.getElementById('uiInfo');
+const toastEl = document.getElementById('toast');
+const powerWrap = document.getElementById('powerBarWrap');
+const powerBar = document.getElementById('powerBar');
+const hintEl = document.getElementById('hint');
+let toastTimer = null;
+
+function updateUI(){
+  const h = holes[currentHole];
+  uiHole.textContent = `Trou ${currentHole+1} / ${holes.length} — ${h.name}`;
+  const done = scores.reduce((a,b)=>a+b,0);
+  const parDone = scores.reduce((a,_,i)=>a+holes[i].par,0);
+  uiInfo.textContent = `Par ${h.par} · Coups : ${holeStrokes} · Total : ${scores.length? done + ' (' + (done-parDone>=0?'+':'') + (done-parDone) + ')' : '—'}`;
+}
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.style.opacity = 1;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toastEl.style.opacity = 0, 1800);
+}
+
+// ---------- Interaction visée ----------
+const raycaster = new THREE.Raycaster();
+const pointerNDC = new THREE.Vector2();
+const dragPlane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
+const dragPoint = new THREE.Vector3();
+let aiming = false;
+let power = 0;
+const MAX_DRAG = 5;
+
+function setPointer(e){
+  pointerNDC.x = (e.clientX/innerWidth)*2 - 1;
+  pointerNDC.y = -(e.clientY/innerHeight)*2 + 1;
+}
+
+renderer.domElement.addEventListener('pointerdown', e=>{
+  if(state !== 'play') return;
+  if(ballVel.length() > 0.15) return;
+  // distance écran à la balle
+  const sp = ballPos.clone().project(camera);
+  const sx = (sp.x*0.5+0.5)*innerWidth, sy = (-sp.y*0.5+0.5)*innerHeight;
+  if(Math.hypot(e.clientX - sx, e.clientY - sy) < 55){
+    aiming = true;
+    state = 'aim';
+    hintEl.style.display = 'none';
+    powerWrap.style.display = 'block';
+    power = 0;
+  }
+});
+
+window.addEventListener('pointermove', e=>{
+  setPointer(e);
+  if(!aiming) return;
+  raycaster.setFromCamera(pointerNDC, camera);
+  dragPlane.constant = -ballPos.y;
+  if(raycaster.ray.intersectPlane(dragPlane, dragPoint)){
+    const dx = ballPos.x - dragPoint.x, dz = ballPos.z - dragPoint.z;
+    power = clamp01(Math.hypot(dx,dz)/MAX_DRAG);
+    updateArrow(dx, dz);
+  }
+  powerBar.style.width = (power*100)+'%';
+});
+
+window.addEventListener('pointerup', ()=>{
+  if(!aiming) return;
+  aiming = false;
+  arrow.visible = false;
+  powerWrap.style.display = 'none';
+  if(power > 0.04 && state === 'aim'){
+    raycaster.setFromCamera(pointerNDC, camera);
+    dragPlane.constant = -ballPos.y;
+    raycaster.ray.intersectPlane(dragPlane, dragPoint);
+    let dx = ballPos.x - dragPoint.x, dz = ballPos.z - dragPoint.z;
+    const len = Math.hypot(dx,dz);
+    if(len > 0.001){
+      dx/=len; dz/=len;
+      ballVel.set(dx*power*MAX_SPEED, 0, dz*power*MAX_SPEED);
+      holeStrokes++;
+      updateUI();
+    }
+  }
+  state = 'play';
+});
+
+function updateArrow(dx, dz){
+  const len = Math.hypot(dx,dz);
+  if(len < 0.05){ arrow.visible = false; return; }
+  arrow.visible = true;
+  const dir = new THREE.Vector3(dx/len, 0, dz/len);
+  const totalLen = 0.8 + power*3.2;
+  shaft.scale.y = Math.max(0.01, totalLen - 0.45);
+  cone.position.y = totalLen - 0.45;
+  arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir);
+  arrow.position.set(ballPos.x, ballPos.y + 0.05, ballPos.z);
+  const hue = 0.33*(1-power);
+  arrowMat.color.setHSL(hue, 0.75, 0.55);
+}
+
+// ---------- Physique ----------
+function collideCircleAABB(cx, cz, hx, hz, ovx, ovz){
+  const nx = clamp(ballPos.x, cx-hx, cx+hx);
+  const nz = clamp(ballPos.z, cz-hz, cz+hz);
+  let dx = ballPos.x - nx, dz = ballPos.z - nz;
+  const d2 = dx*dx + dz*dz;
+  if(d2 > BALL_R*BALL_R) return;
+  let d = Math.sqrt(d2), nxn, nzn, push;
+  if(d < 1e-6){
+    const px = hx - Math.abs(ballPos.x - cx);
+    const pz = hz - Math.abs(ballPos.z - cz);
+    if(px < pz){ nxn = Math.sign(ballPos.x - cx)||1; nzn = 0; push = px + BALL_R; }
+    else { nxn = 0; nzn = Math.sign(ballPos.z - cz)||1; push = pz + BALL_R; }
+  } else {
+    nxn = dx/d; nzn = dz/d; push = BALL_R - d;
+  }
+  ballPos.x += nxn*push;
+  ballPos.z += nzn*push;
+  const rvx = ballVel.x - ovx, rvz = ballVel.z - ovz;
+  const vn = rvx*nxn + rvz*nzn;
+  if(vn < 0){
+    const e = 0.75;
+    ballVel.x -= (1+e)*vn*nxn;
+    ballVel.z -= (1+e)*vn*nzn;
+  }
+}
+
+function physicsStep(dt){
+  const h = holes[currentHole];
+  // pente
+  const e = 0.05;
+  const dhx = (h.height(ballPos.x+e, ballPos.z) - h.height(ballPos.x-e, ballPos.z))/(2*e);
+  const dhz = (h.height(ballPos.x, ballPos.z+e) - h.height(ballPos.x, ballPos.z-e))/(2*e);
+  ballVel.x += -GRAV_SLOPE*dhx*dt;
+  ballVel.z += -GRAV_SLOPE*dhz*dt;
+
+  // frottement
+  const f = Math.max(0, 1 - FRICTION*dt);
+  ballVel.x *= f; ballVel.z *= f;
+
+  ballPos.x += ballVel.x*dt;
+  ballPos.z += ballVel.z*dt;
+
+  // bordures
+  for(const w of walls) collideCircleAABB(w.cx, w.cz, w.hx, w.hz, 0, 0);
+
+  // obstacles mobiles
+  for(const {ob} of obstacleMeshes)
+    collideCircleAABB(ob.cx, ob.cz, ob.hw, ob.hd, ob.ovx, 0);
+
+  // trou : attraction + capture
+  const cup = h.cup;
+  const cdx = cup[0]-ballPos.x, cdz = cup[1]-ballPos.z;
+  const cd = Math.hypot(cdx, cdz);
+  const sp = Math.hypot(ballVel.x, ballVel.z);
+  if(cd < 0.7 && sp < 7 && cd > 0.001){
+    const pull = 10*(0.7-cd);
+    ballVel.x += cdx/cd*pull*dt;
+    ballVel.z += cdz/cd*pull*dt;
+  }
+  if(cd < 0.32 && sp < 3.8){
+    sink();
+    return;
+  }
+
+  // sol
+  ballPos.y = h.height(ballPos.x, ballPos.z) + BALL_R;
+
+  // arrêt
+  if(sp < STOP_SPEED && Math.abs(dhx) < 0.02 && Math.abs(dhz) < 0.02){
+    ballVel.set(0,0,0);
+  }
+}
+
+// ---------- Couler dans le trou ----------
+let sinkStartPos = new THREE.Vector3();
+function sink(){
+  state = 'sink';
+  sinkT = 0;
+  sinkStartPos.copy(ballPos);
+  ballVel.set(0,0,0);
+}
+
+function scoreName(strokes, par){
+  if(strokes === 1) return "🎯 Trou directement !";
+  const diff = strokes - par;
+  if(diff <= -2) return "🦅 Albatros !";
+  if(diff === -1) return "🐦 Birdie !";
+  if(diff === 0) return "👍 Par !";
+  if(diff === 1) return "Bogey";
+  if(diff === 2) return "Double bogey";
+  return "+"+diff;
+}
+
+// ---------- Fin de partie ----------
+function showEnd(){
+  state = 'done';
+  const table = document.getElementById('scoreTable');
+  let html = '<tr><th>Trou</th><th>Par</th><th>Coups</th></tr>';
+  let totalPar = 0, totalS = 0;
+  holes.forEach((h,i)=>{
+    totalPar += h.par; totalS += scores[i];
+    html += `<tr><td>${i+1} — ${h.name}</td><td>${h.par}</td><td>${scores[i]}</td></tr>`;
+  });
+  const diff = totalS - totalPar;
+  html += `<tr><td class="total">Total</td><td class="total">${totalPar}</td><td class="total">${totalS}</td></tr>`;
+  table.innerHTML = html;
+  document.getElementById('finalMsg').textContent =
+    diff === 0 ? "Score à par — bravo !" :
+    diff < 0 ? `Tu as fini à ${diff} sous le par. Excellent !` :
+    `Tu as fini à +${diff}. Continue à t'entraîner !`;
+  document.getElementById('overlay').classList.remove('hidden');
+}
+
+document.getElementById('replay').addEventListener('click', ()=>{
+  document.getElementById('overlay').classList.add('hidden');
+  scores = [];
+  hintEl.style.display = 'block';
+  loadHole(0, true);
+});
+
+// ---------- Boucle ----------
+const clock = new THREE.Clock();
+const camTarget = new THREE.Vector3();
+const camLook = new THREE.Vector3();
+const tmpQ = new THREE.Quaternion();
+const tmpAxis = new THREE.Vector3();
+
+function animate(){
+  const dt = Math.min(clock.getDelta(), 0.033);
+  elapsed += dt;
+
+  // obstacles
+  for(const {ob, mesh} of obstacleMeshes){
+    ob.cx = ob.amp * Math.sin(elapsed*ob.spd + ob.ph);
+    ob.ovx = ob.amp * ob.spd * Math.cos(elapsed*ob.spd + ob.ph);
+    mesh.position.x = ob.cx;
+  }
+
+  const h = holes[currentHole];
+
+  if(state === 'play' || state === 'aim'){
+    const sub = 4;
+    for(let i=0;i<sub;i++) physicsStep(dt/sub);
+    // rotation de roulement
+    const sp = Math.hypot(ballVel.x, ballVel.z);
+    if(sp > 0.001){
+      tmpAxis.set(ballVel.z, 0, -ballVel.x).normalize();
+      tmpQ.setFromAxisAngle(tmpAxis, sp*dt/BALL_R);
+      ball.quaternion.premultiply(tmpQ);
+    }
+    ball.position.copy(ballPos);
+    if(aiming){
+      arrow.position.set(ballPos.x, ballPos.y + 0.05, ballPos.z);
+    }
+  }
+  else if(state === 'sink'){
+    sinkT += dt;
+    const t = clamp01(sinkT/0.7);
+    const cy = h.height(h.cup[0], h.cup[1]);
+    ball.position.x = sinkStartPos.x + (h.cup[0]-sinkStartPos.x)*t;
+    ball.position.z = sinkStartPos.z + (h.cup[1]-sinkStartPos.z)*t;
+    ball.position.y = sinkStartPos.y + (cy - 0.45 - sinkStartPos.y)*t;
+    const s = 1 - 0.7*t;
+    ball.scale.setScalar(Math.max(0.05, s));
+    if(sinkT > 0.9){
+      ball.scale.setScalar(1);
+      scores.push(holeStrokes);
+      toast(scoreName(holeStrokes, h.par));
+      setTimeout(()=>{
+        if(currentHole < holes.length - 1) loadHole(currentHole+1, true);
+        else showEnd();
+      }, 900);
+      state = 'done';
+    }
+  }
+
+  // caméra douce
+  camTarget.set(ballPos.x, ballPos.y + 7, ballPos.z + 8);
+  camLook.lerp(ballPos, 1 - Math.exp(-8*dt));
+  camera.position.lerp(camTarget, 1 - Math.exp(-3.5*dt));
+  camera.lookAt(camLook);
+
+  renderer.render(scene, camera);
+}
+
+renderer.setAnimationLoop(animate);
+
+window.addEventListener('resize', ()=>{
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// Démarrage
+scores = [];
+loadHole(0, true);
+</script>
+</body>
+</html>

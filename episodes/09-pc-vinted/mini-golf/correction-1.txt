@@ -1,0 +1,1 @@
+Le trou 1 est impossible : même au tir le plus fort, la balle ne monte pas la pente jusqu'au trou et redescend. Corrige pour que chaque trou soit faisable en 2 ou 3 coups. Réponds uniquement avec le fichier HTML complet.

@@ -1,0 +1,9 @@
+Écris un jeu de mini-golf en 3D jouable dans le navigateur, dans un seul fichier HTML, avec three.js chargé depuis un CDN (import map, module ES).
+
+- 3 trous différents, avec des bordures, une pente et un obstacle qui bouge.
+- On vise avec la souris : on clique sur la balle, on tire vers l'arrière, une flèche montre la direction et la force, on relâche pour tirer.
+- Physique simple mais crédible : frottement, rebonds sur les bordures, la balle tombe dans le trou si elle n'est pas trop rapide.
+- Compteur de coups par trou, tableau des scores à la fin, bouton pour rejouer.
+- Belle lumière, ombres, couleurs douces, caméra qui suit la balle en douceur.
+
+Réponds uniquement avec le fichier HTML complet.

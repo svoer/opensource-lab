@@ -1,0 +1,1 @@
+Écris une page web de minuteur de cuisine, dans un seul fichier HTML : on choisit les minutes et les secondes, boutons Démarrer, Pause et Remise à zéro, gros chiffres lisibles, et un son quand c'est fini. Réponds uniquement avec le fichier HTML complet.

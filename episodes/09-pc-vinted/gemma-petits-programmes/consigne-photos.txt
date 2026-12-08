@@ -1,0 +1,1 @@
+Écris un petit script Python qui renomme toutes les photos d'un dossier avec leur date.

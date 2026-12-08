@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minuteur Cuisine</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 30px;
+        }
+
+        .timer-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .input-group input[type="number"] {
+            width: 100px;
+            padding: 10px;
+            font-size: 1.2em;
+            text-align: center;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input[type="number"]:focus {
+            border-color: #ff6b6b;
+        }
+
+        #display {
+            font-size: 5em;
+            font-weight: bold;
+            color: #4a4a4a;
+            margin: 20px 0;
+            padding: 10px 0;
+            font-variant: tabular-nums; /* Important for stable display */
+        }
+
+        .controls button {
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            min-width: 120px;
+        }
+
+        /* Colors for buttons */
+        #start-btn {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+        #start-btn:hover {
+            background-color: #45a049;
+        }
+
+        #pause-btn {
+            background-color: #ffc107; /* Yellow */
+            color: #333;
+        }
+        #pause-btn:hover {
+            background-color: #ffb300;
+        }
+
+        #reset-btn {
+            background-color: #f44336; /* Red */
+            color: white;
+        }
+        #reset-btn:hover {
+            background-color: #e53935;
+        }
+
+        /* Animation for when it finishes */
+        .alarm-active {
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+            }
+            to {
+                box-shadow: 0 0 15px 5px rgba(255, 107, 107, 0.9);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="timer-container">
+        <h1>⏱ Minuteur Cuisine</h1>
+
+        <div class="input-group">
+            <input type="number" id="minutes" placeholder="Min" min="0" value="0" max="59">
+            <input type="number" id="seconds" placeholder="Sec" min="0" value="0" max="59">
+        </div>
+
+        <div id="display">00:00</div>
+
+        <div class="controls">
+            <button id="start-btn">Démarrer</button>
+            <button id="pause-btn" disabled>Pause</button>
+            <button id="reset-btn">Remise à zéro</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DOM Elements ---
+        const display = document.getElementById('display');
+        const minutesInput = document.getElementById('minutes');
+        const secondsInput = document.getElementById('seconds');
+        const startBtn = document.getElementById('start-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const timerContainer = document.querySelector('.timer-container');
+
+        // --- State Variables ---
+        let totalSeconds = 0;
+        let intervalId = null;
+        let isRunning = false;
+
+        // --- Audio Setup ---
+        // Un son simple de bip
+        const audio = new Audio("data:audio/wav;base64,UklGRjYAAABXQVZFZm10IBAAAAABAAEARKwAAAgAAAAATAABAAEQFQAAGpLgAAA=");
+
+        /**
+         * Met à jour l'affichage du temps (MM:SS).
+         */
+        function updateDisplay() {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+
+            const formattedMinutes = String(minutes).padStart(2, '0');
+            const formattedSeconds = String(seconds).padStart(2, '0');
+
+            display.textContent = `${formattedMinutes}:${formattedSeconds}`;
+        }
+
+        /**
+         * Logique de décompte (Tick).
+         */
+        function tick() {
+            totalSeconds--;
+            updateDisplay();
+
+            if (totalSeconds <= 0) {
+                clearInterval(intervalId);
+                intervalId = null;
+                isRunning = false;
+                
+                // 1. Afficher 00:00
+                updateDisplay(); 
+                
+                // 2. Jouer le son et appliquer l'animation
+                audio.play();
+                timerContainer.classList.add('alarm-active');
+
+                // 3. Réactiver les boutons pour de nouvelles entrées
+                startBtn.disabled = false;
+                pauseBtn.disabled = true;
+            }
+        }
+
+        /**
+         * Démarre le minuteur.
+         */
+        function startTimer() {
+            // 1. Récupérer les valeurs des inputs
+            const minutes = parseInt(minutesInput.value) || 0;
+            const seconds = parseInt(secondsInput.value) || 0;
+            
+            // 2. Calculer le total
+            totalSeconds = (minutes * 60) + seconds;
+
+            if (totalSeconds <= 0) {
+                alert("Veuillez entrer une durée valide (au moins 1 seconde).");
+                return;
+            }
+
+            // 3. Initialisation
+            if (intervalId) {
+                // Si déjà en cours, on reprend ou on redémarre
+                // (Dans ce setup, on assume qu'on redémarre)
+            }
+            
+            // 4. Démarrage de l'intervalle
+            intervalId = setInterval(tick, 1000);
+            isRunning = true;
+
+            // 5. Mise à jour de l'état des boutons
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            minutesInput.disabled = true;
+            secondsInput.disabled = true;
+
+            // 6. Affichage initial
+            updateDisplay();
+        }
+
+        /**
+         * Met en pause le minuteur.
+         */
+        function pauseTimer() {
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+                isRunning = false;
+                
+                // Mise à jour de l'état des boutons
+                startBtn.disabled = false;
+                pauseBtn.disabled = true;
+                minutesInput.disabled = false;
+                secondsInput.disabled = false;
+            }
+        }
+
+        /**
+         * Remet le minuteur à son état initial.
+         */
+        function resetTimer() {
+            pauseTimer();
+            totalSeconds = 0;
+            updateDisplay();
+            
+            // Réactiver tous les champs
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            minutesInput.disabled = false;
+            secondsInput.disabled = false;
+            
+            // Enlever l'animation
+            timerContainer.classList.remove('alarm-active');
+        }
+
+        // --- Listeners d'événements ---
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+        
+        // Initial setup (assure que le temps est affiché au chargement)
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>
