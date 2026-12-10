@@ -1,0 +1,11 @@
+{
+ "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (README et config.json, lus le 09/12/2026)",
+ "parametres": "35B with 3B activated, plus 20B n-gram embedding and 2B MTP",
+ "couches": 40,
+ "experts": 256,
+ "experts_actifs": "8 routed + 1 shared",
+ "contexte": 1048576,
+ "taille_bf16_safetensors_octets": 113650000000,
+ "taille_bf16_go_api": 113.65,
+ "gguf_utilise": "Qwen4-35B-A3B-UD-IQ4_XS (2 fichiers : 20516282464 + 11520258240 octets = 32036540704 octets)"
+}

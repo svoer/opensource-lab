@@ -1,0 +1,192 @@
+[
+ {
+  "temperature": 0,
+  "seed": 1,
+  "reflexion": false,
+  "reponse": "**3**\n\nDans le mot « strawberry », on retrouve la lettre « r » à la 3ᵉ, 8ᵉ et 9ᵉ position : st**r**awbe**rr**y.",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 13,
+   "prompt_n": 36,
+   "prompt_ms": 408.632,
+   "prompt_per_token_ms": 11.350888888888889,
+   "prompt_per_second": 88.09882730672096,
+   "predicted_n": 50,
+   "predicted_ms": 1068.928,
+   "predicted_per_token_ms": 21.814857142857146,
+   "predicted_per_second": 45.84031852472757
+  },
+  "duree_s": 1.5
+ },
+ {
+  "temperature": 1,
+  "seed": 1,
+  "reflexion": false,
+  "reponse": "2\n\nLa lettre « r » apparaît 2 fois dans le mot « strawberry » (str**r**awberry, où le « r » apparaît à la 3ᵉ et à la 4ᵉ position… en fait, vérifions : s-t-r-a-w",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 45,
+   "prompt_n": 4,
+   "prompt_ms": 57.753,
+   "prompt_per_token_ms": 14.43825,
+   "prompt_per_second": 69.26047131750731,
+   "predicted_n": 60,
+   "predicted_ms": 1129.908,
+   "predicted_per_token_ms": 19.150983050847454,
+   "predicted_per_second": 52.21664064684913
+  },
+  "duree_s": 1.2
+ },
+ {
+  "temperature": 1,
+  "seed": 2,
+  "reflexion": false,
+  "reponse": "**3**\n\nDans le mot « strawberry », les lettres « r » apparaissent à la 3ᵉ position (st**r**aw) et aux 8ᵉ et 9ᵉ positions (be**rr**y).",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 45,
+   "prompt_n": 4,
+   "prompt_ms": 59.414,
+   "prompt_per_token_ms": 14.8535,
+   "prompt_per_second": 67.32419968357625,
+   "predicted_n": 54,
+   "predicted_ms": 950.856,
+   "predicted_per_token_ms": 17.940679245283018,
+   "predicted_per_second": 55.73924968659818
+  },
+  "duree_s": 1.04
+ },
+ {
+  "temperature": 1,
+  "seed": 3,
+  "reflexion": false,
+  "reponse": "**3**\n\nDans le mot « strawberry », on retrouve la lettre « r » aux positions 3, 8 et 9 (st**r**awbe**rr**y).",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 45,
+   "prompt_n": 4,
+   "prompt_ms": 59.672,
+   "prompt_per_token_ms": 14.918,
+   "prompt_per_second": 67.0331143584931,
+   "predicted_n": 40,
+   "predicted_ms": 694.478,
+   "predicted_per_token_ms": 17.807128205128205,
+   "predicted_per_second": 56.157286479917296
+  },
+  "duree_s": 0.78
+ },
+ {
+  "temperature": 0.6,
+  "seed": 1,
+  "reflexion": true,
+  "reponse": "3",
+  "raisonnement": "The word \"strawberry\": s-t-r-a-w-b-e-r-r-y. Let's count r's: position 3 (r), position 8 (r), position 9 (r). So 3.\n\nAnswer: 3.\n\nThe user asks in French, respond with a number.",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 48,
+   "prompt_ms": 615.82,
+   "prompt_per_token_ms": 12.829583333333334,
+   "prompt_per_second": 77.94485401578382,
+   "predicted_n": 67,
+   "predicted_ms": 1467.311,
+   "predicted_per_token_ms": 22.231984848484846,
+   "predicted_per_second": 44.98023936302529
+  },
+  "duree_s": 2.11
+ },
+ {
+  "temperature": 0,
+  "seed": 1,
+  "reflexion": false,
+  "reponse": "4",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 13,
+   "prompt_n": 39,
+   "prompt_ms": 375.51,
+   "prompt_per_token_ms": 9.628461538461538,
+   "prompt_per_second": 103.85875209714789,
+   "predicted_n": 2,
+   "predicted_ms": 22.017,
+   "predicted_per_token_ms": 22.017,
+   "predicted_per_second": 45.4194486078939
+  },
+  "duree_s": 0.43
+ },
+ {
+  "temperature": 1,
+  "seed": 1,
+  "reflexion": false,
+  "reponse": "Pour compter les « r » dans **arrière-grand-mère** :\n\n**arrière** : a-**r**-**r**-i-è-**r**-e → 3\n**grand** : g-**r**-a-n-d → 1\n**mère** : m-è",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 48,
+   "prompt_n": 4,
+   "prompt_ms": 50.595,
+   "prompt_per_token_ms": 12.64875,
+   "prompt_per_second": 79.05919557268506,
+   "predicted_n": 60,
+   "predicted_ms": 1109.019,
+   "predicted_per_token_ms": 18.79693220338983,
+   "predicted_per_second": 53.20017060122505
+  },
+  "duree_s": 1.17
+ },
+ {
+  "temperature": 1,
+  "seed": 2,
+  "reflexion": false,
+  "reponse": "4",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 48,
+   "prompt_n": 4,
+   "prompt_ms": 53.163,
+   "prompt_per_token_ms": 13.29075,
+   "prompt_per_second": 75.24029870398586,
+   "predicted_n": 2,
+   "predicted_ms": 20.473,
+   "predicted_per_token_ms": 20.473,
+   "predicted_per_second": 48.844820006838276
+  },
+  "duree_s": 0.1
+ },
+ {
+  "temperature": 1,
+  "seed": 3,
+  "reflexion": false,
+  "reponse": "4",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 48,
+   "prompt_n": 4,
+   "prompt_ms": 52.932,
+   "prompt_per_token_ms": 13.233,
+   "prompt_per_second": 75.56865412227008,
+   "predicted_n": 2,
+   "predicted_ms": 19.425,
+   "predicted_per_token_ms": 19.425,
+   "predicted_per_second": 51.48005148005148
+  },
+  "duree_s": 0.08
+ },
+ {
+  "temperature": 0.6,
+  "seed": 1,
+  "reflexion": true,
+  "reponse": "**5**\n\nDécoupons le mot :\n- **arrière** → a-**r**-**r**-i-è-**r**-e = 3 « r »\n- **grand** → g-**r**-a-n-d = 1 « r »\n- **mère** → m-è-**r**-e = 1 « r »\n\nTotal : 3 + 1 + 1 = **5**",
+  "raisonnement": "Let's count letters in \"arrière-grand-mère\".\n\nWrite it out: a-r-r-i-è-r-e - g-r-a-n-d - m-è-r-e\n\n\"arrière\": a, r, r, i, è, r, e → 3 r's\n\"grand\": g, r, a, n, d → 1 r\n\"mère\": m, è, r, e → 1 r\n\nTotal = 5.",
+  "timings": {
+   "cache_n": 13,
+   "prompt_n": 38,
+   "prompt_ms": 371.265,
+   "prompt_per_token_ms": 9.770131578947368,
+   "prompt_per_second": 102.35276689157341,
+   "predicted_n": 189,
+   "predicted_ms": 3418.373,
+   "predicted_per_token_ms": 18.182835106382978,
+   "predicted_per_second": 54.99692397523617
+  },
+  "duree_s": 3.83
+ }
+]

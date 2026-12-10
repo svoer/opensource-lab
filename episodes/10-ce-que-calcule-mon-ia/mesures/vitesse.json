@@ -1,0 +1,29 @@
+{
+ "nvidia_smi_avant": [
+  "NVIDIA GeForce RTX 3060, 12288 MiB, 11673 MiB, 86 %",
+  "NVIDIA GeForce RTX 2060 SUPER, 8192 MiB, 7528 MiB, 0 %"
+ ],
+ "nvidia_smi_apres": [
+  "NVIDIA GeForce RTX 3060, 12288 MiB, 11673 MiB, 87 %",
+  "NVIDIA GeForce RTX 2060 SUPER, 8192 MiB, 7528 MiB, 0 %"
+ ],
+ "essai": {
+  "temperature": 0,
+  "seed": 1,
+  "reflexion": false,
+  "reponse": "Un moteur à combustion interne fonctionne en transformant l'énergie chimique du carburant en énergie mécanique : dans les cylindres, un mélange d'air et d'essence est comprimé par le piston montant, puis enflammé par la bougie, ce qui provoque une explosion qui repousse le piston vers le bas. Ce mouvement linéaire des pistons est transmis au vilebrequin via les bielles, convertissant ainsi les allers-retours en rotation continue. Le vilebrequin transmet ensuite cette puissance à la boîte de vitesses, qui l'achemine vers les roues pour mettre la voiture en mouvement. Le cycle se répète en permanence selon le principe des quatre temps — admission, compression, explosion et évacuation des gaz brûlés — à un rythme de plusieurs centaines de fois par minute. C'est cette succession d'explosions contrôlées et synchronisées qui permet au moteur de produire un couple régulier et de propulser le véhicule.",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 13,
+   "prompt_n": 22,
+   "prompt_ms": 360.18,
+   "prompt_per_token_ms": 16.37181818181818,
+   "prompt_per_second": 61.08057082569826,
+   "predicted_n": 207,
+   "predicted_ms": 3992.298,
+   "predicted_per_token_ms": 19.380087378640777,
+   "predicted_per_second": 51.59935455719989
+  },
+  "duree_s": 4.39
+ }
+}

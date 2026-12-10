@@ -1,0 +1,46 @@
+{
+ "date": "09/12/2026",
+ "avant": [
+  "NVIDIA GeForce RTX 3060, 11887 MiB, 0 %",
+  "NVIDIA GeForce RTX 2060 SUPER, 7528 MiB, 0 %"
+ ],
+ "essais": [
+  {
+   "cache_n": 0,
+   "prompt_n": 35,
+   "prompt_ms": 616.767,
+   "prompt_per_token_ms": 17.621914285714286,
+   "prompt_per_second": 56.747523781265855,
+   "predicted_n": 186,
+   "predicted_ms": 4906.757,
+   "predicted_per_token_ms": 26.52301081081081,
+   "predicted_per_second": 37.703110221272425
+  },
+  {
+   "cache_n": 0,
+   "prompt_n": 35,
+   "prompt_ms": 641.855,
+   "prompt_per_token_ms": 18.338714285714286,
+   "prompt_per_second": 54.52944979785154,
+   "predicted_n": 191,
+   "predicted_ms": 3949.707,
+   "predicted_per_token_ms": 20.78793157894737,
+   "predicted_per_second": 48.10483410541592
+  },
+  {
+   "cache_n": 0,
+   "prompt_n": 35,
+   "prompt_ms": 549.434,
+   "prompt_per_token_ms": 15.698114285714285,
+   "prompt_per_second": 63.70191870179131,
+   "predicted_n": 207,
+   "predicted_ms": 3580.128,
+   "predicted_per_token_ms": 17.379262135922332,
+   "predicted_per_second": 57.539842150895154
+  }
+ ],
+ "apres": [
+  "NVIDIA GeForce RTX 3060, 11887 MiB, 89 %",
+  "NVIDIA GeForce RTX 2060 SUPER, 7528 MiB, 0 %"
+ ]
+}

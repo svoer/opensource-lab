@@ -1,0 +1,185 @@
+{
+ "paires": [
+  {
+   "fr": {
+    "texte": "Le chat dort sur le canapé.",
+    "n": 8,
+    "morceaux": [
+     "Le",
+     " chat",
+     " dort",
+     " sur",
+     " le",
+     " can",
+     "apé",
+     "."
+    ]
+   },
+   "en": {
+    "texte": "The cat is sleeping on the couch.",
+    "n": 8,
+    "morceaux": [
+     "The",
+     " cat",
+     " is",
+     " sleeping",
+     " on",
+     " the",
+     " couch",
+     "."
+    ]
+   }
+  },
+  {
+   "fr": {
+    "texte": "Je voudrais réserver une table pour deux personnes ce soir.",
+    "n": 12,
+    "morceaux": [
+     "Je",
+     " voud",
+     "rais",
+     " réserver",
+     " une",
+     " table",
+     " pour",
+     " deux",
+     " personnes",
+     " ce",
+     " soir",
+     "."
+    ]
+   },
+   "en": {
+    "texte": "I would like to book a table for two people tonight.",
+    "n": 12,
+    "morceaux": [
+     "I",
+     " would",
+     " like",
+     " to",
+     " book",
+     " a",
+     " table",
+     " for",
+     " two",
+     " people",
+     " tonight",
+     "."
+    ]
+   }
+  },
+  {
+   "fr": {
+    "texte": "L'intelligence artificielle tourne sur ma carte graphique.",
+    "n": 11,
+    "morceaux": [
+     "L",
+     "'int",
+     "elligence",
+     " artific",
+     "ielle",
+     " tourne",
+     " sur",
+     " ma",
+     " carte",
+     " graphique",
+     "."
+    ]
+   },
+   "en": {
+    "texte": "Artificial intelligence runs on my graphics card.",
+    "n": 9,
+    "morceaux": [
+     "Art",
+     "ificial",
+     " intelligence",
+     " runs",
+     " on",
+     " my",
+     " graphics",
+     " card",
+     "."
+    ]
+   }
+  }
+ ],
+ "mots": [
+  {
+   "texte": "bleu",
+   "n": 2,
+   "morceaux": [
+    "ble",
+    "u"
+   ]
+  },
+  {
+   "texte": "nuit",
+   "n": 2,
+   "morceaux": [
+    "n",
+    "uit"
+   ]
+  },
+  {
+   "texte": "anticonstitutionnellement",
+   "n": 4,
+   "morceaux": [
+    "ant",
+    "icon",
+    "stitution",
+    "nellement"
+   ]
+  },
+  {
+   "texte": "strawberry",
+   "n": 3,
+   "morceaux": [
+    "str",
+    "aw",
+    "berry"
+   ]
+  },
+  {
+   "texte": "fraise",
+   "n": 2,
+   "morceaux": [
+    "f",
+    "raise"
+   ]
+  },
+  {
+   "texte": "arrière-grand-mère",
+   "n": 4,
+   "morceaux": [
+    "arrière",
+    "-grand",
+    "-m",
+    "ère"
+   ]
+  },
+  {
+   "texte": "ChatGPT",
+   "n": 3,
+   "morceaux": [
+    "Chat",
+    "G",
+    "PT"
+   ]
+  },
+  {
+   "texte": "chat",
+   "n": 1,
+   "morceaux": [
+    "chat"
+   ]
+  },
+  {
+   "texte": "chats",
+   "n": 2,
+   "morceaux": [
+    "ch",
+    "ats"
+   ]
+  }
+ ]
+}

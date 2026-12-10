@@ -1,0 +1,192 @@
+[
+ {
+  "temperature": 0,
+  "seed": 1,
+  "reflexion": false,
+  "reponse": "Grenadin",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 41,
+   "prompt_ms": 707.598,
+   "prompt_per_token_ms": 17.258487804878047,
+   "prompt_per_second": 57.942504077173766,
+   "predicted_n": 4,
+   "predicted_ms": 74.457,
+   "predicted_per_token_ms": 24.819,
+   "predicted_per_second": 40.291711994842665
+  },
+  "duree_s": 0.81
+ },
+ {
+  "temperature": 0,
+  "seed": 2,
+  "reflexion": false,
+  "reponse": "Grenadin",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 51.908,
+   "prompt_per_token_ms": 12.977,
+   "prompt_per_second": 77.05941280727441,
+   "predicted_n": 4,
+   "predicted_ms": 47.259,
+   "predicted_per_token_ms": 15.753,
+   "predicted_per_second": 63.47997206881229
+  },
+  "duree_s": 0.11
+ },
+ {
+  "temperature": 0,
+  "seed": 3,
+  "reflexion": false,
+  "reponse": "Grenadin",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 50.695,
+   "prompt_per_token_ms": 12.67375,
+   "prompt_per_second": 78.90324489594634,
+   "predicted_n": 4,
+   "predicted_ms": 47.209,
+   "predicted_per_token_ms": 15.736333333333334,
+   "predicted_per_second": 63.547204982100865
+  },
+  "duree_s": 0.11
+ },
+ {
+  "temperature": 0,
+  "seed": 4,
+  "reflexion": false,
+  "reponse": "Grenadin",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 50.344,
+   "prompt_per_token_ms": 12.586,
+   "prompt_per_second": 79.4533608771651,
+   "predicted_n": 4,
+   "predicted_ms": 47.183,
+   "predicted_per_token_ms": 15.727666666666666,
+   "predicted_per_second": 63.582222410613994
+  },
+  "duree_s": 0.11
+ },
+ {
+  "temperature": 0,
+  "seed": 5,
+  "reflexion": false,
+  "reponse": "Grenadin",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 50.363,
+   "prompt_per_token_ms": 12.59075,
+   "prompt_per_second": 79.42338621607132,
+   "predicted_n": 4,
+   "predicted_ms": 47.23,
+   "predicted_per_token_ms": 15.743333333333332,
+   "predicted_per_second": 63.51894982002965
+  },
+  "duree_s": 0.11
+ },
+ {
+  "temperature": 1,
+  "seed": 1,
+  "reflexion": false,
+  "reponse": "Carambarajour",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 50.51,
+   "prompt_per_token_ms": 12.6275,
+   "prompt_per_second": 79.19223916056227,
+   "predicted_n": 6,
+   "predicted_ms": 108.521,
+   "predicted_per_token_ms": 21.7042,
+   "predicted_per_second": 46.07403175422269
+  },
+  "duree_s": 0.17
+ },
+ {
+  "temperature": 1,
+  "seed": 2,
+  "reflexion": false,
+  "reponse": "Gingerot",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 50.461,
+   "prompt_per_token_ms": 12.61525,
+   "prompt_per_second": 79.2691385426369,
+   "predicted_n": 4,
+   "predicted_ms": 53.566,
+   "predicted_per_token_ms": 17.855333333333334,
+   "predicted_per_second": 56.00567524175783
+  },
+  "duree_s": 0.11
+ },
+ {
+  "temperature": 1,
+  "seed": 3,
+  "reflexion": false,
+  "reponse": "Gingembre",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 50.914,
+   "prompt_per_token_ms": 12.7285,
+   "prompt_per_second": 78.56385277133991,
+   "predicted_n": 4,
+   "predicted_ms": 53.078,
+   "predicted_per_token_ms": 17.692666666666668,
+   "predicted_per_second": 56.52059233580768
+  },
+  "duree_s": 0.11
+ },
+ {
+  "temperature": 1,
+  "seed": 4,
+  "reflexion": false,
+  "reponse": "Caramel",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 50.578,
+   "prompt_per_token_ms": 12.6445,
+   "prompt_per_second": 79.08576851595555,
+   "predicted_n": 3,
+   "predicted_ms": 35.431,
+   "predicted_per_token_ms": 17.7155,
+   "predicted_per_second": 56.44774350145353
+  },
+  "duree_s": 0.1
+ },
+ {
+  "temperature": 1,
+  "seed": 5,
+  "reflexion": false,
+  "reponse": "Gingembre",
+  "raisonnement": null,
+  "timings": {
+   "cache_n": 37,
+   "prompt_n": 4,
+   "prompt_ms": 50.935,
+   "prompt_per_token_ms": 12.73375,
+   "prompt_per_second": 78.53146166683027,
+   "predicted_n": 4,
+   "predicted_ms": 47.137,
+   "predicted_per_token_ms": 15.712333333333333,
+   "predicted_per_second": 63.644270954876205
+  },
+  "duree_s": 0.11
+ }
+]

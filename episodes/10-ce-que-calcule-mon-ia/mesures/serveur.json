@@ -1,0 +1,10 @@
+{
+ "date": "09/12/2026",
+ "commande": "llama-server (build b12977) -m Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf --jinja --ctx-size 131072 --n-gpu-layers 99 --cpu-moe --moe-cache-mib 5411 --kv-unified",
+ "lecture": "--cpu-moe : les poids des experts restent dans la mémoire vive (CPU), le reste (attention, routeur, tables) sur les cartes ; cache de 5411 Mio d'experts sur carte",
+ "ram_go": 62,
+ "cartes": [
+  "RTX 3060 12 Go",
+  "RTX 2060 SUPER 8 Go"
+ ]
+}
