@@ -1,0 +1,550 @@
+=== PAGE 1
+G:\M\19\GOTTHE\GOTTHE_293.XML
+.....................................................................
+(Original Signature of Member)
+119TH CONGRESS
+2D SESSION H. R. ll
+To require covered platforms to collect and maintain registration information
+from users who upload or download certain artificial intelligence models,
+agents, and tools, and for other purposes.
+IN THE HOUSE OF REPRESENTATIVES
+Mr. GOTTHEIMER introduced the following bill; which was referred to the
+Committee on llllllllllllll
+A BILL
+To require covered platforms to collect and maintain registra-
+tion information from users who upload or download
+certain artificial intelligence models, agents, and tools,
+and for other purposes.
+1
+2
+3
+4
+Be it enacted by the Senate and House of Representa-
+tives of the United States of America in Congress assembled,
+SECTION 1. SHORT TITLE.
+This Act may be cited as the ‘‘TRACE Act’’.
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 2
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+2
+SEC. 2. REGISTRATION INFORMATION REQUIRED FOR CER-
+TAIN FOUNDATION AI MODELS.
+(a) USER REGISTRATION REQUIRED.—Not later
+than 1 year after the date of the enactment of this Act,
+the Secretary, acting through the Office of Information
+and Communications Technology and Services, shall re-
+quire a covered platform to collect (before a user may
+upload or download a covered model) and maintain the
+following information:
+(1) With regard to a downloader of a covered
+model, the name, country, affiliation, and verified
+email and phone number, and payment information
+(if applicable).
+(2) With regard to an uploader of a covered
+model—
+(A) for an individual, a government ID;
+and
+(B) for an organization—
+(i) documentation of the legal forma-
+tion or registration of that organization
+(such as articles of incorporation or a cer-
+tificate of formation or the foreign equiva-
+lent);
+(ii) the employer identification num-
+ber of that organization, if applicable; and
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 3
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+3
+(iii) the name and verification of the
+identify of each beneficial owner.
+(b) PROTECTION OF REGISTRATION INFORMATION.—
+(1) PURPOSE LIMITATION.—A covered platform
+may collect, use, and maintain registration informa-
+tion only to comply with this section, and may not
+use such registration information for any other pur-
+pose.
+(2) PROHIBITION ON SALE AND TRANSFER.—A
+covered platform may not sell, license, rent, trade, or
+otherwise transfer registration information to any
+third party, including a data broker, for monetary or
+other valuable consideration.
+(3) PROHIBITED USES.—A covered platform
+may not use registration information, or any infor-
+mation derived from registration information, to—
+(A) target advertising;
+(B) build a profile of a user for any pur-
+pose unrelated to compliance with this section;
+or
+(C) train or improve an artificial intel-
+ligence model.
+(4) DATA MINIMIZATION.—A covered platform
+may not require a user to provide any information
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 4
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+4
+under subsection (a) beyond the information de-
+scribed in that subsection.
+(5) DATA SECURITY.—A covered platform shall
+maintain reasonable administrative, technical, and
+physical safeguards, including encryption, to protect
+registration information from unauthorized access,
+use, or disclosure, consistent with standards issued
+by the Secretary, in consultation with the Director
+of the National Institute of Standards and Tech-
+nology.
+(6) RETENTION AND DELETION.—A covered
+platform shall delete registration information relat-
+ing to a user not later than 2 years after the ac-
+count of the user on the platform was last accessed.
+(7) LIMITS ON DISCLOSURE.—A covered plat-
+form may disclose registration information only—
+(A) to the Secretary or a law enforcement
+agency pursuant to a warrant, court order, or
+subpoena;
+(B) to a service provider that processes the
+information on behalf of the platform solely to
+carry out this section, under a written contract
+that prohibits the service provider from retain-
+ing, using, or disclosing the information for any
+other purpose; or
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 5
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+5
+(C) to the user to whom the information
+relates, at the request of that user.
+(8) BREACH NOTIFICATION.—Not later than 30
+days after discovering unauthorized access to reg-
+istration information, a covered platform shall notify
+each affected user and the Secretary.
+(c) THRESHOLD FOR COVERED MODELS.—
+(1) IN GENERAL.—Not later than 1 year after
+the date of the enactment of this Act, the Secretary,
+acting through the Office of Information and Com-
+munications Technology and Services, shall issue the
+total parameter levels that constitute a covered
+model and shall update such levels not less fre-
+quently than annually.
+(2) DESIGNATION OF COVERED MODELS.—The
+Secretary, acting through the Office of Information
+and Communications Technology and Services, may
+designate a covered model at any time.
+(d) PENALTIES.—
+(1) COVERED PLATFORM.—A covered platform
+in violation of this section shall be fined up to
+$50,000 per violation.
+(2) FALSE INFORMATION.—Any user that
+knowingly gives false information under this section
+shall be fined up to $10,000 per violation
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 6
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+6
+(3) SAFE HARBOR.—A covered platform is not
+liable for the false information of a user or a covered
+model the platform reasonably failed to identify if
+the platform meets each of the following require-
+ments:
+(A) Maintains a written compliance pro-
+gram that meets standards set by the Sec-
+retary, acting through the Office of Information
+and Communications Technology and Services,
+by rule.
+(B) Requires registration for each covered
+model.
+(C) Not later than 10 business days after
+the platform receives a report from a user, or
+after the platform obtains actual knowledge
+that information accompanying a model indi-
+cates that the model is a covered model, the
+platform requires registration for access to the
+model or removes the model from the platform
+when a user reports or the model card, reposi-
+tory description, or other information accom-
+panying the model, AI agent, or tool clearly in-
+dicates the model is a covered model.
+(D) Relied in good faith on the information
+provided by the user.
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 7
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+7
+(e) RULES OF CONSTRUCTION.—Nothing in this sec-
+tion may be construed as—
+(1) authorizing the denial of access to a user
+that is in compliance with the requirements of this
+section;
+(2) requiring registration to access any model,
+AI agent, or tool that is not a covered model; or
+(3) requiring a covered platform or the Sec-
+retary to review or approve a covered model, AI
+agent, or tool before it is uploaded or otherwise
+made available.
+(f) DEFINITIONS.—In this section:
+(1) AFFILIATION.—The term ‘‘affiliation’’
+means the organization, employer, or institution, if
+any, on whose behalf the user is acting.
+(2) AI AGENT.—The term ‘‘AI agent’’ means a
+software-based system that—
+(A) uses an AI model to perceive, plan, or
+make decisions;
+(B) autonomously interacts with other
+software systems, digital services, users, exter-
+nal environments, or AI agents on behalf of a
+person; and
+(C) involves minimal or no human inter-
+action beyond the initial direction.
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 8
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+8
+(3) ARTIFICIAL INTELLIGENCE; AI.—The terms
+‘‘artificial intelligence’’ and ‘‘AI’’ have the meaning
+given the term ‘‘artificial intelligence’’ in section
+5002 of the National Artificial Intelligence Initiative
+Act of 2020 (15 U.S.C. 9401).
+(4) BENEFICIAL OWNER.—The term ‘‘beneficial
+owner’’ has the meaning given that term in section
+5336(a) of title 31, United States Code.
+(5) COVERED MODEL.—The term ‘‘covered
+model’’ means a foundation model, AI agent, or tool
+that—
+(A) is—
+(i) developed or provided by a foreign
+entity of concern; or
+(ii) derived from a foundation model
+developed or provided by a foreign entity of
+concern; and
+(B) in the case of a foundation model—
+(i) has a total number of parameters,
+including as combined with any adapter,
+merger, or other modification, at or above
+the level determined by the Secretary
+under subsection (c)(1);
+(ii) is designated by the Secretary
+under subsection (c)(2); or
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 9
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+9
+(iii) the uploader declares was trained,
+tuned, or marketed for a covered use.
+(6) COVERED PLATFORM.—The term ‘‘covered
+platform’’ means any online service that hosts or
+distributes a covered model for download by the pub-
+lic or account holders and is based in the United
+States or serves users located in the United States.
+(7) COVERED USE.—The term ‘‘covered use’’
+means an offensive cyber operation or the develop-
+ment of a chemical, biological, radiological, or nu-
+clear weapon.
+(8) DERIVED FROM.—The term ‘‘derived from’’,
+with regard to a foundation model, means anything
+created by fine-tuning, distilling, merging, quan-
+tizing, or otherwise modifying the weights of a foun-
+dation model.
+(9) DOWNLOAD.—The term ‘‘download’’ means
+any transfer of the weights or files of a covered
+model to a user, including through a website, com-
+mand-line tool, or application programming inter-
+face.
+(10) DOWNLOADER.—The term ‘‘downloader’’
+means a user of a covered platform who downloads
+a covered model.
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 10
+G:\M\19\GOTTHE\GOTTHE_293.XML
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+10
+(11) FOREIGN ENTITY OF CONCERN.—The
+term ‘‘foreign entity of concern’’ has the meaning
+given that term in section 40207(a) of the Surface
+Transportation Reauthorization Act of 2021 (42
+U.S.C. 18741(a)).
+(12) FOUNDATION MODEL.—The term ‘‘founda-
+tion model’’ means a software component of an in-
+formation system that meets each of the following
+requirements:
+(A) Implements artificial intelligence.
+(B) Uses computational, statistical, or ma-
+chine-learning techniques to produce outputs
+from a defined set of inputs.
+(C) Is trained on a broad data set.
+(D) Is designed for generality of output.
+(E) Is adaptable to a wide range of dis-
+tinctive tasks.
+(13) REGISTRATION INFORMATION.—The term
+‘‘registration information’’ means—
+(A) any information collected under sub-
+section (a); and
+(B) any record of the upload or download
+of a covered model by a user, including the
+date, time, internet protocol address, and iden-
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
+=== PAGE 11
+G:\M\19\GOTTHE\GOTTHE_293.XML
+11
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+tity of the covered model uploaded or
+downloaded.
+(14) SECRETARY.—The term ‘‘Secretary’’
+means the Secretary of Commerce.
+(15) TOOL.—The term ‘‘tool’’ means any soft-
+ware, dataset, or other component, other than a
+foundation model or AI agent, that is designed or
+marketed to—
+(A) enable, enhance, or extend the capa-
+bility of a foundation model or AI agent to per-
+form a covered use; or
+(B) remove, disable, or circumvent the
+safety training or safeguards of a foundation
+model developed or provided by a foreign entity
+of concern, or derived from such foundation
+model.
+(16) UPLOADER.—The term ‘‘uploader’’ means
+a user of a covered platform who uploads or other-
+wise makes available a covered model on the plat-
+form.
+g:\V\H\120726\H120726.031.xml (1093445|10)December 7, 2026 (5:46 p.m.)
