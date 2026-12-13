@@ -1,0 +1,27 @@
+Tu améliores `modeles/cargo.py`, un script Blender qui construit un cargo spatial d'après une maquette. La silhouette et les cotes sont bonnes : garde-les. Tu corriges et tu enrichis, tu ne repars jamais de zéro.
+
+Commandes, depuis ce dossier :
+- fabriquer : {BLENDER} -b -P modeles/cargo.py
+- regarder : {BLENDER} -b -P vue.py -- cargo
+La deuxième écrit apercus/cargo-avant, -profil, -face, -arriere (.png, maquette en haut, modèle en bas) et cargo-dessus, cargo-trois-quarts-arriere (modèle seul). Ne modifie pas vue.py. Tu vois les images avec l'outil de lecture : commence par lire le script, les six images et maquette/avant.png.
+Repère : 1 unité = 1 mètre, avant = +Y, haut = +Z.
+
+Corrige un point à la fois, dans cet ordre, en regardant les images après chacun :
+
+1. COCKPIT. C'est le plus gros écart : la maquette a une grande verrière, le modèle a une petite fenêtre. Remplace-le par une cage vitrée. Définis deux contours : à l'arrière (y = 6,9) et à l'avant (y = 9,6). Le bas du vitrage est à z = 5,6 partout, demi-largeur 2,5 derrière et 1,9 devant. Le haut du vitrage est un toit plus petit, à z = 7,9, de y = 6,9 à y = 8,0, demi-largeur 1,6 derrière et 1,2 devant. Entre les deux, tout est en verre : un grand pare-brise incliné devant, deux vitres d'angle, et deux grandes vitres de chaque côté. Les vitres couvrent donc presque tout le dessus du nez, de face comme de côté. Verre gris bleu sombre (0.10, 0.14, 0.17), rugosité 0.15. Montants orange de 12 cm sur chaque arête entre deux vitres, plus un montant au milieu de chaque grande vitre. Dessous, de z = 4,2 à 5,6, un nez plein orange fermé de tous les côtés, avec un bandeau sombre et deux phares. Les deux trous noirs triangulaires actuels sur les joues doivent disparaître.
+
+2. PANNEAUX. La coque et les moteurs sont presque unis, la maquette est un patchwork orange et crème. Donne le matériau par face : découpe la coque en 10 tranches le long de Y et 8 pans, les moteurs en 6 tranches et 12 secteurs, et choisis la couleur de chaque groupe de faces dans une table écrite à la main, symétrique gauche-droite : environ 55 % orange, 35 % crème, 10 % gris acier. Des groupes de 2 à 4 faces voisines, pas un damier. Sur les moteurs : lèvre avant orange, large bande crème, large bande orange, anneau gris, bande crème, tuyère gris acier qui occupe le dernier 1,2 m. Ensuite, des lignes sombres fines entre les panneaux (faces rentrées de 3 cm, ou joints de 4 cm de large en gris acier).
+
+3. MOTEURS. Le cœur est un disque blanc uni. Fais un cône au fond de la bouche, en trois anneaux d'émission : jaune pâle au centre (force 3), orange vif (force 2), orange sombre (force 0.8) contre la paroi. Couronne de 20 lames gris acier visibles autour de la lèvre avant, sur 1 m de long, bien visibles de côté. Deux petites plaques et une poignée sur chaque flanc extérieur.
+
+4. PATTES. Trop droites et toutes orange. Haut de jambe orange large de 1,3 m jusqu'à z = 1,4, avec une pièce crème, puis une cheville mécanique gris acier plus fine, puis un pied en deux patins orange inclinés, pointe avant et pointe arrière, épais de 0,5 au centre et 0,15 aux bouts. Vérin gris acier épais de 20 cm, de la coque jusqu'à la cheville.
+
+5. FLANCS ET DOS. Tuyaux plus gros (rayon 0,22), gris acier et crème, plaqués contre la coque, les coudes rentrent dedans. Sous les tuyaux, une grille à six lames. Les deux boîtes grises du dos paraissent posées : remplace-les par une grande plaque gris acier à bords biseautés, haute de 20 cm, avec trois petits équipements dessus. Dérives : deux fois plus fines, inclinées à 20 degrés au-dessus de l'horizontale vers l'arrière comme sur le profil de la maquette, grille à cinq lames.
+
+6. RAMPE ARRIÈRE. Cadre octogonal sombre plus large, rampe qui occupe toute la largeur du cadre, deux bouches rondes creuses au-dessus.
+
+Après chaque point : est-ce plus proche de la maquette qu'avant, est-ce que quelque chose flotte ou traverse ? Si c'est moins bien, corrige avant de continuer.
+
+À garder : objet `train` avec les quatre pattes, vides `reacteur_g` et `reacteur_d` à la sortie des tuyères arrière. Moins de 60 000 triangles, normales vers l'extérieur, pas de texture procédurale.
+
+C'est terminé quand les six points sont faits et vérifiés à l'image. Finis par la liste honnête de ce qui ressemble le moins à la maquette.

@@ -1,0 +1,16 @@
+Le jeu de ce dossier (Godot 4, scripts des modèles dans `modeles/`) fonctionne. Lis le code, puis rends-le spectaculaire, sans casser ce qui marche. Univers original, rien à télécharger.
+
+Godot : {GODOT} --headless. Blender : {BLENDER} -b -P modeles/NOM.py
+
+Améliore l'image en priorité :
+- La descente vers la planète : le disque grossit, l'atmosphère s'embrase autour du vaisseau, on traverse les nuages, puis le paysage se découvre d'un coup.
+- Le sol : lumière rasante de fin de journée, brume dans les vallées, herbe qui ondule, eau qui reflète, particules dans l'air, plantes lumineuses dans l'ombre.
+- La station : fenêtres et balises qui clignotent, baie éclairée de l'intérieur, petits vaisseaux qui circulent autour.
+- Les sensations : champ de vision qui s'élargit avec la vitesse, léger tremblement, inclinaison du vaisseau dans les virages, poussière soulevée en rase-mottes, animaux volants qui s'écartent.
+- La planète se voit toujours dans le ciel depuis la station, et la station se voit dans le ciel depuis le sol.
+
+Ajoute un mode tournage : `-- --plan=NOM`, une seule prise de 20 secondes, mouvement de caméra lent et fluide, sans interface. Plans : `station` (travelling le long de la station, la planète derrière), `depart` (le vaisseau sort de la baie face caméra), `descente` (de l'espace au sol, sans coupure), `rase` (rase-mottes au-dessus de l'eau et entre les arches), `atterrissage` (gros plan sur le train qui se pose), `exploration` (l'explorateur marche parmi les plantes et les animaux), `recolte` (gros plan sur le laser et le cristal), `decollage` (le vaisseau quitte le sol, la caméra suit jusqu'à l'espace).
+
+Garde 60 images par seconde en 1920x1080 sur un Mac mini M4.
+
+Vérifie : `{GODOT} --headless --path . --import`, puis `-- --test` (toutes les étapes OK), puis chaque plan avec `--quit-after 300`. Corrige toutes les erreurs avant de dire que c'est terminé.

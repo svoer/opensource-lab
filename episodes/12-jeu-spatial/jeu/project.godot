@@ -1,0 +1,60 @@
+; Configuration du projet - jeu spatial 3D, Godot 4.7.2
+config_version=5
+
+[application]
+
+config/name="Sillage"
+run/main_scene="res://scenes/principal.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+Planete="*res://scripts/planete.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+
+[input]
+
+avant={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":87,"keycode":0), Object(InputEventKey,"physical_keycode":4194320,"keycode":0)]
+}
+arriere={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":83,"keycode":0), Object(InputEventKey,"physical_keycode":4194322,"keycode":0)]
+}
+gauche={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":65,"keycode":0), Object(InputEventKey,"physical_keycode":4194319,"keycode":0)]
+}
+droite={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":68,"keycode":0), Object(InputEventKey,"physical_keycode":4194321,"keycode":0)]
+}
+monter={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":32,"keycode":0), Object(InputEventKey,"physical_keycode":69,"keycode":0)]
+}
+descendre={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":67,"keycode":0), Object(InputEventKey,"physical_keycode":81,"keycode":0)]
+}
+toucher={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":69,"keycode":0)]
+}
+vitesse={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":4194325,"keycode":0), Object(InputEventKey,"physical_keycode":4194326,"keycode":0)]
+}
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+environment/defaults/default_clear_color=Color(0.004, 0.006, 0.014, 1)
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1

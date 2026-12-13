@@ -1,0 +1,8 @@
+`modeles/peindre.py` a peint le cargo, mais il crée un matériau `plat_N` par nuance : 2 167 matériaux dans assets/cargo-peint.glb. Le moteur Godot accepte 256 surfaces par objet au plus et abandonne les suivantes : des pièces disparaissent.
+
+Une seule chose à faire : dans la fonction de peindre.py qui renvoie ou crée un matériau `plat_`, remplace la création libre par une palette. Garde au plus 16 matériaux `plat_` pour tout le vaisseau : si un matériau existant est assez proche (distance RVB sous 0,12) ou si la palette est pleine, renvoie le plus proche. Juste avant l'export, retire de chaque objet les matériaux qu'aucune face n'utilise (attention à renuméroter `material_index`).
+
+Ne cherche rien d'autre, les couleurs sont bonnes. Ne lis jamais un fichier .glb avec cat. Écris la correction tout de suite, puis :
+timeout 200 {BLENDER} -b -P modeles/peindre.py
+timeout 200 {BLENDER} -b -P vue.py -- cargo-peint
+Compte les matériaux du .glb exporté en lisant son en-tête JSON en Python, et regarde apercus/cargo-peint-avant.png. C'est terminé quand il y a moins de 40 matériaux et que le cargo est aussi beau qu'avant.

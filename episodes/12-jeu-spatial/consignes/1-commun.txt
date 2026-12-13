@@ -1,0 +1,19 @@
+Tu fabriques UN modèle 3D pour un jeu spatial : on pilote un vaisseau entre une station et une planète, on se pose, on explore à pied. Univers à toi, rien tiré d'un jeu existant.
+
+Outil, sans écran : Blender 5.1.2, {BLENDER} -b -P modeles/{NOM}.py (lancé depuis ce dossier).
+
+Méthode imposée : réfléchis brièvement, puis écris tout de suite une première version simple de `modeles/{NOM}.py` avec l'outil d'écriture, lance-la, et améliore-la ensuite par petites retouches. Ne rédige pas le code dans ta réflexion.
+
+Style : science-fiction des années 70, couvertures de romans de poche. Silhouette forte, lisible de loin, aplats de couleurs vives (orange brûlé, crème, sarcelle, magenta), arêtes biseautées, détails lumineux. Pas d'assemblage de cubes bruts.
+
+Le script part d'une scène vide, construit tout en Python (bpy, bmesh, modificateurs appliqués), exporte `assets/{NOM}.glb`, puis rend ses aperçus (960x540, Cycles sur processeur, 32 échantillons, fond bleu nuit, bonne lumière). 1 unité = 1 mètre. Dans Blender, l'avant est +Y et le haut +Z : l'export glTF les convertit en -Z et +Y pour Godot. Matériaux Principled BSDF simples (couleur, métal, rugosité, émission) : les textures procédurales ne passent pas dans un .glb. Normales vers l'extérieur, échelles appliquées. Rien à télécharger.
+
+Tu sais voir les images : l'outil de lecture te montre un .png. C'est ta meilleure aide, sers-t'en.
+- Le script rend quatre vues dans `apercus/` : `{NOM}.png` (trois quarts avant), `{NOM}-arriere.png` (trois quarts arrière), `{NOM}-dessus.png`, `{NOM}-cote.png`. Objet entier dans le cadre, qui remplit au moins les deux tiers de l'image.
+- Regarde les quatre images. Écris les trois défauts les plus gênants (pièce qui flotte, trou bouché, proportion, zone vide, détail illisible), corrige-les, rends à nouveau, regarde à nouveau. Fais au moins trois tours comme ça.
+- Arrête-toi quand l'objet te semble digne d'une couverture de livre, pas avant.
+
+Le modèle à faire :
+{PIECE}
+
+Pour finir : réimporte le .glb dans Blender et affiche ses objets, ses dimensions et son nombre de triangles. C'est terminé quand les noms d'objets demandés y sont et que Blender n'affiche aucune erreur.

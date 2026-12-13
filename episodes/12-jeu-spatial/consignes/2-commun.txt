@@ -1,0 +1,20 @@
+Tu construis par étapes un jeu spatial en 3D avec Godot 4, en français, dans ce dossier. Univers original, rien tiré d'un jeu existant, rien à télécharger. L'ensemble, une fois fini : UNE planète, UNE station, et on va de l'une à l'autre sans écran de chargement ni coupure ; on se pose, on explore à pied, on récolte des cristaux, on scanne des espèces, on rentre livrer.
+
+Godot 4.7.2, sans écran : {GODOT} --headless. Les modèles 3D sont dans `assets/` (.glb), leurs scripts dans `modeles/`.
+
+Repère des modèles une fois importés dans Godot : avant = -Z, haut = +Y, 1 unité = 1 mètre, base au sol à y = 0. `vaisseau.glb` est un cargo de 26 m de long. La station mesure environ 300 m.
+
+Tu vois les images. `bash capture.sh apercus/NOM.png 90 [arguments du jeu]` lance le vrai rendu et enregistre l'image numéro 90 (960x540, rendu logiciel, lent). Ouvre-la avec l'outil de lecture. Ajoute au jeu des arguments `--vue=NOM` qui placent la caméra à un endroit intéressant, sans interface, pour te regarder. Avant de finir, regarde au moins trois vues et corrige ce qui est laid, vide, trop sombre, mal cadré ou mal éclairé. L'image compte autant que le code.
+
+Style visuel : science-fiction des années 70, couvertures de romans de poche. Couleurs franches et harmonieuses, ciel en dégradé, lumière rasante.
+
+Méthode imposée : lis d'abord NOTES.md et les scripts existants s'il y en a. Réfléchis brièvement, écris vite une version simple avec l'outil d'écriture, lance-la, puis améliore par petites retouches. Ne rédige pas le code dans ta réflexion. Un script par rôle, moins de 400 lignes chacun. Ne casse pas ce qui marche.
+
+Cible : 60 images par seconde en 1920x1080 sur un Mac mini M4, moteur Forward+. Touches physiques, pour un clavier français comme QWERTY.
+
+Ce que tu fais dans cette étape, et rien d'autre :
+{PIECE}
+
+Le mode test `-- --test` joue seul en accéléré, par les mêmes fonctions que le joueur, écrit une ligne par étape (« ÉTAPE nom OK » ou « ÉTAPE nom ÉCHEC raison ») puis quitte. Ajoutes-y les étapes de ton travail et garde les anciennes.
+
+Pour finir : `{GODOT} --headless --path . --import`, puis `{GODOT} --headless --path . -- --test`. Corrige toutes les erreurs et tous les échecs. Mets NOTES.md à jour (fichiers, fonctions utiles, touches, en 40 lignes au plus). C'est terminé quand toutes les étapes sont OK et qu'aucune erreur ne s'affiche.

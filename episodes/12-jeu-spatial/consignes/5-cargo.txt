@@ -1,0 +1,33 @@
+Tu construis dans Blender, en Python, le cargo spatial montré par une maquette. But : quand on met ton modèle à côté de la maquette, on reconnaît tout de suite le même vaisseau.
+
+Commence par regarder les quatre images de la maquette avec l'outil de lecture, tu vois les images : maquette/avant.png, maquette/profil.png, maquette/face.png, maquette/arriere.png. Le vaisseau est symétrique gauche-droite.
+
+Commandes, depuis ce dossier :
+- fabriquer : {BLENDER} -b -P modeles/cargo.py   (ton script : scène vide, construction, export de assets/cargo.glb, aucun rendu)
+- regarder : {BLENDER} -b -P vue.py -- cargo
+La deuxième écrit apercus/cargo-avant.png, -profil, -face, -arriere : la maquette est en haut, ton modèle en bas. Profil, face et arrière sont à la même échelle, tu peux comparer directement. Elle écrit aussi cargo-dessus.png et cargo-trois-quarts-arriere.png, modèle seul. Ne modifie pas vue.py, ne t'occupe ni de caméra ni de lumières.
+
+Repère : 1 unité = 1 mètre, avant = +Y, haut = +Z, sol à z = 0. Cotes mesurées sur la maquette :
+- Coque principale : y de 6,7 à -9,8 ; largeur 6,8 ; z de 3,6 à 9,2. Section octogonale : une boîte aux quatre arêtes longues largement coupées, jamais une boîte simple. Trois tronçons séparés par des anneaux en léger relief, celui du milieu un peu plus gros. L'arrière remonte par-dessous à partir de y = -8.
+- Cockpit : y de 6,7 à 10 ; largeur 5,2 à la base, plus étroit devant ; z de 4,2 à 7,9. Grand pare-brise incliné à facettes, vitres gris bleu, montants orange épais, deux phares sous le pare-brise, deux antennes fines pointées vers l'avant.
+- Deux moteurs : cylindres d'axe Y, rayon 2,1, centre x = ±5,4 et z = 6,9, y de 0,6 à -10. À l'avant, une bouche creuse et profonde : lèvre ronde orange, couronne de lames sombres, cœur orange lumineux au fond. À l'arrière, une tuyère creuse gris foncé entourée de lames, cœur lumineux au fond. Un anneau gris foncé au milieu. Chacun relié à la coque par deux gros bras épais.
+- Deux ailes plates : partent du flanc extérieur des moteurs (x = ±7,4) jusqu'à x = ±12,9, à z = 6,6. Épaisseur 0,5 à la racine, 0,2 au bout. Corde de 5,6 à la racine, de y = -1,5 à -7,1 ; 2,2 au bout, vers l'arrière. Bout crème.
+- Deux dérives en V : sur le dos de la coque, de y = -8 à -13, elles montent vers l'arrière et vers l'extérieur, plates, avec une grille sombre dessus.
+- Quatre pattes : en y = 2,3 et y = -6,9, accrochées sous la coque en x = ±2,6, écartées jusqu'à x = ±4 au sol. Jambe épaisse orange, vérin fin sombre derrière, cheville sombre, pied plat de 2,8 m de long posé à z = 0.
+- Arrière : rampe de soute orange et crème fermée, dans un cadre sombre octogonal, deux petites bouches rondes au-dessus.
+- Flancs de la coque entre y = 1 et 6 : deux gros tuyaux horizontaux crème coudés au bout, une grille sombre, une porte.
+- Dos : une trappe ronde, deux boîtiers techniques, une plaque gris foncé centrale.
+
+Couleurs : orange brûlé (0.62, 0.20, 0.07) et crème (0.72, 0.64, 0.50) en grands panneaux alternés comme sur la maquette, gris acier foncé (0.06, 0.065, 0.075), cœurs orange en émission. Les panneaux de couleur sont des faces de la coque avec un autre matériau, ou des plaques de 3 cm qui épousent la surface, jamais des blocs qui dépassent. Matériaux Principled simples, pas de texture procédurale.
+
+Méthode : réfléchis d'abord au découpage en fonctions (une par pièce, et une fonction miroir pour l'autre côté). Construis dans cet ordre et regarde après chaque étape :
+1. les grands volumes aux cotes : coque, cockpit, moteurs, ailes, dérives, pattes. Compare profil et face à la maquette, corrige jusqu'à ce que les silhouettes soient les mêmes ;
+2. le cockpit et les moteurs en détail ;
+3. les panneaux de couleur ;
+4. tuyaux, grilles, trappes, rampe, vérins, antennes ;
+5. arêtes biseautées (petit biseau, 2 segments) et dernier tour des six images.
+À chaque étape demande-toi : qu'est-ce qui diffère le plus de la maquette, est-ce que quelque chose flotte, traverse ou manque ? Corrige avant de passer à la suite. Ne recommence jamais de zéro.
+
+Noms d'objets obligatoires : un objet `train` qui réunit les quatre pattes, deux objets vides `reacteur_g` (x négatif) et `reacteur_d` (x positif) au centre de la sortie des tuyères arrière. Moins de 40 000 triangles, normales vers l'extérieur, échelles appliquées. Rien à télécharger.
+
+C'est terminé quand les cinq étapes sont faites et que assets/cargo.glb se réimporte sans erreur. Finis par la liste honnête de ce qui ressemble le moins à la maquette.

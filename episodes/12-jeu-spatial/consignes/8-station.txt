@@ -1,0 +1,26 @@
+Tu construis dans Blender, en Python, la station spatiale montrée par une maquette. But : quand on met ton modèle à côté de la maquette, on reconnaît la même station.
+
+Commence par regarder maquette/avant.png avec l'outil de lecture, tu vois les images.
+
+Commandes, depuis ce dossier :
+- fabriquer : {BLENDER} -b -P modeles/station.py   (ton script : scène vide, construction, export de assets/station.glb, aucun rendu)
+- regarder : {BLENDER} -b -P vue.py -- station
+La deuxième écrit apercus/station-avant, -dessus, -cote, -baie (l'entrée du hangar) et -detail (gros plan de l'anneau). Ne modifie pas vue.py, ne t'occupe ni de caméra ni de lumières.
+
+Repère : 1 unité = 1 mètre, avant = +Y, haut = +Z, centre de la station à l'origine. Cotes :
+- Anneau : grand rayon 130, section d'environ 20 de large et 14 de haut, plate dessus et dessous, flancs en pente. 24 segments séparés par des joints en relief, un sur trois en orange. Objet unique nommé `anneau`, centré sur l'origine, il tournera autour de Z. Six rayons tubulaires le relient à un collier qui entoure le moyeu sans le toucher (jeu de 2 m) ; les rayons et le collier font partie de `anneau`.
+- Moyeu fixe, nommé `moyeu` : colonne d'axe Z, rayon 24, de z = -70 à z = 80, faite de plusieurs étages de rayons différents, avec une tour de contrôle vitrée en haut et un faisceau d'antennes.
+- Hangar, dans `moyeu`, sous l'anneau : grand bloc à coins coupés, centré sur z = -42, y de 0 à 62, largeur 64, hauteur 34. Il est ouvert devant (y = 62) : ouverture de 48 de large et 24 de haut, parois épaisses, intérieur creux profond de 50, sol clair avec une piste marquée, bandes lumineuses au plafond et sur le tour de l'ouverture. Un vaisseau de 26 m de large y entre. Aucun mur ne bouche l'ouverture. Objet vide `amarrage` au centre du sol du hangar, 3 m au-dessus.
+- Quatre grands panneaux solaires inclinés en haut du moyeu, quatre réservoirs sphériques en bas, deux paraboles.
+- Fenêtres : petits rectangles lumineux jaune pâle posés À LA SURFACE des flancs de l'anneau et du moyeu (2 cm au-dessus, orientés comme la face), en rangées régulières avec des trous au hasard. Aucune fenêtre dans le vide.
+
+Couleurs : crème (0.72, 0.64, 0.50) et orange brûlé (0.62, 0.20, 0.07) en grands panneaux, gris acier foncé (0.06, 0.065, 0.075), verre bleu sombre, panneaux solaires bleu nuit. Matériaux Principled simples, pas de texture procédurale. Ajoute du détail de surface : plaques de tailles variées de 15 à 40 cm d'épaisseur, tuyaux, trappes, boîtiers, rambardes. C'est ce détail qui donne l'échelle.
+
+Méthode : une fonction par pièce, des boucles pour répéter. Construis dans cet ordre et regarde après chaque étape :
+1. les grands volumes : anneau, rayons, moyeu, hangar creux ;
+2. l'intérieur du hangar et la vue -baie, c'est là que le joueur arrive ;
+3. panneaux de couleur, fenêtres, panneaux solaires, réservoirs, antennes ;
+4. détail de surface, puis dernier tour des cinq images.
+À chaque étape : qu'est-ce qui diffère le plus de la maquette, est-ce que quelque chose flotte, traverse ou manque ? Corrige avant de passer à la suite. Ne recommence jamais de zéro.
+
+Moins de 120 000 triangles, normales vers l'extérieur, échelles appliquées, rien à télécharger. C'est terminé quand les quatre étapes sont faites et que assets/station.glb se réimporte sans erreur avec `anneau`, `moyeu` et `amarrage`. Finis par la liste honnête de ce qui ressemble le moins à la maquette.

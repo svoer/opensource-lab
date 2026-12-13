@@ -1,0 +1,32 @@
+Tu peins un vaisseau spatial que tu as construit. Le modèle est fabriqué par `modeles/cargo.py` (Blender, exporte assets/cargo.glb). Sa forme est bonne mais ses couleurs unies lui donnent l'air d'un jouet. Quatre dessins détaillés ont été faits à partir de vues droites de ce modèle précis : à toi de les projeter dessus pour qu'il ressemble à un vrai vaisseau usé.
+
+Regarde d'abord avec l'outil de lecture, tu vois les images : peinture/profil.png, peinture/dessus.png, peinture/face.png, peinture/arriere.png, puis maquette/avant.png (le style visé). Lis aussi modeles/cargo.py.
+
+Commandes, depuis ce dossier :
+- fabriquer la forme : {BLENDER} -b -P modeles/cargo.py
+- peindre : {BLENDER} -b -P modeles/peindre.py   (le script que tu écris : importe assets/cargo.glb, pose les textures, exporte assets/cargo-peint.glb)
+- regarder : {BLENDER} -b -P vue.py -- cargo-peint
+La dernière écrit apercus/cargo-peint-avant, -profil, -face, -arriere (maquette en haut, ton modèle en bas) et -dessus, -trois-quarts-arriere. Ne modifie pas vue.py.
+
+Repère du modèle importé dans Blender : 1 unité = 1 mètre, avant = +Y, haut = +Z. Les dessins sont des vues orthographiques sans perspective :
+- profil.png : le flanc gauche (x négatif) vu de côté, nez à gauche. Le centre de l'image est le point y = -1,5, z = 6. Largeur 28 m, hauteur 16 m. Le flanc droit utilise la même image : mêmes y et z.
+- face.png : l'avant vu de face. Centre x = 0, z = 6. Largeur 28 m, hauteur 16 m. La gauche de l'image est x positif.
+- arriere.png : l'arrière. Centre x = 0, z = 6. Mêmes dimensions. La gauche de l'image est x négatif.
+- dessus.png : vu d'en haut, nez à gauche de l'image. Centre x = 0, y = -1,5. 28 m sur 28 m. Le haut de l'image est x positif.
+
+À faire, dans cet ordre :
+1. Trois petites corrections de forme dans cargo.py, sans rien déplacer d'autre : le dessin du dessus montre une tourelle couchée sur l'axe du dos (deux blocs crème vers l'avant, une embase grise, un capot ovale, un bras vers l'arrière) à la place du disque crème actuel, retire ce disque et construis cette tourelle en relief, au même endroit que sur le dessin, haute de 60 cm au plus ; la grille d'une dérive n'est posée que d'un côté et flotte, pose-la bien sur les deux dérives ; les lames de la lèvre avant des moteurs dépassent comme une roue dentée, limite leur saillie à 6 cm.
+2. Écris peindre.py : pour chaque face, calcule la normale dans le repère du monde, choisis le dessin qui la regarde le plus en face, et calcule ses coordonnées UV avec les cotes ci-dessus. Un matériau Principled par dessin, image en couleur de base. Les phares et les cœurs lumineux à l'ARRIÈRE des moteurs gardent leur matériau émissif. À l'AVANT des moteurs il ne doit plus y avoir de lueur : c'est l'entrée d'air, elle reçoit la turbine grise de face.png, sur un disque plein placé 30 cm en retrait de la lèvre. Le dessous reprend un dessin au choix ou une couleur sombre usée.
+3. Regarde les six images et corrige les défauts de projection :
+   - du gris clair du fond qui déborde sur une pièce : ces faces doivent prendre une couleur voisine du dessin ou leur matériau d'origine ;
+   - un dessin étiré en longues traînées sur une face trop inclinée ;
+   - une pièce cachée dans le dessin qui reçoit l'image de la pièce placée devant, par exemple les flancs de la coque derrière les moteurs, l'intérieur des moteurs, les ailes vues par la tranche : choisis un autre dessin, une autre zone du dessin, ou une couleur unie ;
+   - une couture visible entre deux dessins sur une surface courbe.
+4. Règle la matière : métal léger et rugosité moyenne pour la coque, verre sombre et lisse pour la verrière, acier plus brillant pour les pièces grises.
+5. Dernier tour des six images. Compare avec la maquette.
+
+Après chaque correction, vérifie que c'est mieux qu'avant. Si c'est moins bien, reviens en arrière.
+
+À garder : les objets `train`, `reacteur_g` et `reacteur_d`. Le .glb doit contenir ses images (textures embarquées). Rien à télécharger, pas de texture procédurale.
+
+C'est terminé quand assets/cargo-peint.glb se réimporte avec ses textures et que les six images sont propres. Finis par la liste honnête de ce qui reste moins réussi.

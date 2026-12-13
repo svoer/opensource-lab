@@ -1,0 +1,21 @@
+Tu améliores un vaisseau 3D qui existe déjà : `modeles/vaisseau.py`, un script Blender qui exporte `assets/vaisseau.glb`. C'est une bonne base. Garde sa silhouette, ses couleurs, ses dimensions et tout ce qui marche. Tu ajoutes et tu corriges, tu ne repars jamais de zéro.
+
+Commandes, depuis ce dossier :
+- fabriquer : {BLENDER} -b -P modeles/vaisseau.py
+- regarder : {BLENDER} -b -P vue.py -- vaisseau
+La deuxième écrit six images déjà bien cadrées : apercus/vaisseau-avant.png, -arriere, -dessus, -dessous, -cote et -gros-plan (les réacteurs). Ne modifie pas vue.py et ne t'occupe jamais de la caméra ni des lumières. Supprime de vaisseau.py son ancien bloc de rendu, il ne sert plus.
+
+Tu vois les images avec l'outil de lecture. Commence par lire le script et regarder les six images.
+
+À corriger, un point à la fois, dans cet ordre :
+1. Les réacteurs sont bouchés par un disque rose plat. Ouvre-les : une tuyère creuse qui s'évase, une paroi intérieure sombre, des anneaux qui s'enfoncent vers le fond, et au fond un cœur lumineux orange et blanc. On doit voir de la profondeur sur -gros-plan.
+2. Les réacteurs semblent posés à côté de la coque. Relie-les par un vrai raccord profilé, avec une prise d'air à l'avant.
+3. La verrière est un ovale lisse. Donne-lui un cadre, des montants et un siège visible à l'intérieur, et encastre-la dans la coque.
+4. Le dessous et le dessus des ailes sont vides. Ajoute des lignes de panneaux en creux, des trappes, des volets au bord arrière et une bande de couleur crème.
+5. L'arrière de la coque est un hexagone plat. Donne-lui du relief : grille, conduits, feux.
+
+Pour chaque point : modifie le script, fabrique, regarde les images concernées, et demande-toi « est-ce que c'est mieux qu'avant, et est-ce que quelque chose flotte ou traverse ? ». Si c'est moins bien, reviens en arrière.
+
+Limites : moins de 25 000 triangles, le détail en plus est bienvenu. Les objets `train`, `reacteur_g` et `reacteur_d` restent, les deux derniers placés à la sortie des tuyères. Avant = +Y, haut = +Z. Couleurs et matériaux simples, pas de texture procédurale.
+
+C'est terminé quand les cinq points sont faits et vérifiés à l'image. Finis par la liste honnête de ce qui reste moins réussi.

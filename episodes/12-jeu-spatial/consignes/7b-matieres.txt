@@ -1,0 +1,6 @@
+`modeles/peindre.py` a peint le cargo dans ce dossier. Deux défauts, vérifiés par l'équipe dans le moteur Godot :
+1. Le script crée un matériau `plat_N` par nuance de couleur : 2 167 matériaux. Godot accepte 256 surfaces par objet au plus, il abandonne donc les suivantes et les jambes du train deviennent invisibles (objet `jambe_da` : 456 matériaux, deux tores : environ 600). Regroupe les couleurs : 16 matériaux `plat_` au plus pour tout le vaisseau, chaque face prend le plus proche. Aucun objet ne doit dépasser 20 matériaux, et retire de chaque objet les matériaux qu'il n'utilise pas.
+2. Les jambes du train et le dessous des ailes sont blancs : ces faces ont pris la couleur du fond des dessins, presque blanc. Toute couleur plus claire que le crème du vaisseau est du fond. Pour les jambes, prends l'orange usé du vaisseau avec un bas en acier ; pour le dessous des ailes, l'acier foncé.
+
+Réfléchis brièvement, corrige le script, relance-le, regarde apercus/cargo-peint-avant.png et cargo-peint-profil.png. Compte les matériaux du .glb exporté.
+Commandes : {BLENDER} -b -P modeles/peindre.py puis {BLENDER} -b -P vue.py -- cargo-peint. Ne change rien d'autre. C'est terminé quand assets/cargo-peint.glb a moins de 40 matériaux et que les jambes sont peintes.
