@@ -56,5 +56,5 @@ pas ce qu'Astra aurait coûté sur ce projet.
 
 ## Ce que Qwen n'a pas fait
 
-Les dessins à suivre viennent de Nano Banana. Les mesures relevées sur ces dessins, la relecture du code (avec Claude)
-et les caméras de tournage viennent de moi. Aucune comparaison avec Astra 6.3 n'a été lancée.
+Les dessins à suivre viennent de Nano Banana. Qwen n'a pas écrit non plus les prompts, les mesures relevées sur ces dessins,
+la relecture du code et les caméras de tournage. Aucune comparaison avec Astra 6.3 n'a été lancée.
