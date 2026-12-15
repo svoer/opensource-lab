@@ -1,0 +1,1 @@
+Crée un jeu de casse-briques jouable dans le navigateur, dans un seul fichier HTML, sans aucune bibliothèque ni image extérieure. La raquette se déplace à la souris et aux flèches. Il y a un score, trois vies, des briques de couleurs, des particules quand une brique casse, et un bouton pour rejouer. Soigne l'aspect. Réponds uniquement avec le fichier HTML complet.

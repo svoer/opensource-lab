@@ -1,0 +1,6 @@
+{"essai": "3060 seule", "3060_tok_s": 48.01, "2060_tok_s": null}
+{"essai": "3060 seule", "3060_tok_s": 48.81, "2060_tok_s": null}
+{"essai": "ensemble", "3060_tok_s": 39.2, "2060_tok_s": 27.51}
+{"essai": "ensemble", "3060_tok_s": 38.87, "2060_tok_s": 27.92}
+{"essai": "ensemble", "3060_tok_s": 39.22, "2060_tok_s": 27.93}
+FINI5

@@ -1,0 +1,11 @@
+base vram 2908
+cache2048 vram 4958
+cache2560 vram 5470
+cache3072 vram 5982
+cache3584 vram 6494
+FINI
+ncpu36 vram 4572
+ncpu34 vram 5404
+ncpu32 vram 6236
+ncpu31 vram 6652
+FINI2

@@ -21,7 +21,7 @@ Toutes les mesures ont été faites le 08/12/2026, sur ce PC.
 
 ## Installer Qwen 4
 
-Une seule ligne dans un terminal, le script de l'épisode 05 :
+Le script le plus récent est celui de l'épisode 13 ([episodes/13-quelle-ia-pour-ton-pc](../13-quelle-ia-pour-ton-pc/)) : il choisit le modèle selon ta machine et fait tourner Qwen 4 aussi sur une carte de 8 Go avec 16 Go de mémoire vive. Ce PC a été installé avec celui de l'épisode 05, en une seule ligne dans un terminal :
 
 ```
 curl -fsSL https://raw.githubusercontent.com/svoer/opensource-lab/main/episodes/05-qwen4-en-1-clic/qwen4.sh | bash
@@ -36,7 +36,7 @@ llama-server (llama.cpp b12977) avec le modèle `Qwen4-35B-A3B-UD-IQ4_XS` et ces
 | `--ctx-size 131072` | il lit jusqu'à 131 000 tokens d'un coup |
 | `--parallel 4 --kv-unified` | quatre emplacements : quatre personnes peuvent s'en servir en même temps |
 
-Pour discuter avec lui : Open WebUI, une page qui ressemble à ChatGPT mais qui tourne chez toi.
+Pour discuter avec lui, le plus simple : la page de discussion de llama.cpp, sur **http://127.0.0.1:8080** dans ton navigateur, une fois Qwen 4 lancé. Pour plus d'options : Open WebUI, une page qui ressemble à ChatGPT mais qui tourne chez toi.
 
 ## Les vitesses mesurées
 

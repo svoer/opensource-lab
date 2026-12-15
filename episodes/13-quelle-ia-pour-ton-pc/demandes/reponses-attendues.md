@@ -1,0 +1,1 @@
+Réponses attendues, calculées à part : contrat, première année 422,80 € · vélo 183,60 €, et non 180 € · dépenses 354,68 € au total (abonnements 55,88 €). Pièges : repas sans œuf ni porc ; réclamation sans article de loi ni fait ajouté.

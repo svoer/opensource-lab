@@ -5,6 +5,8 @@ exactes qu'il a reçues et les mesures brutes.
 
 ## Installer
 
+> **Nouveau script (15/12/2026).** Celui de l'épisode 13 prend la suite : il choisit le modèle selon ta machine, fait tourner Qwen 4 sur une carte de 8 ou 12 Go avec 16 Go de mémoire vive, et marche aussi sur Mac. Il est ici : [episodes/13-quelle-ia-pour-ton-pc](../13-quelle-ia-pour-ton-pc/), avec la façon d'ouvrir la page de discussion. Le script ci-dessous reste valable pour une carte de 12 Go.
+
 Sur Linux, avec une carte Nvidia :
 
 ```bash
@@ -38,6 +40,8 @@ Ensuite, la commande `qwen4` :
 | `qwen4 vitesse` | mesure tes tokens par seconde |
 | `qwen4 demos` | liste les démos de la vidéo |
 | `qwen4 consignes` | liste les consignes données au modèle |
+
+La page de discussion de llama.cpp : ouvre **http://127.0.0.1:8080** dans ton navigateur, une fois `qwen4 demarrer` lancé (après un redémarrage du PC, relance-le d'abord). Elle ne répond que sur ta machine.
 
 Pour un agent de code : adresse `http://127.0.0.1:8080/v1` (format OpenAI), modèle `qwen4-35b-a3b`.
 

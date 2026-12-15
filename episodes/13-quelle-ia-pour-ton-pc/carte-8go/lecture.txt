@@ -1,0 +1,3 @@
+{"essai": "sans-noop", "entree": 5662, "lecture_tok_s": 151.9, "tok_s": 29.51, "total_s": 45}
+{"essai": "avec-noop", "entree": 5662, "lecture_tok_s": 236.2, "tok_s": 29.68, "total_s": 32}
+FINI4

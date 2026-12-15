@@ -1,0 +1,9 @@
+16 Go tour 1 13.55 tok/s
+16 Go tour 2 22.69 tok/s
+16 Go tour 3 23.55 tok/s
+16 Go max=17179869184 peak=16384 Mio actuel=16373 Mio majfault=pgmajfault 79343
+8 Go tour 1 10.01 tok/s
+8 Go tour 2 11.83 tok/s
+8 Go tour 3 10.66 tok/s
+8 Go max=8589934592 peak=8192 Mio actuel=8190 Mio majfault=pgmajfault 235982
+FINIV

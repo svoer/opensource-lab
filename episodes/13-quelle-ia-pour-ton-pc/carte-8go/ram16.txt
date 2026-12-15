@@ -1,0 +1,15 @@
+{"reglage": "2060-16go", "tour": 1, "demande": "courte", "tok_s": 11.92, "lecture_tok_s": 5.5, "total_s": 20}
+{"reglage": "2060-16go", "tour": 1, "demande": "code", "tok_s": 16.94, "lecture_tok_s": 10.8, "total_s": 21}
+{"reglage": "2060-16go", "tour": 2, "demande": "courte", "tok_s": 25.63, "lecture_tok_s": 48.7, "total_s": 5}
+{"reglage": "2060-16go", "tour": 2, "demande": "code", "tok_s": 25.37, "lecture_tok_s": 50.2, "total_s": 12}
+{"reglage": "2060-16go", "tour": 3, "demande": "courte", "tok_s": 25.04, "lecture_tok_s": 27.7, "total_s": 6}
+{"reglage": "2060-16go", "tour": 3, "demande": "code", "tok_s": 24.13, "lecture_tok_s": 54.8, "total_s": 10}
+2060-16go rss_max 
+{"reglage": "3060-16go", "tour": 1, "demande": "courte", "tok_s": 12.14, "lecture_tok_s": 3.8, "total_s": 22}
+{"reglage": "3060-16go", "tour": 1, "demande": "code", "tok_s": 15.94, "lecture_tok_s": 8.5, "total_s": 23}
+{"reglage": "3060-16go", "tour": 2, "demande": "courte", "tok_s": 19.1, "lecture_tok_s": 7.4, "total_s": 10}
+{"reglage": "3060-16go", "tour": 2, "demande": "code", "tok_s": 36.17, "lecture_tok_s": 20.9, "total_s": 10}
+{"reglage": "3060-16go", "tour": 3, "demande": "courte", "tok_s": 40.44, "lecture_tok_s": 48.4, "total_s": 4}
+{"reglage": "3060-16go", "tour": 3, "demande": "code", "tok_s": 43.27, "lecture_tok_s": 63.1, "total_s": 7}
+3060-16go rss_max 
+FINI16

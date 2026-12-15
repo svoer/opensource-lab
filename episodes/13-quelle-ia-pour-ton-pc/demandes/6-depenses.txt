@@ -1,0 +1,12 @@
+Trie ces dépenses par catégorie, donne le total de chaque catégorie et le total général. Réponds en français avec un tableau.
+
+03/12 SUPERMARCHE 84,20
+04/12 ESSENCE 61,50
+05/12 ABONNEMENT FILMS 13,99
+07/12 BOULANGERIE 6,40
+09/12 PHARMACIE 18,75
+10/12 SUPERMARCHE 72,35
+11/12 ABONNEMENT MUSIQUE 11,99
+12/12 PEAGE 8,60
+13/12 RESTAURANT 47,00
+14/12 ABONNEMENT SPORT 29,90

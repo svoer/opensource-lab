@@ -1,0 +1,7 @@
+Voici la physique de mon mini-golf, en JavaScript. Il y a un seul bug. Quand la balle touche le mur du haut, elle reste collée contre lui et glisse, au lieu de repartir vers le bas. Du coup le trou est impossible, parce qu'il faut passer par ce rebond. Les trois autres murs marchent bien.
+
+Corrige ce bug sans rien changer d'autre. Réponds uniquement avec la fonction avancer complète, dans un bloc de code javascript.
+
+```javascript
+(ici, le contenu de golf-physique.js)
+```
