@@ -1,5 +1,7 @@
 # Épisode 1 · Une journée avec une IA locale (Inkling 2 Mini, RTX 3060 12 Go)
 
+La vidéo : [« Inkling 2 Mini en local : test complet sur RTX 3060 (6 épreuves sur 8) »](https://youtu.be/LWlXptHarPE)
+
 Est-ce qu'une IA qui tourne chez soi, sur une carte graphique de 12 Go, peut aider toute une journée ? Huit tâches de tous les jours, sans un seul appel au cloud.
 
 ## Réglages

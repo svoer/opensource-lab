@@ -1,6 +1,8 @@
 # Banc harness · Le Lab (OPENSOURCE LAB)
 
-Le banc de la vidéo « IA locale : tu attends peut-être 2 fois trop longtemps (et ce n'est pas le modèle) ».
+La vidéo : [« IA locale : tu attends peut-être 2 fois trop longtemps (et ce n'est pas le modèle) »](https://youtu.be/bFfme-KwVWY)
+
+Le banc de la vidéo.
 Même modèle local (Qwen 3.8 Flash, quantifié IQ3_XXS, sur une RTX 3060), quatre harness, les 20 mêmes exercices de code.
 
 | Harness | Réussis /20 | Faux « terminé » | Durée moyenne | Tokens moyens | Scène 3D |

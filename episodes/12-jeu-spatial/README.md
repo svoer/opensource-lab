@@ -1,5 +1,7 @@
 # 12 · Qwen 4 code un jeu spatial en 3D, sur une carte de 12 Go
 
+La vidéo : [« Qwen 4 me code un jeu spatial en 3D, sur ma carte de 12 Go »](https://youtu.be/BxTd2ijEvgY)
+
 Le jeu, les modèles 3D, les consignes et les réglages de la vidéo. Le code et les objets 3D ont été écrits par Qwen 4,
 en local, entre le 12 et le 13 décembre 2026.
 

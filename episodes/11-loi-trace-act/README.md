@@ -1,5 +1,7 @@
 # 11 · Une loi américaine veut ton nom avant de télécharger Qwen : ce que dit le texte
 
+La vidéo : [« Qwen, DeepSeek : une loi veut ton nom avant de télécharger »](https://youtu.be/htFRyiosBJU)
+
 Les documents de la vidéo sur le TRACE Act (H.R. 11301), déposé le 9 décembre 2026 à la Chambre des représentants des
 États-Unis. Tout a été lu et vérifié le 12 décembre 2026 : le texte était en commission, sans aucun vote.
 Regarde son état du jour sur la [page officielle](https://www.congress.gov/bill/119th-congress/house-bill/11301).

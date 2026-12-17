@@ -1,5 +1,7 @@
 # 10 logiciels gratuits qui remplacent tes abonnements · les tutos
 
+La vidéo : [« 10 logiciels gratuits pour remplacer Photoshop, Canva, ChatGPT »](https://youtu.be/kBgXEt4D1r4)
+
 Un tuto par logiciel de la vidéo : où le prendre, comment l'installer, et surtout **comment t'en servir**, avec ce que
 j'ai fait pendant mes tests et ce qui m'a piégé.
 

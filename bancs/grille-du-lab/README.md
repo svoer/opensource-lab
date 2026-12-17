@@ -2,6 +2,8 @@
 
 Les mêmes questions pour chaque modèle, en français, température 0, une réponse par question. La correction est automatique : pas d'appréciation à la main.
 
+> **État au 16 décembre 2026.** La grille n'a été passée que par Inkling 2 Mini, dans l'[épisode 1](../../episodes/01-inkling-2-mini/). Les vidéos suivantes testent les modèles sur de vraies tâches (voir le [README du dépôt](../../README.md)). Le comptage de lettres de la question 1 revient dans l'[épisode 10](../../episodes/10-ce-que-calcule-mon-ia/), avec Qwen 4.
+
 | N° | Épreuve | Ce qu'elle vérifie | Bonne réponse |
 | ---: | --- | --- | --- |
 | 1 | Compter les lettres | Attention au caractère près | 2 « r » dans « framboisier » |
@@ -21,7 +23,7 @@ Les mêmes questions pour chaque modèle, en français, température 0, une rép
 
 ## Niveau 2 · douze questions plus dures (ajoutées le 25 novembre 2026)
 
-Le niveau 1 ne départageait rien (12 sur 12). Le niveau 2 garde les mêmes règles : français, température 0, correction automatique.
+Le niveau 1 ne départageait rien (12 sur 12 pour Inkling 2 Mini). Le niveau 2 garde les mêmes règles : français, température 0, correction automatique.
 
 | N° | Épreuve | Ce qu'elle vérifie | Bonne réponse |
 | ---: | --- | --- | --- |

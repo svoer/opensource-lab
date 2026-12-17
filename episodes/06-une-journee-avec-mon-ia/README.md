@@ -1,5 +1,7 @@
 # Une journée avec mon IA privée (Qwen 4, chez moi)
 
+La vidéo : [« Qwen 4 m'a fait ce jeu en 3 heures, et il fait mes corvées »](https://youtu.be/xSo8u_mcciE)
+
 Les fichiers de la vidéo « Une journée avec mon IA privée » de la chaîne OPENSOURCE LAB. Une IA qui tourne sur mon PC
 (Qwen 4, carte graphique de 12 Go, rien ne part sur internet) fait mes corvées : mails, factures, contrat, lettre,
 dossier en vrac, dépenses, puis du code et un jeu vidéo avec un agent.

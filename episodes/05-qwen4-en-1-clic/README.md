@@ -1,5 +1,7 @@
 # Qwen 4 chez toi en une ligne (carte 12 Go)
 
+La vidéo : [« Qwen 4 en local sur une carte 12 Go : installation en 1 clic »](https://youtu.be/uHEq6xIOV_4)
+
 Les fichiers de la vidéo OPENSOURCE LAB sur Qwen4-35B-A3B : l'installateur, ce que le modèle a codé, les consignes
 exactes qu'il a reçues et les mesures brutes.
 

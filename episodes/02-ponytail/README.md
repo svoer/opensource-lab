@@ -1,6 +1,6 @@
 # Banc Ponytail · Le Lab (OPENSOURCE LAB)
 
-Le banc de la vidéo [« −54 % de tokens avec Ponytail sur une IA locale ? Je l'ai mesuré »](https://youtu.be/UpFUMmik624).
+Le banc de la vidéo [« Ponytail : mon IA locale code 2 fois plus vite (pas toujours) »](https://youtu.be/UpFUMmik624).
 Même demande, même modèle (Qwen 3.8 Flash servi par Strata sur une RTX 3060 12 Go, agent Pi 1.5.0), avec et sans Ponytail.
 
 Ponytail (le projet testé) : https://github.com/DietrichGebert/ponytail

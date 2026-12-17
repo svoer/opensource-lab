@@ -1,5 +1,7 @@
 # 09 · Mon PC Vinted à 720 € fait tourner une IA chez moi
 
+La vidéo : [« PC Vinted + RTX 3060 : l'IA chez moi, sans abonnement »](https://youtu.be/LcMibfYQiQo)
+
 Les fichiers de la vidéo : les bancs de vitesse, les consignes envoyées mot pour mot, les jeux écrits par Qwen 4 et les scripts pour refaire les mesures chez toi.
 Toutes les mesures ont été faites le 08/12/2026, sur ce PC.
 

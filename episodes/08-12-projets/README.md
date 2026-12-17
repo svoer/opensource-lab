@@ -1,5 +1,7 @@
 # 12 projets open source qui vont changer ta façon d'utiliser ton ordinateur · les tutos
 
+La vidéo : [« Linux et Doom dans un onglet : 12 projets open source à essayer »](https://youtu.be/CJQdiZgfFo0)
+
 Un tuto par projet de la vidéo : où le prendre, comment l'installer, et surtout **comment t'en servir**, avec ce que
 j'ai fait pendant mes tests, les chiffres mesurés et ce qui m'a piégé.
 

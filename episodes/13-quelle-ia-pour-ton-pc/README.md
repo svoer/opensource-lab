@@ -1,5 +1,7 @@
 # Quelle IA pour ton PC ou ton Mac
 
+La vidéo : [« TRACE Act : installe ton IA chez toi avant cette loi (PC et Mac) »](https://youtu.be/3upgvuJ27ko)
+
 Les fichiers de la vidéo : le script qui choisit et installe le modèle, les sept demandes, et les résultats.
 
 ## Installer
