@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course dans la nébuleuse</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#02030a;color:#eafcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+canvas{display:block;position:fixed;inset:0;z-index:0}
+#vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.18) 68%,rgba(0,0,0,.72) 100%);box-shadow:inset 0 0 130px rgba(0,0,0,.55)}
+#damage{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(255,50,50,.12),rgba(255,0,30,.72))}
+#hud{position:fixed;top:18px;left:18px;z-index:5;min-width:225px;padding:14px 17px;border:1px solid rgba(31,181,166,.42);border-radius:13px;background:rgba(4,12,28,.58);backdrop-filter:blur(9px);box-shadow:0 8px 35px rgba(0,0,0,.28),inset 0 0 22px rgba(31,181,166,.05);text-shadow:0 1px 5px #000}
+#hud h2{margin:0 0 10px;color:#8ffff0;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.stat{display:flex;justify-content:space-between;gap:24px;margin:5px 0;font-size:15px}
+.stat span:first-child{color:#a9c5d5}.stat span:last-child{font-weight:700;color:#fff}
+#controls{margin-top:11px;padding-top:9px;border-top:1px solid rgba(160,220,230,.18);color:#a9c5d5;font-size:11px;line-height:1.5}
+.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px;background:rgba(2,4,18,.28);pointer-events:none}
+#endScreen{background:rgba(2,4,18,.58)}
+[hidden]{display:none!important}
+.overlay h1{max-width:900px;margin:0;color:#c5fff7;font-size:clamp(32px,6vw,72px);line-height:1.05;letter-spacing:-2px;text-shadow:0 0 18px rgba(31,181,166,.8),0 0 70px rgba(90,80,255,.45)}
+.overlay .subtitle{margin:18px 0 8px;color:#c0b5ff;font-size:clamp(15px,2vw,21px);letter-spacing:1px}
+.overlay .prompt{margin:25px 0 0;padding:12px 20px;border:1px solid rgba(31,181,166,.5);border-radius:30px;background:rgba(5,20,35,.55);color:#efffff;font-size:17px;box-shadow:0 0 25px rgba(31,181,166,.15)}
+.overlay .hint{margin-top:18px;color:#a9c5d5;font-size:13px}
+#finalScore{margin:22px 0;color:#8ffff0;font-size:28px;font-weight:700}
+button{pointer-events:auto;border:1px solid #8ffff0;border-radius:8px;padding:12px 28px;background:rgba(31,181,166,.2);color:#efffff;font:700 16px system-ui;cursor:pointer;box-shadow:0 0 22px rgba(31,181,166,.25);transition:background .2s,transform .2s}
+button:hover{background:rgba(31,181,166,.45);transform:translateY(-2px)}
+@media(max-width:600px){#hud{top:10px;left:10px;min-width:190px;padding:10px 12px}.stat{font-size:13px}#controls{font-size:10px}.overlay h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="damage"></div>
+<div id="hud">
+<h2>Course dans la nébuleuse</h2>
+<div class="stat"><span>Score</span><span id="score">0</span></div>
+<div class="stat"><span>Vies</span><span id="lives">3</span></div>
+<div class="stat"><span>Vitesse</span><span id="speed">×1.0</span></div>
+<div id="controls">Flèches ou ZQSD pour piloter<br>Passe dans les anneaux · Évite les astéroïdes</div>
+</div>
+<div id="startScreen" class="overlay">
+<h1>Course dans la nébuleuse</h1>
+<p class="subtitle">Traverse la nébuleuse. Chasse les anneaux d'énergie.</p>
+<p class="prompt">Appuie sur Espace pour décoller</p>
+<p class="hint">Trois vies · Les astéroïdes sont dangereux</p>
+</div>
+<div id="endScreen" class="overlay" hidden>
+<h1>Partie terminée</h1>
+<p class="subtitle">Ta traversée de la nébuleuse est terminée.</p>
+<div id="finalScore">Score final : 0</div>
+<button id="replay" type="button">Rejouer</button>
+</div>
+<script src="./three.min.js"></script>
+<script>
+const demo=new URLSearchParams(location.search).get('demo')==='1';
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,650);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
+document.body.appendChild(renderer.domElement);
+const nebulaMaterial=new THREE.ShaderMaterial({
+side:THREE.BackSide,depthWrite:false,uniforms:{uTime:{value:0}},
+vertexShader:`varying vec3 vPos;void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+fragmentShader:`varying vec3 vPos;uniform float uTime;
+float hash(vec3 p){p=fract(p*.3183099+vec3(.1,.2,.3));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 p){vec3 i=floor(p);vec3 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float v=0.;float a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec3(1.7);a*=.5;}return v;}
+void main(){vec3 d=normalize(vPos);float n=fbm(d*3.5+vec3(0.,0.,uTime*.005));float n2=fbm(d*7.+vec3(4.2,1.3,2.1));float cloud=smoothstep(.25,.85,n+.25*n2);vec3 col=mix(vec3(.003,.008,.035),vec3(.015,.09,.22),smoothstep(.15,.75,n));col=mix(col,vec3(.22,.035,.32),smoothstep(.3,.85,n2)*.8);col+=vec3(.01,.28,.25)*pow(max(n-.42,0.),1.5)*1.8;col+=vec3(.08,.025,.14)*cloud;gl_FragColor=vec4(col,1.);}`
+});
+const nebula=new THREE.Mesh(new THREE.SphereGeometry(350,40,24),nebulaMaterial);
+nebula.renderOrder=-10;nebula.frustumCulled=false;scene.add(nebula);
+const starCount=3000,starPos=new Float32Array(starCount*3),starColors=new Float32Array(starCount*3);
+const starColor=new THREE.Color();
+for(let i=0;i<starCount;i++){
+starPos[i*3]=(Math.random()-.5)*440;starPos[i*3+1]=(Math.random()-.5)*280;starPos[i*3+2]=-20-Math.random()*290;
+starColor.setHSL(.52+Math.random()*.18,.2+Math.random()*.45,.72+Math.random()*.25);
+starColors[i*3]=starColor.r;starColors[i*3+1]=starColor.g;starColors[i*3+2]=starColor.b;
+}
+const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));starGeo.setAttribute('color',new THREE.BufferAttribute(starColors,3));
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({size:1.45,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(stars);
+const sunCanvas=document.createElement('canvas');sunCanvas.width=sunCanvas.height=256;
+const sunContext=sunCanvas.getContext('2d'),sunGradient=sunContext.createRadialGradient(128,128,0,128,128,128);
+sunGradient.addColorStop(0,'rgba(255,255,245,1)');sunGradient.addColorStop(.12,'rgba(255,239,180,1)');sunGradient.addColorStop(.35,'rgba(255,170,80,.48)');sunGradient.addColorStop(1,'rgba(255,120,40,0)');
+sunContext.fillStyle=sunGradient;sunContext.fillRect(0,0,256,256);
+const sunTexture=new THREE.CanvasTexture(sunCanvas);sunTexture.colorSpace=THREE.SRGBColorSpace;
+const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTexture,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));
+sun.position.set(-48,28,-145);sun.scale.set(44,44,1);scene.add(sun);
+const planet=new THREE.Group();
+const globe=new THREE.Mesh(new THREE.SphereGeometry(9,32,32),new THREE.MeshStandardMaterial({color:0x806b9f,roughness:.82,metalness:.12,emissive:0x160b2a,emissiveIntensity:.65}));planet.add(globe);
+const planetRingMaterial=new THREE.MeshStandardMaterial({color:0xc5b6d9,roughness:.7,metalness:.15,emissive:0x4a3566,emissiveIntensity:.55,side:THREE.DoubleSide});
+const planetRing=new THREE.Mesh(new THREE.TorusGeometry(14,.65,8,80),planetRingMaterial);planetRing.rotation.set(1.15,.25,0);planet.add(planetRing);
+const planetRing2=new THREE.Mesh(new THREE.TorusGeometry(15.3,.18,6,80),planetRingMaterial);planetRing2.rotation.copy(planetRing.rotation);planet.add(planetRing2);
+planet.position.set(38,18,-145);planet.rotation.z=-.25;scene.add(planet);
+scene.add(new THREE.AmbientLight(0xb8c8ff,1.15));
+const warmLight=new THREE.DirectionalLight(0xffe0b0,2.4);warmLight.position.set(-40,35,-70);scene.add(warmLight);
+const fillLight=new THREE.DirectionalLight(0x6699ff,1.6);fillLight.position.set(20,10,35);scene.add(fillLight);
+const ship=new THREE.Group();
+const hullMaterial=new THREE.MeshStandardMaterial({color:0xd7e5ef,metalness:.65,roughness:.28,emissive:0x102438,emissiveIntensity:.35});
+const hull=new THREE.Mesh(new THREE.ConeGeometry(.62,2.8,6),hullMaterial);hull.rotation.x=-Math.PI/2;hull.position.z=-.35;ship.add(hull);
+const cockpit=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),new THREE.MeshStandardMaterial({color:0x1b9fb5,emissive:0x0b6c83,emissiveIntensity:1.2,metalness:.4,roughness:.15}));cockpit.scale.set(.8,.55,1.25);cockpit.position.set(0,.28,-.55);ship.add(cockpit);
+for(const side of [-1,1]){
+const wing=new THREE.Mesh(new THREE.BoxGeometry(1.15,.12,.8),hullMaterial);wing.position.set(side*.72,-.08,.45);wing.rotation.z=side*.22;ship.add(wing);
+const reactor=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.65,12),new THREE.MeshStandardMaterial({color:0x1FB5A6,emissive:0x1FB5A6,emissiveIntensity:3,roughness:.2}));reactor.rotation.x=Math.PI/2;reactor.position.set(side*.55,-.12,.85);ship.add(reactor);
+const glow=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),new THREE.MeshBasicMaterial({color:0x8ffff2,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));glow.position.set(side*.55,-.12,1.2);ship.add(glow);
+}
+scene.add(ship);
+const ringMaterial=new THREE.MeshStandardMaterial({color:0x0b615e,emissive:0x1FB5A6,emissiveIntensity:2.2,roughness:.35,metalness:.4});
+const ringGlowMaterial=new THREE.MeshBasicMaterial({color:0x1FB5A6,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false});
+const markerMaterial=new THREE.MeshBasicMaterial({color:0x8ffff2});
+const rings=[];
+for(let i=0;i<8;i++){
+const group=new THREE.Group();group.add(new THREE.Mesh(new THREE.TorusGeometry(2.35,.16,12,64),ringMaterial));
+const halo=new THREE.Mesh(new THREE.TorusGeometry(2.35,.24,8,64),ringGlowMaterial);halo.scale.setScalar(1.06);group.add(halo);
+for(let j=0;j<3;j++){const marker=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),markerMaterial);const angle=j*Math.PI*2/3;marker.position.set(Math.cos(angle)*2.35,Math.sin(angle)*2.35,0);group.add(marker);}
+scene.add(group);rings.push({mesh:group,prevZ:0});
+}
+function makeAsteroidGeometry(seed){
+const geometry=new THREE.IcosahedronGeometry(1,1),positions=geometry.attributes.position;
+for(let i=0;i<positions.count;i++){const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i);const f=1+.22*Math.sin(x*3.7+seed)+.16*Math.cos(y*4.3+seed*2)+.13*Math.sin(z*5.1+seed*3);positions.setXYZ(i,x*f,y*f,z*f);}
+geometry.computeVertexNormals();return geometry;
+}
+const asteroidGeometries=Array.from({length:6},(_,i)=>makeAsteroidGeometry(i*1.37));
+const asteroidMaterial=new THREE.MeshStandardMaterial({color:0xaeb8c4,roughness:.88,metalness:.12,flatShading:true});
+const asteroids=[];
+for(let i=0;i<20;i++){const mesh=new THREE.Mesh(asteroidGeometries[i%asteroidGeometries.length],asteroidMaterial);scene.add(mesh);asteroids.push({mesh,prevZ:0,radius:1,spin:new THREE.Vector3()});}
+function xLimit(){return Math.min(8.5,5*camera.aspect)}
+function resetRing(ring,z){
+const xb=Math.min(7.2,xLimit()*.85);ring.mesh.position.set((Math.random()*2-1)*xb,(Math.random()*2-1)*3.8,z);ring.mesh.rotation.set(0,0,Math.random()*Math.PI*2);ring.mesh.visible=true;ring.prevZ=z;
+}
+function resetAsteroid(asteroid,z){
+const scale=.65+Math.random()*1.55;asteroid.mesh.geometry=asteroidGeometries[Math.floor(Math.random()*asteroidGeometries.length)];asteroid.mesh.scale.setScalar(scale);asteroid.radius=scale*1.25;asteroid.mesh.position.set((Math.random()-.5)*18,(Math.random()-.5)*10.4,z);asteroid.mesh.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);asteroid.spin.set((Math.random()-.5)*1.8,(Math.random()-.5)*1.8,(Math.random()-.5)*1.8);asteroid.mesh.visible=true;asteroid.prevZ=z;
+}
+const trailCount=180,trailPositions=new Float32Array(trailCount*3),trailVelocities=new Float32Array(trailCount*3),trailLife=new Float32Array(trailCount);let trailCursor=0,trailAccumulator=0;
+for(let i=0;i<trailCount;i++)trailPositions[i*3+1]=-999;
+const trailGeometry=new THREE.BufferGeometry();trailGeometry.setAttribute('position',new THREE.BufferAttribute(trailPositions,3));
+const trail=new THREE.Points(trailGeometry,new THREE.PointsMaterial({color:0x51f7e8,size:.17,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));trail.frustumCulled=false;scene.add(trail);
+const burstCount=360,burstPositions=new Float32Array(burstCount*3),burstColors=new Float32Array(burstCount*3),burstVelocities=new Float32Array(burstCount*3),burstLife=new Float32Array(burstCount);let burstCursor=0;
+for(let i=0;i<burstCount;i++)burstPositions[i*3+1]=-999;
+const burstGeometry=new THREE.BufferGeometry();burstGeometry.setAttribute('position',new THREE.BufferAttribute(burstPositions,3));burstGeometry.setAttribute('color',new THREE.BufferAttribute(burstColors,3));
+const burstPoints=new THREE.Points(burstGeometry,new THREE.PointsMaterial({size:.22,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));burstPoints.frustumCulled=false;scene.add(burstPoints);
+const white=new THREE.Color(0xffffff);
+function spawnBurst(x,y,z,color){const base=new THREE.Color(color);for(let n=0;n<42;n++){const i=burstCursor++%burstCount,a=Math.random()*Math.PI*2,s=2+Math.random()*5;burstPositions[i*3]=x;burstPositions[i*3+1]=y;burstPositions[i*3+2]=z;burstVelocities[i*3]=Math.cos(a)*s;burstVelocities[i*3+1]=Math.sin(a)*s;burstVelocities[i*3+2]=(Math.random()-.5)*5;burstLife[i]=.55+Math.random()*.65;const c=base.clone().lerp(white,Math.random()*.65);burstColors[i*3]=c.r;burstColors[i*3+1]=c.g;burstColors[i*3+2]=c.b;}burstGeometry.attributes.color.needsUpdate=true;}
+const player={x:0,y:0,vx:0,vy:0};
+const keys={};let state='ready',score=0,lives=3,gameTime=0,speed=28,invulnerability=0,shake=0,damageOpacity=0;
+const scoreElement=document.getElementById('score'),livesElement=document.getElementById('lives'),speedElement=document.getElementById('speed'),startScreen=document.getElementById('startScreen'),endScreen=document.getElementById('endScreen'),finalScore=document.getElementById('finalScore'),damage=document.getElementById('damage');
+function updateUI(){scoreElement.textContent=score;livesElement.textContent=demo?'∞':lives;speedElement.textContent='×'+(speed/28).toFixed(1);}
+function resetGame(){score=0;lives=3;gameTime=0;speed=28;invulnerability=0;shake=0;damageOpacity=0;player.x=player.y=player.vx=player.vy=0;ship.position.set(0,0,0);ship.visible=true;rings.forEach((r,i)=>resetRing(r,-22-i*22));asteroids.forEach(a=>resetAsteroid(a,-15-Math.random()*170));camBase.set(0,1.8,8.5);lookBase.set(0,0,-14);updateUI();}
+function startGame(){resetGame();state='playing';startScreen.hidden=true;endScreen.hidden=true;}
+function endGame(){if(demo)return;state='gameover';ship.visible=true;finalScore.textContent='Score final : '+score;endScreen.hidden=false;for(const key in keys)keys[key]=false;}
+function autopilot(){
+let target=null,best=Infinity;
+for(const ring of rings){const z=ring.mesh.position.z;if(z<0&&z>-120){const distance=Math.abs(z)+Math.hypot(ring.mesh.position.x-player.x,ring.mesh.position.y-player.y)*.15;if(distance<best){best=distance;target=ring;}}}
+let dx=target?target.mesh.position.x-player.x:-player.x,dy=target?target.mesh.position.y-player.y:-player.y;let length=Math.hypot(dx,dy)||1;dx/=length;dy/=length;
+for(const asteroid of asteroids){const z=asteroid.mesh.position.z;if(z>-45&&z<4){const t=Math.max(0,-z/speed),px=player.x+player.vx*t,py=player.y+player.vy*t;let ax=px-asteroid.mesh.position.x,ay=py-asteroid.mesh.position.y,d=Math.hypot(ax,ay),danger=asteroid.radius+2.4;if(d<danger+2.5){if(d<.05){ax=-dy;ay=dx;d=1;}const weight=(danger+2.5-d)*2.2;dx+=ax/d*weight;dy+=ay/d*weight;}}}
+length=Math.hypot(dx,dy)||1;return{x:dx/length,y:dy/length};
+}
+function updatePlayer(dt){
+let ix=0,iy=0;
+if(demo){const direction=autopilot();ix=direction.x;iy=direction.y;}else{if(keys.ArrowLeft||keys.KeyQ)ix--;if(keys.ArrowRight||keys.KeyD)ix++;if(keys.ArrowUp||keys.KeyZ)iy++;if(keys.ArrowDown||keys.KeyS)iy--;}
+const length=Math.hypot(ix,iy);if(length>1){ix/=length;iy/=length;}
+const response=1-Math.exp(-dt*7);player.vx=THREE.MathUtils.lerp(player.vx,ix*10,response);player.vy=THREE.MathUtils.lerp(player.vy,iy*10,response);
+player.x=THREE.MathUtils.clamp(player.x+player.vx*dt,-xLimit(),xLimit());player.y=THREE.MathUtils.clamp(player.y+player.vy*dt,-4.6,4.6);
+ship.position.set(player.x,player.y,0);ship.rotation.z=THREE.MathUtils.lerp(ship.rotation.z,-player.vx*.075,response);ship.rotation.x=THREE.MathUtils.lerp(ship.rotation.x,player.vy*.045,response);
+}
+function hitAsteroid(asteroid){resetAsteroid(asteroid,-150-Math.random()*50);if(demo){invulnerability=.5;return;}lives--;invulnerability=1.25;shake=.3;damageOpacity=.78;if(lives<=0)endGame();}
+function updateObjects(dt,worldSpeed){
+for(const ring of rings){ring.prevZ=ring.mesh.position.z;ring.mesh.position.z+=worldSpeed*dt;ring.mesh.rotation.z+=dt*.45;if(ring.mesh.position.z>14){resetRing(ring,-150-Math.random()*60);}else if(state==='playing'&&ring.prevZ<0&&ring.mesh.position.z>=0){const distance=Math.hypot(player.x-ring.mesh.position.x,player.y-ring.mesh.position.y);if(distance<1.9){score+=100;spawnBurst(ring.mesh.position.x,ring.mesh.position.y,0,0x1FB5A6);}}}
+for(const asteroid of asteroids){asteroid.prevZ=asteroid.mesh.position.z;asteroid.mesh.position.z+=worldSpeed*dt;asteroid.mesh.rotation.x+=asteroid.spin.x*dt;asteroid.mesh.rotation.y+=asteroid.spin.y*dt;asteroid.mesh.rotation.z+=asteroid.spin.z*dt;if(asteroid.mesh.position.z>14){resetAsteroid(asteroid,-150-Math.random()*50);continue;}if(state==='playing'&&invulnerability<=0&&asteroid.prevZ<1&&asteroid.mesh.position.z>-1){const distance=Math.hypot(player.x-asteroid.mesh.position.x,player.y-asteroid.mesh.position.y);if(distance<asteroid.radius+.65)hitAsteroid(asteroid);}}
+}
+function updateTrail(dt){
+trailAccumulator+=dt;while(trailAccumulator>.025){trailAccumulator-=.025;for(const side of [-1,1]){const i=trailCursor++%trailCount;trailLife[i]=.45+Math.random()*.55;trailPositions[i*3]=player.x+side*.55;trailPositions[i*3+1]=player.y-.12;trailPositions[i*3+2]=1.15;trailVelocities[i*3]=(Math.random()-.5)*.8-player.vx*.08;trailVelocities[i*3+1]=(Math.random()-.5)*.8-player.vy*.08;trailVelocities[i*3+2]=4+Math.random()*5;}}
+for(let i=0;i<trailCount;i++){if(trailLife[i]>0){trailLife[i]-=dt;if(trailLife[i]<=0)trailPositions[i*3+1]=-999;else{trailPositions[i*3]+=trailVelocities[i*3]*dt;trailPositions[i*3+1]+=trailVelocities[i*3+1]*dt;trailPositions[i*3+2]+=trailVelocities[i*3+2]*dt;}}}trailGeometry.attributes.position.needsUpdate=true;
+}
+function updateBurst(dt){for(let i=0;i<burstCount;i++){if(burstLife[i]>0){burstLife[i]-=dt;if(burstLife[i]<=0)burstPositions[i*3+1]=-999;else{burstPositions[i*3]+=burstVelocities[i*3]*dt;burstPositions[i*3+1]+=burstVelocities[i*3+1]*dt;burstPositions[i*3+2]+=burstVelocities[i*3+2]*dt;}}}burstGeometry.attributes.position.needsUpdate=true;}
+const camBase=new THREE.Vector3(0,1.8,8.5),lookBase=new THREE.Vector3(0,0,-14),desiredCamera=new THREE.Vector3(),desiredLook=new THREE.Vector3();
+function updateCamera(dt){desiredCamera.set(player.x*.45,player.y*.35+1.8,8.5);desiredLook.set(player.x*.3,player.y*.25,-14);camBase.lerp(desiredCamera,1-Math.exp(-dt*3.2));lookBase.lerp(desiredLook,1-Math.exp(-dt*4));camera.position.copy(camBase);if(shake>0){const strength=shake/.3;camera.position.x+=(Math.random()-.5)*.55*strength;camera.position.y+=(Math.random()-.5)*.55*strength;camera.position.z+=(Math.random()-.5)*.25*strength;shake=Math.max(0,shake-dt);}camera.lookAt(lookBase);nebula.position.copy(camera.position);}
+window.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(event.code))event.preventDefault();keys[event.code]=true;if(event.code==='Space'&&!event.repeat&&(state==='ready'||state==='gameover'))startGame();});
+window.addEventListener('keyup',event=>keys[event.code]=false);window.addEventListener('blur',()=>{for(const key in keys)keys[key]=false;});
+document.getElementById('replay').addEventListener('click',startGame);
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);});
+resetGame();if(demo){state='playing';startScreen.hidden=true;}else{state='ready';startScreen.hidden=false;}
+let lastTime=performance.now();
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;if(state==='playing'){gameTime+=dt;speed=28+Math.floor(gameTime/10)*5;invulnerability=Math.max(0,invulnerability-dt);}const worldSpeed=state==='playing'?speed:10;updatePlayer(dt);updateObjects(dt,worldSpeed);updateTrail(dt);updateBurst(dt);updateCamera(dt);damageOpacity=Math.max(0,damageOpacity-dt*1.7);damage.style.opacity=damageOpacity;nebulaMaterial.uniforms.uTime.value=now*.001;stars.rotation.z+=dt*.002;renderer.render(scene,camera);updateUI();}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

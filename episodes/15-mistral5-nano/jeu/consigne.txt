@@ -1,0 +1,17 @@
+Crée un jeu 3D complet dans un seul fichier index.html, en français. Three.js est déjà disponible en global (THREE, version r180) via <script src="./three.min.js"></script> : n'utilise aucun autre fichier ni module, pas de OrbitControls externe, pas de post-traitement, aucune image ni son à charger.
+
+Le jeu : « Course dans la nébuleuse ». Le joueur pilote un vaisseau qui file droit devant lui dans un couloir d'astéroïdes. Il doit passer dans des anneaux d'énergie lumineux pour marquer des points et éviter les astéroïdes. Trois vies. La vitesse augmente toutes les 10 secondes. Partie terminée à zéro vie, avec le score final et un bouton « Rejouer ».
+
+Direction artistique : science-fiction cinématographique, très lumineuse. Une nébuleuse en fond : une grande sphère vue de l'intérieur (side: THREE.BackSide) avec un ShaderMaterial de bruit en sarcelle, bleu profond et violet ; c'est le seul ShaderMaterial de la scène. 3 000 étoiles en THREE.Points avec un PointsMaterial. Un soleil : un Sprite à mélange additif avec une texture de halo dessinée dans un canvas. Une planète à anneaux au loin, visible dès la première image. Vignettage sombre sur les bords, en CSS.
+
+Objets : un vaisseau en primitives avec deux réacteurs lumineux et une traînée de particules à mélange additif ; des anneaux d'énergie (TorusGeometry, matériau émissif sarcelle #1FB5A6) qui tournent lentement et éclatent en particules quand on passe dedans ; des astéroïdes de formes irrégulières (IcosahedronGeometry déformée, MeshStandardMaterial gris clair, flatShading) qui tournent sur eux-mêmes. Anneaux et astéroïdes arrivent du fond vers le joueur et sont recyclés quand ils passent derrière la caméra.
+
+Éclairage : une DirectionalLight blanche chaude du côté du soleil, une DirectionalLight bleutée du côté de la caméra, une AmbientLight assez forte pour qu'aucun objet ne soit noir.
+
+Pilotage : flèches ou ZQSD pour déplacer le vaisseau en haut, en bas, à gauche, à droite (flèche gauche = vers la gauche de l'écran, flèche haut = vers le haut de l'écran). Le vaisseau s'incline dans la direction du mouvement. Caméra de poursuite derrière le vaisseau avec un léger retard. Un astéroïde touché : flash rouge, la caméra tremble 0,3 seconde, une vie en moins.
+
+Interface en français, sur un panneau translucide en haut à gauche : score, vies, vitesse, rappel des touches. Écran de départ avec le titre et « Appuie sur Espace pour décoller ».
+
+Mode démonstration : avec ?demo=1 dans l'adresse, la partie démarre seule et le vaisseau se pilote tout seul vers l'anneau le plus proche en évitant les astéroïdes, sans fin de partie.
+
+Le rendu remplit la fenêtre et s'adapte au redimensionnement. Moins de 600 lignes, sans commentaires. Écris le fichier index.html complet dans le dossier courant (three.min.js y est déjà).
