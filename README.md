@@ -40,6 +40,9 @@ Chaque banc se passe sur la machine où tourne ton modèle, derrière une API co
 | 11 | [Qwen, DeepSeek : une loi veut ton nom avant de télécharger](https://youtu.be/htFRyiosBJU) | [11-loi-trace-act](episodes/11-loi-trace-act/) | le texte du TRACE Act (H.R. 11301) et ce qu'il dit |
 | 12 | [Qwen 4 me code un jeu spatial en 3D, sur ma carte de 12 Go](https://youtu.be/BxTd2ijEvgY) | [12-jeu-spatial](episodes/12-jeu-spatial/) | le jeu Godot, les modèles 3D et toutes les consignes |
 | 13 | [TRACE Act : installe ton IA chez toi avant cette loi (PC et Mac)](https://youtu.be/3upgvuJ27ko) | [13-quelle-ia-pour-ton-pc](episodes/13-quelle-ia-pour-ton-pc/) | le script qui choisit et installe le bon modèle selon ta machine |
+| 14 | [Qwen 4 sur une carte 8 Go : de 12 à 38 tokens/s, mes réglages](https://youtu.be/fhqjDRwgNAI) | [14-qwen4-petite-config](episodes/14-qwen4-petite-config/) | l'installation en un clic et les mesures sur une carte de 8 Go |
+| 15 | [Mistral 5 sur une RTX 3060 à 320 € : 40 tokens/s, mes réglages](https://youtu.be/GGO3o00cTaE) | [15-mistral5-nano](episodes/15-mistral5-nano/) | les scripts Windows et Linux, le moteur NInfer et toutes les mesures |
+| 16 | [Votre site est-il piratable ? J'ai testé le mien avec ARTEX](https://youtu.be/MZUyYYxR4h0) | [16-artex-securite](episodes/16-artex-securite/) | la méthode, les deux missions, les résultats chiffrés et les précautions (sans outil ni détail des failles) |
 
 Hors série, sans dossier : [J'ai cloné mon visage et ma voix avec une IA locale (sans caméra, sur mon PC)](https://youtu.be/YBPsf3WLYgY).
 
