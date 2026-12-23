@@ -43,6 +43,7 @@ Chaque banc se passe sur la machine où tourne ton modèle, derrière une API co
 | 14 | [Qwen 4 sur une carte 8 Go : de 12 à 38 tokens/s, mes réglages](https://youtu.be/fhqjDRwgNAI) | [14-qwen4-petite-config](episodes/14-qwen4-petite-config/) | l'installation en un clic et les mesures sur une carte de 8 Go |
 | 15 | [Mistral 5 sur une RTX 3060 à 320 € : 40 tokens/s, mes réglages](https://youtu.be/GGO3o00cTaE) | [15-mistral5-nano](episodes/15-mistral5-nano/) | les scripts Windows et Linux, le moteur NInfer et toutes les mesures |
 | 16 | [Votre site est-il piratable ? J'ai testé le mien avec ARTEX](https://youtu.be/MZUyYYxR4h0) | [16-artex-securite](episodes/16-artex-securite/) | la méthode, les deux missions, les résultats chiffrés et les précautions (sans outil ni détail des failles) |
+| 17 | [150 tokens/s sur une RTX 3060 ? Ce LLM de 30B défie Qwen4 !](https://youtu.be/0DqxR_xnRvc) | [17-glimmer-3060](episodes/17-glimmer-3060/) | les résultats du duel Muse Glimmer 1.5 contre Qwen 4, les demandes envoyées mot pour mot et les mesures de chaque essai |
 
 Hors série, sans dossier : [J'ai cloné mon visage et ma voix avec une IA locale (sans caméra, sur mon PC)](https://youtu.be/YBPsf3WLYgY).
 
