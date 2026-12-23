@@ -1,0 +1,57 @@
+{
+ "etiquette": "qwen4",
+ "modele": "llamacpp/qwen4-35b-heretic-v3",
+ "test": "d1-bac-elements",
+ "code": 0,
+ "debut": "22/12/2026 20:33:42",
+ "duree_mur_s": 185.0,
+ "etapes": 6,
+ "tokens_sortie": 6990,
+ "tokens_reflexion": 6963,
+ "tokens_generes": 13953,
+ "tokens_entree": 202851,
+ "requetes_moteur": [
+  {
+   "tokens": 615,
+   "s": 8.0,
+   "tok_s": 83.5
+  },
+  {
+   "tokens": 543,
+   "s": 10.0,
+   "tok_s": 76.7
+  },
+  {
+   "tokens": 107,
+   "s": 2.0,
+   "tok_s": 89.9
+  },
+  {
+   "tokens": 12244,
+   "s": 153.0,
+   "tok_s": 80.6
+  },
+  {
+   "tokens": 121,
+   "s": 2.0,
+   "tok_s": 71.8
+  },
+  {
+   "tokens": 402,
+   "s": 5.0,
+   "tok_s": 76.9
+  },
+  {
+   "tokens": 536,
+   "s": 7.0,
+   "tok_s": 78.1
+  }
+ ],
+ "moteur_tokens": 14568,
+ "moteur_tok_s_moyen": 77.9,
+ "debit_global_tok_s": 75.4,
+ "verification": {
+  "demo_html": true,
+  "demo_octets": 15487
+ }
+}

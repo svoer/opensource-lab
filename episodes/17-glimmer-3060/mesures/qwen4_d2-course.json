@@ -1,0 +1,72 @@
+{
+ "etiquette": "qwen4",
+ "modele": "llamacpp/qwen4-35b-heretic-v3",
+ "test": "d2-course",
+ "code": 0,
+ "debut": "22/12/2026 20:36:47",
+ "duree_mur_s": 358.3,
+ "etapes": 9,
+ "tokens_sortie": 17368,
+ "tokens_reflexion": 10841,
+ "tokens_generes": 28209,
+ "tokens_entree": 361886,
+ "requetes_moteur": [
+  {
+   "tokens": 536,
+   "s": 7.0,
+   "tok_s": 78.1
+  },
+  {
+   "tokens": 16384,
+   "s": 210.0,
+   "tok_s": 79.1
+  },
+  {
+   "tokens": 2433,
+   "s": 34.0,
+   "tok_s": 87.3
+  },
+  {
+   "tokens": 1650,
+   "s": 21.0,
+   "tok_s": 80.0
+  },
+  {
+   "tokens": 1286,
+   "s": 16.0,
+   "tok_s": 83.6
+  },
+  {
+   "tokens": 2842,
+   "s": 33.0,
+   "tok_s": 86.5
+  },
+  {
+   "tokens": 1614,
+   "s": 21.0,
+   "tok_s": 86.0
+  },
+  {
+   "tokens": 216,
+   "s": 3.0,
+   "tok_s": 75.4
+  },
+  {
+   "tokens": 861,
+   "s": 9.0,
+   "tok_s": 100.0
+  },
+  {
+   "tokens": 923,
+   "s": 12.0,
+   "tok_s": 76.0
+  }
+ ],
+ "moteur_tokens": 28745,
+ "moteur_tok_s_moyen": 78.5,
+ "debit_global_tok_s": 78.7,
+ "verification": {
+  "demo_html": true,
+  "demo_octets": 23398
+ }
+}

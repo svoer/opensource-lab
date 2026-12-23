@@ -1,0 +1,91 @@
+{
+ "etiquette": "qwen4",
+ "modele": "llamacpp/qwen4-35b-heretic-v3",
+ "test": "04-agent",
+ "code": 0,
+ "debut": "22/12/2026 20:32:50",
+ "duree_mur_s": 52.2,
+ "etapes": 12,
+ "tokens_sortie": 2147,
+ "tokens_reflexion": 1512,
+ "tokens_generes": 3659,
+ "tokens_entree": 394565,
+ "requetes_moteur": [
+  {
+   "tokens": 2361,
+   "s": 30.0,
+   "tok_s": 86.7
+  },
+  {
+   "tokens": 202,
+   "s": 5.0,
+   "tok_s": 81.5
+  },
+  {
+   "tokens": 232,
+   "s": 2.0,
+   "tok_s": 148.4
+  },
+  {
+   "tokens": 389,
+   "s": 5.0,
+   "tok_s": 95.4
+  },
+  {
+   "tokens": 373,
+   "s": 9.0,
+   "tok_s": 79.4
+  },
+  {
+   "tokens": 479,
+   "s": 6.0,
+   "tok_s": 86.8
+  },
+  {
+   "tokens": 223,
+   "s": 2.0,
+   "tok_s": 104.4
+  },
+  {
+   "tokens": 82,
+   "s": 1.0,
+   "tok_s": 92.2
+  },
+  {
+   "tokens": 270,
+   "s": 3.0,
+   "tok_s": 90.0
+  },
+  {
+   "tokens": 62,
+   "s": 1.0,
+   "tok_s": 103.2
+  },
+  {
+   "tokens": 527,
+   "s": 7.0,
+   "tok_s": 81.3
+  },
+  {
+   "tokens": 205,
+   "s": 2.0,
+   "tok_s": 111.0
+  },
+  {
+   "tokens": 615,
+   "s": 8.0,
+   "tok_s": 83.5
+  }
+ ],
+ "moteur_tokens": 6020,
+ "moteur_tok_s_moyen": 74.3,
+ "debit_global_tok_s": 70.1,
+ "verification": {
+  "tests": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+  "tests_code": 0,
+  "diff": "",
+  "nouveaux": "?? boutique/__pycache__/\n?? err.txt\n?? journal.txt\n?? out.jsonl\n?? tests/__pycache__/\n",
+  "sonde": "3 [6] 2",
+  "bug_corrige": true
+ }
+}

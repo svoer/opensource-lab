@@ -1,0 +1,124 @@
+{
+ "etiquette": "glimmer",
+ "modele": "betelgeuse/muse-glimmer-1.5-30b",
+ "test": "d5-ville-neon",
+ "code": 0,
+ "debut": "22/12/2026 22:31:33",
+ "duree_mur_s": 918.8,
+ "etapes": 11,
+ "tokens_sortie": 27940,
+ "tokens_reflexion": 0,
+ "tokens_generes": 27940,
+ "tokens_entree": 490820,
+ "requetes_moteur": [
+  {
+   "tokens": 541,
+   "s": 6.77017,
+   "tok_s": 79.76
+  },
+  {
+   "tokens": 135,
+   "s": 1.57901,
+   "tok_s": 84.86
+  },
+  {
+   "tokens": 16384,
+   "s": 555.75175,
+   "tok_s": 29.48
+  },
+  {
+   "tokens": 8200,
+   "s": 161.58137,
+   "tok_s": 50.74
+  },
+  {
+   "tokens": 165,
+   "s": 8.75091,
+   "tok_s": 18.74
+  },
+  {
+   "tokens": 1105,
+   "s": 47.082589999999996,
+   "tok_s": 23.45
+  },
+  {
+   "tokens": 445,
+   "s": 12.910260000000001,
+   "tok_s": 34.39
+  },
+  {
+   "tokens": 138,
+   "s": 4.75563,
+   "tok_s": 28.81
+  },
+  {
+   "tokens": 74,
+   "s": 1.42419,
+   "tok_s": 51.26
+  },
+  {
+   "tokens": 290,
+   "s": 14.84141,
+   "tok_s": 19.47
+  },
+  {
+   "tokens": 463,
+   "s": 25.82647,
+   "tok_s": 17.89
+  }
+ ],
+ "moteur_tokens": 27940,
+ "moteur_tok_s_moyen": 33.2,
+ "lectures_moteur": [
+  {
+   "tokens": 25227,
+   "s": 31.42505
+  },
+  {
+   "tokens": 52,
+   "s": 0.20613
+  },
+  {
+   "tokens": 964,
+   "s": 1.37861
+  },
+  {
+   "tokens": 6874,
+   "s": 8.78055
+  },
+  {
+   "tokens": 8240,
+   "s": 10.51807
+  },
+  {
+   "tokens": 8982,
+   "s": 11.3734
+  },
+  {
+   "tokens": 529,
+   "s": 0.9516699999999999
+  },
+  {
+   "tokens": 1014,
+   "s": 1.39195
+  },
+  {
+   "tokens": 3028,
+   "s": 3.94306
+  },
+  {
+   "tokens": 2392,
+   "s": 3.1886799999999997
+  },
+  {
+   "tokens": 2212,
+   "s": 3.00047
+  }
+ ],
+ "lecture_tok_s": 781.5,
+ "debit_global_tok_s": 30.4,
+ "verification": {
+  "demo_html": true,
+  "demo_octets": 23871
+ }
+}

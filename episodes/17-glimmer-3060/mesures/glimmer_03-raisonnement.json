@@ -1,0 +1,40 @@
+{
+ "etiquette": "glimmer",
+ "modele": "betelgeuse/muse-glimmer-1.5-30b",
+ "test": "03-raisonnement",
+ "code": 0,
+ "debut": "22/12/2026 21:15:56",
+ "duree_mur_s": 99.6,
+ "etapes": 2,
+ "tokens_sortie": 1908,
+ "tokens_reflexion": 0,
+ "tokens_generes": 1908,
+ "tokens_entree": 51230,
+ "requetes_moteur": [
+  {
+   "tokens": 1488,
+   "s": 57.09531,
+   "tok_s": 26.04
+  },
+  {
+   "tokens": 420,
+   "s": 8.780059999999999,
+   "tok_s": 47.72
+  }
+ ],
+ "moteur_tokens": 1908,
+ "moteur_tok_s_moyen": 29.0,
+ "lectures_moteur": [
+  {
+   "tokens": 24833,
+   "s": 30.819650000000003
+  },
+  {
+   "tokens": 1564,
+   "s": 2.25938
+  }
+ ],
+ "lecture_tok_s": 798.0,
+ "debit_global_tok_s": 19.2,
+ "verification": {}
+}

@@ -1,0 +1,138 @@
+{
+ "etiquette": "glimmer",
+ "modele": "betelgeuse/muse-glimmer-1.5-30b",
+ "test": "04-agent",
+ "code": 0,
+ "debut": "22/12/2026 21:17:36",
+ "duree_mur_s": 165.4,
+ "etapes": 12,
+ "tokens_sortie": 4306,
+ "tokens_reflexion": 0,
+ "tokens_generes": 4306,
+ "tokens_entree": 351353,
+ "requetes_moteur": [
+  {
+   "tokens": 154,
+   "s": 3.24459,
+   "tok_s": 47.16
+  },
+  {
+   "tokens": 225,
+   "s": 2.1756100000000003,
+   "tok_s": 102.96
+  },
+  {
+   "tokens": 446,
+   "s": 4.213,
+   "tok_s": 105.63
+  },
+  {
+   "tokens": 86,
+   "s": 1.70848,
+   "tok_s": 49.75
+  },
+  {
+   "tokens": 62,
+   "s": 0.86153,
+   "tok_s": 70.8
+  },
+  {
+   "tokens": 1192,
+   "s": 36.71173,
+   "tok_s": 32.44
+  },
+  {
+   "tokens": 768,
+   "s": 29.34103,
+   "tok_s": 26.14
+  },
+  {
+   "tokens": 62,
+   "s": 0.86178,
+   "tok_s": 70.78
+  },
+  {
+   "tokens": 168,
+   "s": 2.5670900000000003,
+   "tok_s": 65.05
+  },
+  {
+   "tokens": 68,
+   "s": 0.9981,
+   "tok_s": 67.13
+  },
+  {
+   "tokens": 201,
+   "s": 3.41523,
+   "tok_s": 58.56
+  },
+  {
+   "tokens": 874,
+   "s": 37.92944,
+   "tok_s": 23.02
+  }
+ ],
+ "moteur_tokens": 4306,
+ "moteur_tok_s_moyen": 34.7,
+ "lectures_moteur": [
+  {
+   "tokens": 24806,
+   "s": 30.82305
+  },
+  {
+   "tokens": 60,
+   "s": 0.20837
+  },
+  {
+   "tokens": 1318,
+   "s": 1.83771
+  },
+  {
+   "tokens": 1416,
+   "s": 1.94335
+  },
+  {
+   "tokens": 123,
+   "s": 0.38677999999999996
+  },
+  {
+   "tokens": 163,
+   "s": 0.42106
+  },
+  {
+   "tokens": 1592,
+   "s": 2.27034
+  },
+  {
+   "tokens": 28,
+   "s": 0.17553
+  },
+  {
+   "tokens": 230,
+   "s": 0.47914
+  },
+  {
+   "tokens": 27,
+   "s": 0.17555
+  },
+  {
+   "tokens": 468,
+   "s": 0.72951
+  },
+  {
+   "tokens": 22,
+   "s": 0.17387
+  }
+ ],
+ "lecture_tok_s": 763.5,
+ "debit_global_tok_s": 26.0,
+ "verification": {
+  "tests": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+  "tests_code": 0,
+  "commits": "dca56da depart\n",
+  "diff": " boutique/pagination.py   | 2 +-\n tests/test_pagination.py | 4 ++++\n 2 files changed, 5 insertions(+), 1 deletion(-)\n",
+  "nouveaux": " M boutique/pagination.py\n M tests/test_pagination.py\n?? boutique/__pycache__/\n?? err.txt\n?? journal.txt\n?? out.jsonl\n?? tests/__pycache__/\n",
+  "sonde": "3 [6] 2",
+  "bug_corrige": true
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "etiquette": "glimmer",
+ "modele": "betelgeuse/muse-glimmer-1.5-30b",
+ "test": "02-code",
+ "code": 0,
+ "debut": "22/12/2026 21:11:23",
+ "duree_mur_s": 272.9,
+ "etapes": 8,
+ "tokens_sortie": 7802,
+ "tokens_reflexion": 0,
+ "tokens_generes": 7802,
+ "tokens_entree": 231556,
+ "requetes_moteur": [
+  {
+   "tokens": 210,
+   "s": 3.6945,
+   "tok_s": 56.57
+  },
+  {
+   "tokens": 1495,
+   "s": 75.40738,
+   "tok_s": 19.81
+  },
+  {
+   "tokens": 2466,
+   "s": 57.73339,
+   "tok_s": 42.7
+  },
+  {
+   "tokens": 388,
+   "s": 10.65152,
+   "tok_s": 36.33
+  },
+  {
+   "tokens": 2074,
+   "s": 43.256209999999996,
+   "tok_s": 47.92
+  },
+  {
+   "tokens": 83,
+   "s": 1.14277,
+   "tok_s": 71.76
+  },
+  {
+   "tokens": 174,
+   "s": 5.32707,
+   "tok_s": 32.48
+  },
+  {
+   "tokens": 912,
+   "s": 38.88429,
+   "tok_s": 23.43
+  }
+ ],
+ "moteur_tokens": 7802,
+ "moteur_tok_s_moyen": 33.0,
+ "lectures_moteur": [
+  {
+   "tokens": 24798,
+   "s": 30.85082
+  },
+  {
+   "tokens": 49,
+   "s": 0.21524000000000001
+  },
+  {
+   "tokens": 1627,
+   "s": 2.31289
+  },
+  {
+   "tokens": 27,
+   "s": 0.17764
+  },
+  {
+   "tokens": 416,
+   "s": 0.67437
+  },
+  {
+   "tokens": 28,
+   "s": 0.17583000000000001
+  },
+  {
+   "tokens": 368,
+   "s": 0.6103200000000001
+  },
+  {
+   "tokens": 86,
+   "s": 0.35348
+  }
+ ],
+ "lecture_tok_s": 774.6,
+ "debit_global_tok_s": 28.6,
+ "verification": {
+  "pytest": "..........                                                               [100%]\n10 passed in 0.02s\n",
+  "pytest_code": 0,
+  "fichiers": [
+   "lru_cache.py",
+   "test_lru_cache.py"
+  ]
+ }
+}

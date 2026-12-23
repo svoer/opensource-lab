@@ -1,0 +1,67 @@
+{
+ "etiquette": "qwen4",
+ "modele": "llamacpp/qwen4-35b-heretic-v3",
+ "test": "d3-vol-spatial",
+ "code": 0,
+ "debut": "22/12/2026 20:42:45",
+ "duree_mur_s": 188.4,
+ "etapes": 8,
+ "tokens_sortie": 9858,
+ "tokens_reflexion": 4085,
+ "tokens_generes": 13943,
+ "tokens_entree": 300114,
+ "requetes_moteur": [
+  {
+   "tokens": 923,
+   "s": 12.0,
+   "tok_s": 76.0
+  },
+  {
+   "tokens": 3625,
+   "s": 49.0,
+   "tok_s": 77.6
+  },
+  {
+   "tokens": 76,
+   "s": 5.0,
+   "tok_s": 81.4
+  },
+  {
+   "tokens": 8470,
+   "s": 105.0,
+   "tok_s": 81.3
+  },
+  {
+   "tokens": 180,
+   "s": 2.0,
+   "tok_s": 76.8
+  },
+  {
+   "tokens": 752,
+   "s": 10.0,
+   "tok_s": 76.9
+  },
+  {
+   "tokens": 124,
+   "s": 2.0,
+   "tok_s": 97.1
+  },
+  {
+   "tokens": 137,
+   "s": 1.0,
+   "tok_s": 158.1
+  },
+  {
+   "tokens": 579,
+   "s": 8.0,
+   "tok_s": 78.3
+  }
+ ],
+ "moteur_tokens": 14866,
+ "moteur_tok_s_moyen": 76.6,
+ "debit_global_tok_s": 74.0,
+ "verification": {
+  "demo_html": true,
+  "demo_octets": 23834
+ }
+}

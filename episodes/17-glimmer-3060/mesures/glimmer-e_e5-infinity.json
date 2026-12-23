@@ -1,0 +1,124 @@
+{
+ "etiquette": "glimmer-e",
+ "modele": "betelgeuse/muse-glimmer-1.5-30b",
+ "test": "e5-infinity",
+ "code": 1,
+ "debut": "23/12/2026 03:08:06",
+ "duree_mur_s": 1342.8,
+ "etapes": 3,
+ "tokens_sortie": 543,
+ "tokens_reflexion": 0,
+ "tokens_generes": 543,
+ "tokens_entree": 77289,
+ "requetes_moteur": [
+  {
+   "tokens": 889,
+   "s": 19.978720000000003,
+   "tok_s": 44.45
+  },
+  {
+   "tokens": 193,
+   "s": 5.235060000000001,
+   "tok_s": 36.68
+  },
+  {
+   "tokens": 157,
+   "s": 4.60088,
+   "tok_s": 33.91
+  },
+  {
+   "tokens": 856,
+   "s": 12.484860000000001,
+   "tok_s": 68.48
+  },
+  {
+   "tokens": 163,
+   "s": 4.66154,
+   "tok_s": 34.75
+  },
+  {
+   "tokens": 241,
+   "s": 4.90513,
+   "tok_s": 48.93
+  },
+  {
+   "tokens": 100,
+   "s": 2.12033,
+   "tok_s": 46.69
+  },
+  {
+   "tokens": 449,
+   "s": 9.95022,
+   "tok_s": 45.02
+  },
+  {
+   "tokens": 145,
+   "s": 2.71185,
+   "tok_s": 53.1
+  },
+  {
+   "tokens": 142,
+   "s": 4.08367,
+   "tok_s": 34.53
+  },
+  {
+   "tokens": 307,
+   "s": 16.12244,
+   "tok_s": 18.98
+  }
+ ],
+ "moteur_tokens": 3642,
+ "moteur_tok_s_moyen": 41.9,
+ "lectures_moteur": [
+  {
+   "tokens": 40975,
+   "s": 50.73171
+  },
+  {
+   "tokens": 182927,
+   "s": 224.93923999999998
+  },
+  {
+   "tokens": 25147,
+   "s": 31.109330000000003
+  },
+  {
+   "tokens": 41891,
+   "s": 51.54109
+  },
+  {
+   "tokens": 184511,
+   "s": 227.33073000000002
+  },
+  {
+   "tokens": 25355,
+   "s": 31.32741
+  },
+  {
+   "tokens": 42816,
+   "s": 53.11565
+  },
+  {
+   "tokens": 185604,
+   "s": 230.14872
+  },
+  {
+   "tokens": 26787,
+   "s": 33.13514
+  },
+  {
+   "tokens": 44283,
+   "s": 54.56861
+  },
+  {
+   "tokens": 187096,
+   "s": 232.86703
+  }
+ ],
+ "lecture_tok_s": 808.8,
+ "debit_global_tok_s": 0.4,
+ "verification": {
+  "index_html": false,
+  "index_octets": 0
+ }
+}

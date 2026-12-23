@@ -1,0 +1,92 @@
+{
+ "etiquette": "qwen4-e",
+ "modele": "llamacpp/qwen4-35b-heretic-v3",
+ "test": "e4-aurora",
+ "code": 0,
+ "debut": "23/12/2026 05:30:49",
+ "duree_mur_s": 342.2,
+ "etapes": 11,
+ "tokens_sortie": 9893,
+ "tokens_reflexion": 8490,
+ "tokens_generes": 18383,
+ "tokens_entree": 450409,
+ "requetes_moteur": [
+  {
+   "tokens": 723,
+   "s": 11.0,
+   "tok_s": 72.3
+  },
+  {
+   "tokens": 983,
+   "s": 13.0,
+   "tok_s": 91.5
+  },
+  {
+   "tokens": 12964,
+   "s": 175.0,
+   "tok_s": 79.3
+  },
+  {
+   "tokens": 1569,
+   "s": 24.0,
+   "tok_s": 104.8
+  },
+  {
+   "tokens": 261,
+   "s": 4.0,
+   "tok_s": 80.7
+  },
+  {
+   "tokens": 424,
+   "s": 5.0,
+   "tok_s": 84.2
+  },
+  {
+   "tokens": 76,
+   "s": 2.0,
+   "tok_s": 77.5
+  },
+  {
+   "tokens": 2319,
+   "s": 28.0,
+   "tok_s": 85.8
+  },
+  {
+   "tokens": 211,
+   "s": 2.0,
+   "tok_s": 99.9
+  },
+  {
+   "tokens": 73,
+   "s": 1.0,
+   "tok_s": 79.9
+  },
+  {
+   "tokens": 1164,
+   "s": 14.0,
+   "tok_s": 86.6
+  },
+  {
+   "tokens": 198,
+   "s": 2.0,
+   "tok_s": 100.3
+  },
+  {
+   "tokens": 45,
+   "s": 1.0,
+   "tok_s": 82.1
+  },
+  {
+   "tokens": 648,
+   "s": 10.0,
+   "tok_s": 75.9
+  }
+ ],
+ "moteur_tokens": 21658,
+ "moteur_tok_s_moyen": 74.2,
+ "debit_global_tok_s": 53.7,
+ "verification": {
+  "index_html": true,
+  "index_octets": 20623
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "etiquette": "qwen4-e",
+ "modele": "llamacpp/qwen4-35b-heretic-v3",
+ "test": "e1-singularity",
+ "code": 0,
+ "debut": "23/12/2026 03:30:51",
+ "duree_mur_s": 1004.3,
+ "etapes": 26,
+ "tokens_sortie": 12091,
+ "tokens_reflexion": 13898,
+ "tokens_generes": 25989,
+ "tokens_entree": 1268522,
+ "requetes_moteur": [
+  {
+   "tokens": 8525,
+   "s": 158.0,
+   "tok_s": 71.0
+  },
+  {
+   "tokens": 117,
+   "s": 4.0,
+   "tok_s": 34.5
+  },
+  {
+   "tokens": 95,
+   "s": 3.0,
+   "tok_s": 48.4
+  },
+  {
+   "tokens": 6775,
+   "s": 148.0,
+   "tok_s": 46.4
+  },
+  {
+   "tokens": 237,
+   "s": 4.0,
+   "tok_s": 69.7
+  },
+  {
+   "tokens": 402,
+   "s": 6.0,
+   "tok_s": 74.7
+  },
+  {
+   "tokens": 503,
+   "s": 8.0,
+   "tok_s": 82.1
+  },
+  {
+   "tokens": 395,
+   "s": 5.0,
+   "tok_s": 83.2
+  },
+  {
+   "tokens": 263,
+   "s": 3.0,
+   "tok_s": 101.5
+  },
+  {
+   "tokens": 835,
+   "s": 22.0,
+   "tok_s": 44.0
+  },
+  {
+   "tokens": 631,
+   "s": 16.0,
+   "tok_s": 46.3
+  },
+  {
+   "tokens": 591,
+   "s": 21.0,
+   "tok_s": 42.7
+  },
+  {
+   "tokens": 612,
+   "s": 17.0,
+   "tok_s": 39.4
+  },
+  {
+   "tokens": 594,
+   "s": 21.0,
+   "tok_s": 42.5
+  },
+  {
+   "tokens": 567,
+   "s": 15.0,
+   "tok_s": 61.0
+  },
+  {
+   "tokens": 462,
+   "s": 30.0,
+   "tok_s": 85.7
+  },
+  {
+   "tokens": 256,
+   "s": 58.0,
+   "tok_s": 84.8
+  },
+  {
+   "tokens": 15,
+   "s": 0.23413,
+   "tok_s": 59.8
+  },
+  {
+   "tokens": 72,
+   "s": 2.0,
+   "tok_s": 72.2
+  },
+  {
+   "tokens": 1673,
+   "s": 18.0,
+   "tok_s": 98.9
+  },
+  {
+   "tokens": 204,
+   "s": 2.0,
+   "tok_s": 103.0
+  },
+  {
+   "tokens": 50,
+   "s": 1.0,
+   "tok_s": 81.4
+  },
+  {
+   "tokens": 2920,
+   "s": 36.0,
+   "tok_s": 81.9
+  },
+  {
+   "tokens": 407,
+   "s": 5.0,
+   "tok_s": 91.4
+  },
+  {
+   "tokens": 71,
+   "s": 1.0,
+   "tok_s": 77.6
+  },
+  {
+   "tokens": 502,
+   "s": 7.0,
+   "tok_s": 80.1
+  },
+  {
+   "tokens": 245,
+   "s": 3.0,
+   "tok_s": 100.2
+  },
+  {
+   "tokens": 67,
+   "s": 1.0,
+   "tok_s": 77.1
+  },
+  {
+   "tokens": 243,
+   "s": 4.0,
+   "tok_s": 78.3
+  },
+  {
+   "tokens": 439,
+   "s": 6.0,
+   "tok_s": 78.5
+  },
+  {
+   "tokens": 392,
+   "s": 3.0,
+   "tok_s": 137.7
+  },
+  {
+   "tokens": 147,
+   "s": 2.0,
+   "tok_s": 131.7
+  },
+  {
+   "tokens": 1336,
+   "s": 15.0,
+   "tok_s": 103.0
+  },
+  {
+   "tokens": 159,
+   "s": 2.0,
+   "tok_s": 117.0
+  },
+  {
+   "tokens": 1012,
+   "s": 20.0,
+   "tok_s": 99.2
+  },
+  {
+   "tokens": 624,
+   "s": 9.0,
+   "tok_s": 75.8
+  }
+ ],
+ "moteur_tokens": 32438,
+ "moteur_tok_s_moyen": 48.0,
+ "lectures_moteur": [
+  {
+   "tokens": 565,
+   "s": 0.76628
+  }
+ ],
+ "lecture_tok_s": 737.3,
+ "debit_global_tok_s": 25.9,
+ "verification": {
+  "index_html": true,
+  "index_octets": 16329
+ }
+}

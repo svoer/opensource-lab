@@ -1,0 +1,152 @@
+{
+ "etiquette": "qwen4-e",
+ "modele": "llamacpp/qwen4-35b-heretic-v3",
+ "test": "e5-infinity",
+ "code": 0,
+ "debut": "23/12/2026 05:36:32",
+ "duree_mur_s": 513.8,
+ "etapes": 21,
+ "tokens_sortie": 12324,
+ "tokens_reflexion": 14195,
+ "tokens_generes": 26519,
+ "tokens_entree": 1032308,
+ "requetes_moteur": [
+  {
+   "tokens": 648,
+   "s": 10.0,
+   "tok_s": 75.9
+  },
+  {
+   "tokens": 1647,
+   "s": 33.0,
+   "tok_s": 77.8
+  },
+  {
+   "tokens": 152,
+   "s": 3.0,
+   "tok_s": 80.3
+  },
+  {
+   "tokens": 14517,
+   "s": 186.0,
+   "tok_s": 78.9
+  },
+  {
+   "tokens": 170,
+   "s": 10.0,
+   "tok_s": 77.4
+  },
+  {
+   "tokens": 275,
+   "s": 4.0,
+   "tok_s": 80.2
+  },
+  {
+   "tokens": 856,
+   "s": 12.0,
+   "tok_s": 78.5
+  },
+  {
+   "tokens": 193,
+   "s": 2.0,
+   "tok_s": 84.8
+  },
+  {
+   "tokens": 419,
+   "s": 6.0,
+   "tok_s": 78.5
+  },
+  {
+   "tokens": 134,
+   "s": 2.0,
+   "tok_s": 96.6
+  },
+  {
+   "tokens": 408,
+   "s": 6.0,
+   "tok_s": 79.4
+  },
+  {
+   "tokens": 211,
+   "s": 2.0,
+   "tok_s": 90.9
+  },
+  {
+   "tokens": 80,
+   "s": 1.0,
+   "tok_s": 74.6
+  },
+  {
+   "tokens": 2742,
+   "s": 29.0,
+   "tok_s": 96.9
+  },
+  {
+   "tokens": 292,
+   "s": 3.0,
+   "tok_s": 111.5
+  },
+  {
+   "tokens": 108,
+   "s": 2.0,
+   "tok_s": 86.2
+  },
+  {
+   "tokens": 2249,
+   "s": 29.0,
+   "tok_s": 82.9
+  },
+  {
+   "tokens": 300,
+   "s": 4.0,
+   "tok_s": 85.4
+  },
+  {
+   "tokens": 146,
+   "s": 2.0,
+   "tok_s": 83.3
+  },
+  {
+   "tokens": 830,
+   "s": 12.0,
+   "tok_s": 85.5
+  },
+  {
+   "tokens": 262,
+   "s": 5.0,
+   "tok_s": 74.7
+  },
+  {
+   "tokens": 911,
+   "s": 13.0,
+   "tok_s": 81.3
+  },
+  {
+   "tokens": 1679,
+   "s": 23.0,
+   "tok_s": 100.5
+  },
+  {
+   "tokens": 739,
+   "s": 11.0,
+   "tok_s": 74.7
+  },
+  {
+   "tokens": 450,
+   "s": 7.0,
+   "tok_s": 84.4
+  },
+  {
+   "tokens": 619,
+   "s": 9.0,
+   "tok_s": 74.4
+  }
+ ],
+ "moteur_tokens": 31037,
+ "moteur_tok_s_moyen": 72.9,
+ "debit_global_tok_s": 51.6,
+ "verification": {
+  "index_html": true,
+  "index_octets": 17102
+ }
+}
