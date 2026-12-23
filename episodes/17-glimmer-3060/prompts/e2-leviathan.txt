@@ -1,0 +1,25 @@
+Create a breathtaking real-time ocean storm simulation
+using Three.js, WebGL 2 and custom GLSL shaders.
+
+The scene must feature:
+- A vast ocean with massive animated Gerstner waves.
+- Realistic water reflections and Fresnel shading.
+- Procedural sea foam appearing on wave crests.
+- Ocean spray and rain particles.
+- Dark moving storm clouds.
+- Dramatic lightning illuminating the entire environment.
+- A distant lighthouse standing on a rocky island.
+- Cinematic atmospheric fog and dynamic lighting.
+- A camera flying just above the ocean surface,
+  occasionally rising above the waves.
+
+Create an intense, beautiful and immersive atmosphere
+with convincing water motion and realistic scale.
+
+Everything must be procedurally generated.
+Do not use external images, textures or 3D models.
+Implement mouse orbit and zoom controls.
+Start the cinematic animation immediately on launch.
+Deliver a complete, runnable index.html file.
+Target 60 FPS at 1920x1080.
+Verify that the application runs without errors.

@@ -1,0 +1,5 @@
+Crée une scène Three.js bluffante en un seul fichier HTML (CDN unpkg three@0.160.0, module) : une rue de ville néon sous la pluie, vue caméra au ras du sol entre deux immeubles.
+
+Immeubles : 40 bâtiments procéduraux de hauteurs variées (boîtes avec fenêtres éclairées aléatoirement, certaines fenêtres clignotent). Enseignes néon : panneaux émissifs colorés (rose, cyan, violet) avec texte procédural « TOKYO », « NOODLE », « HOTEL » dessinés en canvas émissif. Pluie : 5000 gouttes (points animés qui tombent, remises en haut). Sol mouillé : reflets bidon avec un plan miroir légèrement déformé (ou reflector si dispo), flaques qui scintillent.
+
+Brouillard dense violet-bleu, bloom fort sur les néons (UnrealBloomPass), caméra qui avance lentement en boucle, léger shake. Deux voitures qui passent au loin (boîtes avec phares émissifs). Son WebAudio : pluie (bruit blanc filtré), nappe lointaine, de temps en temps un ton de néon qui grésille. Doit tourner à 60 i/s sur RTX 3060 : 40 bâtiments max, 5000 gouttes en Points, pas de post-traitements lourds sauf bloom. Un seul fichier, tout procédural.

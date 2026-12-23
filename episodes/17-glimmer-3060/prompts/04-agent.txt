@@ -1,0 +1,1 @@
+Analyse ce dépôt sans modifier les fichiers dans un premier temps. Identifie un bug reproductible, écris un test qui échoue, corrige le bug avec le minimum de modifications, exécute les tests et présente un résumé factuel des résultats. Ne modifie pas les fonctionnalités sans rapport avec le bug.

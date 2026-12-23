@@ -1,0 +1,23 @@
+Create a spectacular cinematic 3D black hole simulation
+using Three.js, WebGL 2 and custom GLSL shaders.
+
+The scene must feature:
+- A massive black hole with a turbulent glowing accretion disk.
+- Gravitational lensing visibly bending the background stars.
+- Doppler-inspired brightness and color shifts.
+- Animated plasma filaments and cosmic dust.
+- A deep procedural starfield with distant galaxies.
+- Cinematic bloom, HDR-style lighting and tone mapping.
+- An automatic camera orbit revealing the black hole
+  from multiple spectacular angles.
+
+The visual quality should resemble a high-budget
+science-fiction movie rather than a technical prototype.
+
+Everything must be procedurally generated.
+Do not use external images, textures or 3D models.
+Implement mouse orbit and zoom controls.
+Start the cinematic animation immediately on launch.
+Deliver a complete, runnable index.html file.
+Target 60 FPS at 1920x1080.
+Verify that the application runs without errors.

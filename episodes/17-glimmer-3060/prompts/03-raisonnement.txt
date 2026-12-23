@@ -1,0 +1,1 @@
+Un serveur dispose de 12 Gio de VRAM. Les poids du modèle occupent 9,8 Gio, le modèle spéculatif 0,7 Gio et le runtime 0,4 Gio. Le cache KV consomme 32 Kio par token. Calcule le contexte maximal théorique sans déport en RAM, puis avec une marge de sécurité supplémentaire de 256 Mio. Explique tes calculs.

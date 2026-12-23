@@ -1,0 +1,1 @@
+Développe un cache LRU en Python, thread-safe, avec expiration TTL configurable, statistiques de hits et misses, et capacité maximale configurable. Utilise uniquement la bibliothèque standard. Fournis une implémentation complète et 10 tests unitaires couvrant les cas limites.

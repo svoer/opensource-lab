@@ -1,0 +1,5 @@
+Crée un FPS rétro en vue subjective style Wolfenstein 3D en un seul fichier HTML sur canvas, moteur raycasting pur (pas de Three.js). Mur de briques texturé procéduralement (motif brique dessiné en canvas), sol et plafond dégradés, éclairage qui décroît avec la distance.
+
+Niveau : labyrinthe 16x16 généré, murs, couloirs, une salle avec des ennemis. Ennemis : 6 sprites dessinés en procédural (silhouette rouge avec yeux), ils déambulent et foncent sur le joueur quand il le voit, infligent des dégâts de près. Le joueur a un fusil à pompe (tir : clic, recul visuel de l'arme dessinée en bas de l'écran, munitions limitées 24, rechange dans le niveau). Mini-carte en haut à droite.
+
+HUD : santé (commence à 100), munitions, ennemis restants. Quand tous les ennemis sont morts : écran « NIVEAU TERMINÉ » avec temps. Si santé à 0 : écran « TU ES MORT », bouton rejouer. Son WebAudio : pas dans le labyrinthe, tir « boum » grave, grognement d'ennemi. Souris pour regarder (pointer lock), ZQSD ou WASD pour marcher. Un seul fichier, tout procédural.

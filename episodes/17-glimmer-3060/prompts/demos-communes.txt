@@ -1,0 +1,5 @@
+Un seul fichier demo.html, tout dedans (HTML + CSS + JS).
+Three.js autorisé uniquement via CDN https://unpkg.com/three@0.160.0/build/three.module.js en module.
+Aucune image externe : toutes les textures et sons générés en procédural (canvas, WebAudio).
+Clavier + souris, boucle requestAnimationFrame, 60 i/s visés sur RTX 3060.
+Le code doit tourner du premier coup : pas de TODO, pas de fonction vide.

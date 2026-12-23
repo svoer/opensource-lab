@@ -1,0 +1,5 @@
+Crée un jeu de vol spatial en un seul fichier HTML avec Three.js (CDN unpkg three@0.160.0, module). Le joueur pilote un vaisseau procédural (cône + ailes + tuyères qui poussent, flammes animées) dans une ceinture d'astéroïdes : 300 roches irrégulières (icosaèdres déformés aléatoirement, rotation lente) qui défilent vers le joueur.
+
+Contrôles : souris pour orienter le vaisseau (le vaisseau suit le curseur avec inertie), clic gauche pour tirer des lasers (traits lumineux verts), la ceinture défile en accélérant avec la vitesse. Explosions d'astéroïdes : particules qui explosent et retombent. Score en haut, vies en bas (3 cœurs dessinés en canvas 2D superposé).
+
+Événement spécial : après 30 secondes, « SAUT HYPERESPACE » : le ciel devient un tunnel de étoiles filantes qui filent vers le joueur (lines animées), la vitesse double pendant 5 secondes, puis retour à la ceinture avec une nouvelle vague d'astéroïdes plus rapide. Bloom léger sur les lasers et les flammes (UnrealBloomPass si dispo sur le CDN, sinon glow fake avec des sprites additifs). Son WebAudio : nappe spatiale grave + laser « pew ». Un seul fichier, tout procédural.

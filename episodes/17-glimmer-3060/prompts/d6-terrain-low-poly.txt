@@ -1,0 +1,5 @@
+Crée une scène Three.js en un seul fichier HTML (CDN unpkg three@0.160.0, module) : vol au-dessus d'un terrain low poly infini qui se génère sous la caméra.
+
+Terrain : grille de triangles dont la hauteur vient d'un bruit value 2D implémenté à la main (pas de lib de bruit), couleurs par altitude (eau bleu, plage sable, herbe verte, roche grise, neige blanche), bords facettés flat shading. Le terrain défile vers la caméra et se régénère en continu (buffer de colonnes qui se recyclent).
+
+Au-dessus : nuages bas (sprites procedural additifs), oiseaux (V de triangles animés), soleil couchant (grand disque orange émissif + ciel dégradé orange/violet), directionnelle qui tourne lentement pour un cycle jour/crépuscule en 60 secondes. Léger bloom sur le soleil. Caméra qui plane doucement, souris pour orienter la vue. Son WebAudio : vent (bruit filtré lentement modulé), chant d'oiseau procédural occasionnel. Un seul fichier, tout procédural, 60 i/s visés.

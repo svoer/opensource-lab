@@ -1,0 +1,27 @@
+Create an extraordinarily beautiful cinematic alien forest
+using Three.js, WebGL 2 and custom GLSL shaders.
+
+The scene must feature:
+- Giant procedurally generated trees with detailed branches.
+- Thousands of glowing bioluminescent plants.
+- Giant luminous mushrooms with translucent surfaces.
+- A flowing river reflecting the surrounding environment.
+- A spectacular waterfall in the distance.
+- Floating fireflies and glowing airborne spores.
+- Animated vegetation reacting to the wind.
+- Volumetric-style fog and light shafts.
+- Slowly shifting blue, turquoise and purple lighting.
+- An automatic cinematic camera travelling through the forest,
+  crossing the river and approaching the waterfall.
+
+The environment must feel alive, mysterious and magical.
+Avoid simplistic geometry and repetitive visual patterns.
+Use GPU instancing for dense vegetation and particles.
+
+Everything must be procedurally generated.
+Do not use external images, textures or 3D models.
+Implement mouse orbit and zoom controls.
+Start the cinematic animation immediately on launch.
+Deliver a complete, runnable index.html file.
+Target 60 FPS at 1920x1080.
+Verify that the application runs without errors.

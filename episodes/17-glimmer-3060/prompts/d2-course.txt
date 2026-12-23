@@ -1,0 +1,5 @@
+Crée un jeu de course pseudo-3D style Out Run en un seul fichier HTML sur canvas. Route à la perspective classique : segments de route projetés en 3D, virages, montées et descentes, herbe sur les côtés, ciel dégradé avec soleil et montagnes au loin.
+
+Voiture du joueur en bas de l'écran (dessinée en procédural, pas d'image), accélération avec flèche haut, frein flèche bas, gauche/droite pour tourner. Trois voitures adverses qui roulent à des vitesses différentes et qu'on double. Compteur de vitesse en km/h, chronomètre, tours (3 tours), position (1er/2e/3e/4e). Effet de vitesse : les segments de route passent plus vite, léger flou aux bords. Son moteur procédural WebAudio : boucle dont la fréquence monte avec la vitesse, bruit de dérapage quand on tourne fort.
+
+La route doit générer des courbes et des collines variées sur les 3 tours. Collision avec une voiture adverse = perte de vitesse et clignotement rouge. Interface de fin : temps total et position, bouton rejouer. Tout en un fichier, aucune image externe.

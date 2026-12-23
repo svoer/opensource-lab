@@ -1,0 +1,1 @@
+Explique-moi le fonctionnement du décodage spéculatif dans les LLM locaux. Utilise une analogie originale, puis une explication technique précise. Donne également trois limites de cette technologie. Réponds en français, en 400 mots maximum, sans introduction inutile.

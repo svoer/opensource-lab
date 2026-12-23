@@ -1,0 +1,30 @@
+Create a mind-blowing infinite 3D fractal universe
+using Three.js, WebGL 2 and custom GLSL ray marching.
+
+The scene must feature:
+- Monumental fractal structures resembling impossible
+  alien architecture.
+- Mandelbulb or Mandelbox-inspired mathematical geometry.
+- Infinite recursive structures with intricate surface details.
+- Ray-marched soft shadows and ambient occlusion.
+- Metallic and crystalline surface materials.
+- Glowing energy flowing through the fractal structures.
+- Atmospheric depth and cinematic color grading.
+- Smooth animated fractal transformations.
+- An automatic camera continuously travelling through
+  enormous structures, tunnels and impossible landscapes.
+
+Create a strong sense of scale, depth and discovery.
+The scene should constantly reveal new spectacular
+mathematical formations.
+
+Use actual GLSL ray marching and distance estimators.
+Do not fake the fractal using static geometry.
+
+Everything must be procedurally generated.
+Do not use external images, textures or 3D models.
+Implement mouse-controlled camera exploration.
+Start the cinematic animation immediately on launch.
+Deliver a complete, runnable index.html file.
+Target 60 FPS at 1920x1080.
+Verify that the application runs without errors.

@@ -1,0 +1,25 @@
+Create a breathtaking cinematic 3D arctic landscape
+using Three.js, WebGL 2 and GLSL shaders.
+
+The scene must feature:
+- Snow-covered mountains surrounding a peaceful lake.
+- Beautiful animated green and purple northern lights.
+- A perfectly reflective lake mirroring the sky and mountains.
+- A detailed starry night sky with occasional shooting stars.
+- A small wooden cabin with warm glowing windows.
+- Pine trees covered in snow.
+- Gentle snowfall and subtle atmospheric fog.
+- A slow cinematic camera movement above the lake.
+
+Focus on beauty, atmosphere, composition and color harmony.
+The scene should feel peaceful, immersive and realistic,
+like a high-end animated wallpaper.
+
+Keep the implementation simple and efficient.
+Use procedural geometry and shaders.
+Do not use external images, textures or 3D models.
+Implement mouse orbit and zoom controls.
+Start the cinematic animation immediately on launch.
+Deliver a complete, runnable index.html file.
+Target 60 FPS at 1920x1080.
+Verify that the application runs without errors.

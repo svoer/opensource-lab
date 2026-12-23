@@ -1,0 +1,5 @@
+Crée un jeu « bac à éléments » en un seul fichier HTML, simulation cellulaire sur canvas 2D, grille 200x150 cellules de 4 pixels.
+
+Éléments : sable (jaune, coule, forme des tas), eau (bleue, coule, remplit), feu (orange/rouge, monte, brûle le bois et la plante, s'éteint sans carburant), bois (marron, statique, brûle), acide (vert, coule, dissout tout sauf pierre), pierre (gris, statique, ne fond pas), plante (verte, pousse lentement sur l'eau et la terre), fumée (grise, monte et disparaît), lave (rouge, coule, durcit en pierre au contact de l'eau).
+
+Interface : palette en bas avec les 8 éléments + gomme, pinceau réglable (taille 1 à 20), bouton pause, bouton effacer, compteur de particules. Clic gauche dessine, clic droit efface. La simulation doit être stable : pas d'éléments qui clignotent, pas de mémoire qui explose. Les réactions visibles : le feu consume le bois et laisse de la fumée, l'acide troue le bois, la lave + eau = pierre, la plante pousse là où il y a de l'eau. Tout procédural, aucune image.
