@@ -2,7 +2,7 @@
 
 Dory 2.0 est un modèle de NVIDIA de 4 milliards de paramètres. Avant d'écrire chaque mot, il peut faire repasser le texte de 1 à 4 fois dans ses propres couches : ce sont les « passages ». Je l'ai fait tourner sur une RTX 2060 Super de 8 Go, et je lui ai demandé cinq scènes en 3D avec Three.js.
 
-Vidéo : chaîne YouTube OPENSOURCE LAB (lien ajouté à la sortie).
+Vidéo : https://youtu.be/1IerO8d5xik
 
 ## Le contenu du dossier
 
