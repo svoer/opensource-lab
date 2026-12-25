@@ -2,6 +2,8 @@
 
 Le patron de Nvidia a expliqué qu'il voulait louer ses puces les plus récentes à certains centres de données au lieu de les vendre. Aujourd'hui, aucune annonce n'oblige un joueur à louer sa carte. La vidéo part de là pour montrer ce que tu peux déjà mettre à l'abri chez toi. Ce dossier reprend la partie pratique.
 
+Vidéo : https://youtu.be/9-p4mSyflkk
+
 ## 1. Copier le modèle
 
 Commence par celui dont tu te sers vraiment. Les trois modèles de la vidéo prennent environ 51 Go :
