@@ -1,0 +1,88 @@
+# Compile llama-server avec la prise en charge de Dory 2.0 (pas encore fusionnée dans llama.cpp officiel) et le publie dans une release.
+# Source : la branche nemotron-academia citée par la fiche NVIDIA, au commit exact utilisé dans la vidéo. PR : https://github.com/ggml-org/llama.cpp/pull/32766
+# Lancement à la main seulement (onglet Actions).
+name: Moteur Dory 2.0
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SOURCE: shan18/llama.cpp
+  COMMIT: c7a2009584dce855eb7dece379010e89f1ceb521
+  HF_UI_VERSION: b12110
+  COMMUN: >-
+    -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_SERVER=ON -DLLAMA_USE_PREBUILT_UI=ON -DLLAMA_BUILD_UI=OFF
+    -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_APP=OFF -DGGML_NATIVE=OFF
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+        with: { repository: '${{ env.SOURCE }}', ref: '${{ env.COMMIT }}', persist-credentials: false }
+      - uses: ./.github/actions/windows-setup-cuda
+        with: { cuda_version: '12.4', cuda_arch: x64 }
+      - run: choco install ninja -y
+      - name: Compiler
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+          cmake -S . -B build -G Ninja %COMMUN% -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON -DGGML_OPENMP=OFF -DGGML_CUDA=ON -DGGML_CUDA_CCCL_VERSION=v3.4.3 "-DCMAKE_CUDA_ARCHITECTURES=61;75;86;89" -DLLAMA_BUILD_BORINGSSL=ON -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL || exit /b 1
+          cmake --build build --target llama-server || exit /b 1
+      - name: Emballer
+        shell: pwsh
+        run: |
+          mkdir paquet | Out-Null
+          copy build\bin\llama-server.exe paquet; copy build\bin\*.dll paquet; copy LICENSE paquet
+          $r = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\*\x64\Microsoft.VC143.CRT" | Select-Object -Last 1
+          copy "$($r.FullName)\*.dll" paquet
+          dir paquet
+          Compress-Archive paquet\* dory-moteur-windows-cuda.zip
+      - uses: actions/upload-artifact@v7
+        with: { name: windows, path: dory-moteur-windows-cuda.zip }
+  linux:
+    runs-on: ubuntu-24.04
+    container: nvidia/cuda:12.8.1-devel-ubuntu22.04
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq cmake git ninja-build libssl-dev curl ca-certificates patchelf
+      - uses: actions/checkout@v6
+        with: { repository: '${{ env.SOURCE }}', ref: '${{ env.COMMIT }}', persist-credentials: false }
+      - name: Compiler
+        run: |
+          git config --global --add safe.directory "$PWD"
+          cmake -S . -B build -G Ninja $COMMUN -DGGML_CUDA=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON "-DCMAKE_CUDA_ARCHITECTURES=61;75;86;89;120" -DLLAMA_BUILD_BORINGSSL=ON -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-shlib-undefined
+          cmake --build build --target llama-server
+      - name: Emballer
+        run: |
+          mkdir paquet && cp -P build/bin/llama-server build/bin/*.so* LICENSE paquet/
+          for f in paquet/llama-server $(find paquet -type f -name '*.so*'); do patchelf --set-rpath '$ORIGIN:$ORIGIN/cuda' "$f"; done
+          ls -la paquet && ldd paquet/llama-server || true
+          tar -czf dory-moteur-linux-cuda.tar.gz -C paquet .
+      - uses: actions/upload-artifact@v7
+        with: { name: linux, path: dory-moteur-linux-cuda.tar.gz }
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+        with: { repository: '${{ env.SOURCE }}', ref: '${{ env.COMMIT }}', persist-credentials: false }
+      - name: Compiler
+        run: |
+          cmake -S . -B build $COMMUN -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.3 -DBUILD_SHARED_LIBS=OFF -DGGML_METAL_EMBED_LIBRARY=ON -DLLAMA_BUILD_BORINGSSL=ON
+          cmake --build build --target llama-server --parallel
+      - name: Emballer
+        run: |
+          mkdir paquet && cp build/bin/llama-server LICENSE paquet/ && otool -L paquet/llama-server
+          tar -czf dory-moteur-mac-arm64.tar.gz -C paquet .
+      - uses: actions/upload-artifact@v7
+        with: { name: mac, path: dory-moteur-mac-arm64.tar.gz }
+  publier:
+    needs: [windows, linux, mac]
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { merge-multiple: true }
+      - run: |
+          sha256sum dory-moteur-* | tee SHA256SUMS.txt
+          gh release create dory-moteur-1 dory-moteur-* SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --latest=false --title "Moteur Dory 2.0 (llama.cpp)" \
+            --notes "llama-server compilé par GitHub Actions depuis https://github.com/$SOURCE/tree/$COMMIT (PR https://github.com/ggml-org/llama.cpp/pull/32766, pas encore fusionnée). Licence MIT de llama.cpp. Utilisé par l'installation en un clic : https://github.com/$GITHUB_REPOSITORY/tree/main/episodes/18-dory-2060"
+        env: { GH_TOKEN: '${{ github.token }}' }
