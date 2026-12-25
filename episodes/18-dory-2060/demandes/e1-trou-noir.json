@@ -1,0 +1,25 @@
+{
+ "vue": [
+  [
+   0,
+   2.4,
+   18
+  ],
+  [
+   0,
+   0,
+   0
+  ]
+ ],
+ "scene": "A cinematic black hole, drawn in one full-screen shader with K.fullScreen: a perfectly black sphere of radius 1, a burning disk around it whose far side appears above and below because light is bent, and stars behind.",
+ "parts": [
+  {
+   "file": "hole.js",
+   "does": "The black hole. Start from the K.fullScreen example of the skill threejs-kit (light bending, black sphere, stars) and turn its grey disk into fire: white-hot 2.6 from the centre, then gold, deep orange, and dark red at the outer edge near 9 (use mix and smoothstep on d). Add thin bright filaments by multiplying the dust by a second fbm with a higher frequency. The side h.x < 0.0 comes towards us: multiply its light by about 2.2, and the other side by 0.5. Add a thin photon ring: when the ray passes very close to the sphere without falling, add a warm white light. Keep the function name vec3 trace(vec3 ro, vec3 rd)."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera starts far away, dives close to the disk, then rises above it: from = [Math.sin(a) * (17 + 5 * Math.cos(a)), 2.6 + 2.2 * Math.sin(a), Math.cos(a) * (17 + 5 * Math.cos(a))], to = [0, 0, 0]. loop 45, exposure 1.0, bloom 0.5, threshold 0.7."
+  }
+ ]
+}

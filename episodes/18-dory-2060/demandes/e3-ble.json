@@ -1,0 +1,49 @@
+{
+ "vue": [
+  [
+   0,
+   1.7,
+   16
+  ],
+  [
+   0,
+   2.2,
+   -20
+  ]
+ ],
+ "scene": "A field of golden wheat at sunset, seen from the height of the ears. The sun is very low, straight in front of the camera (direction [0, 4, -40]). The wind passes over the field. Soft circles of golden light float in the foreground. The ground is at y = 0, the camera is at z = 16 and looks towards -z.",
+ "parts": [
+  {
+   "file": "light.js",
+   "does": "The sunset sky and its light. K.skyDome with sun direction [0, 4, -40], horizon 0xff9a48, middle 0xe0607a, zenith 0x35408a. K.sunLight from [0, 9, -40], colour 0xffb060, power 4. Fog in the colour of the horizon: K.scene.fog = new THREE.Fog(0xf09a58, 24, 100). The camera sees the shadow side of the wheat, so add a THREE.DirectionalLight from the camera side (position [4, 10, 24], colour 0xffc890, intensity 1.8) with K.scene.add."
+  },
+  {
+   "file": "stalks.js",
+   "does": "Use the recipe \"Field of wheat or grass\" of threejs-recipes. This file draws both the stalks and the ears: 46000 plants, x from -34 to 34, z from -52 to 15. Stalks from 0x9a6a24 to 0xd89a3a. Ears in 0xffc765, 0xf0b048, 0xffd98a, 0xe0983c. Material of the stalks: K.windMaterial with emissive 0x6a3a08, emissiveIntensity 0.5. Material of the ears: K.windMaterial with emissive 0xb06814, emissiveIntensity 0.6."
+  },
+  {
+   "file": "ground.js",
+   "does": "The brown earth under the wheat (a large plane at y = 0, colour 0x4a2f14) and, far away at z from -60 to -95, three rows of soft hills: wide flattened spheres (scale about [26, 5, 8]) in brown violet 0x7a4a4a, 0x8f5a50, 0xa86a50, lighter when farther."
+  },
+  {
+   "file": "tree.js",
+   "does": "One lonely tree on the right in the distance, foot at [11, 0, -34], as a dark silhouette. Trunk: K.mesh with a CylinderGeometry(0.25, 0.45, 4, 8). Crown: adapt the recipe \"Leafy crown\" of threejs-recipes with 2200 leaves around [11, 5.4, -34], horizontal radius 3, vertical radius 2.4. Dark browns and olive 0x2e2410, 0x453414, 0x5a4418."
+  },
+  {
+   "file": "poppies.js",
+   "does": "Red poppies in the wheat: Use the recipe \"Flowers and blades on the ground\" of threejs-recipes. 450 flowers with x from -16 to 16 and z from -14 to 11, at y = 1.2. Geometry: SphereGeometry(1, 8, 6). Size s: [0.1, 0.06, 0.1]. Colours 0xd82818, 0xf04028, 0xb81c14. K.windMaterial with emissive 0x801408, emissiveIntensity 0.6, w = 0.05."
+  },
+  {
+   "file": "air.js",
+   "does": "The air: K.bokeh(0xffb860, 30, 0.3) in front of the camera, golden pollen with K.particles (count 900, box [36, 7, 34], center [0, 3, 0], color 0xffc060, size 38, fall -0.15, twinkle 1, glow 2)."
+  },
+  {
+   "file": "birds.js",
+   "does": "Use the recipe \"Birds\" of threejs-recipes. 15 birds near the sun, on the left of it, around [-9, 11, -55], in a loose V, dark brown 0x40241c."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera just above the ears, moving forward very slowly: from = [Math.sin(a) * 3, 1.75 + Math.sin(a * 2) * 0.25, 13 + Math.cos(a) * 3], to = [Math.sin(a) * 1.5, 2.3, -30]. loop 40, exposure 1.0, bloom 0.5, sun: new THREE.Vector3(0, 4, -40), rays 2."
+  }
+ ]
+}

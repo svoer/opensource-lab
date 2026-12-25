@@ -1,0 +1,49 @@
+{
+ "vue": [
+  [
+   0,
+   8,
+   34
+  ],
+  [
+   0,
+   0,
+   0
+  ]
+ ],
+ "scene": "A living planet seen from space: radius 10, centre [0, 0, 0], with oceans, forests, deserts, snow, moving clouds, a thin blue atmosphere, wide rings and a small moon. The sun is on the left (direction [-30, 10, 16]).",
+ "parts": [
+  {
+   "file": "light.js",
+   "does": "The light and the stars. No sky dome: a black background. A THREE.DirectionalLight from [-10, 4, 6] times 5, colour 0xfff0d8, intensity 3.2, and a very weak THREE.AmbientLight 0x223044 of intensity 0.5, both with K.scene.add. Then the recipe \"Stars\" of threejs-recipes with 7000 stars."
+  },
+  {
+   "file": "planet.js",
+   "does": "Use the recipe \"Planet surface\" of threejs-recipes. Radius 10. A beautiful living planet: deep blue ocean (0.01, 0.06, 0.22), turquoise coast (0.06, 0.42, 0.55), golden sand, rich green forests (0.06, 0.26, 0.08), brown mountains, white snow. Golden city lights at night."
+  },
+  {
+   "file": "clouds.js",
+   "does": "Use the recipe \"Cloud layer\" of threejs-recipes. Radius 10.15."
+  },
+  {
+   "file": "atmosphere.js",
+   "does": "Use the recipe \"Atmosphere\" of threejs-recipes. Radius 11, bright blue (0.25, 0.55, 1.0)."
+  },
+  {
+   "file": "rings.js",
+   "does": "Use the recipe \"Rings\" of threejs-recipes. From 14 to 23 units (change the RingGeometry and the four numbers of the two first smoothstep), golden sand (0.95, 0.80, 0.58) and rose (0.72, 0.50, 0.55)."
+  },
+  {
+   "file": "moon.js",
+   "does": "A small grey moon: K.mesh with a SphereGeometry(1.3, 48, 32) at [15, 6, 9], colour 0xb8b0a8, roughness 1, whose vertices are moved a little with K.noise2 so that it looks rough. Keep the mesh in a const."
+  },
+  {
+   "file": "nebula.js",
+   "does": "A very discreet nebula behind: a sphere of radius 800, THREE.ShaderMaterial with side: THREE.BackSide, depthWrite false. Begin the fragment shader with K.NOISE. Varying vP normalised position. float f = pow(fbm(vP * 2.5), 3.0); gl_FragColor = vec4(mix(vec3(0.02, 0.03, 0.10), vec3(0.22, 0.05, 0.20), fbm(vP * 1.7 + 5.0)) * f * 2.0, 1.0)."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera flies around the planet: from = [Math.sin(a) * 30, 7 + Math.sin(a * 2) * 5, Math.cos(a) * 30], to = [0, 0, 0]. loop 50, exposure 1.0, bloom 0.4, threshold 0.85."
+  }
+ ]
+}

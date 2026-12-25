@@ -1,0 +1,57 @@
+{
+ "vue": [
+  [
+   0,
+   6,
+   27
+  ],
+  [
+   0,
+   2,
+   0
+  ]
+ ],
+ "scene": "A floating island in the sky at golden hour, built with small cubes like in Minecraft. In the middle grows a huge weeping willow whose long branches hang down below the edge of the island. Water falls from the edge into the void. The low sun is behind the tree (direction [0, 5, -40]) and sends rays of light through the branches. The grass of the island is at y = 0, its centre is x = 0, z = 0, its radius is about 9.",
+ "parts": [
+  {
+   "file": "light.js",
+   "does": "The sky and the light. K.skyDome with the sun direction [0, 5, -40], horizon 0xffb070, middle 0xe08aa0, zenith 0x4a5fb0. K.sunLight from [6, 22, -34], colour 0xffd0a0, power 3.5. The camera sees the shadow side, so add a strong soft THREE.DirectionalLight from the camera side (position [6, 12, 26], colour 0xffd8c8, intensity 2.2) and a THREE.AmbientLight 0xc0a8d0 of intensity 0.8, both with K.scene.add."
+  },
+  {
+   "file": "island.js",
+   "does": "Use the recipe \"Voxel island\" of threejs-recipes. R = 9 and a depth of 8 instead of 6. Four bright greens on top (0x6cc04a, 0x7fd257, 0x5aa83e, 0x92dc66), warm browns 0x9a6438 and 0x83522c for the earth, and five rock colours between grey and mauve (0x8c84a0, 0x7a7490, 0x9d94ac, 0x6c6884, 0xa89cb0)."
+  },
+  {
+   "file": "trunk.js",
+   "does": "Use the recipe \"Leaning trunk with branches\" of threejs-recipes. Taller and thicker: up to y = 7, width from 1.9 to 0.9, 9 branches that reach 4.5 units from the trunk and start at y = 7. Also 6 roots that spread on the grass at y = 0.2 on 2 units. Browns 0x7a5236, 0x8a6040, 0x684428."
+  },
+  {
+   "file": "willow.js",
+   "does": "Use the recipe \"Weeping willow curtain\" of threejs-recipes. It is the star of the scene, make it huge: RD = 7, TOP = 11.5, 64 tufts instead of 34 (change both 34), so many strands hang below the edge of the island (n around 15 + (r / RD) * 24). Fresh greens 0x5cb040, 0x78c850, 0x94d860 and gold 0xf0dc68 for the last third. emissive 0x3a5a14, emissiveIntensity 0.7."
+  },
+  {
+   "file": "crown.js",
+   "does": "Use the recipe \"Leafy crown\" of threejs-recipes. Above the willow: 3200 leaves, centre at y = 9.2, horizontal radius 5.2, vertical radius 2.6. Greens 0x64b844, 0x80cc54, 0xa8e064 and a little gold 0xf0dc70. K.windMaterial with emissive 0x3a5a14, emissiveIntensity 0.5."
+  },
+  {
+   "file": "water.js",
+   "does": "The water that falls from the island: four K.waterfall. Positions on the edge at y = 0.3: [5, 0.3, 7.2] direction [0.5, 0, 0.8] width 2.2 height 15; [-6.4, 0.3, 5.6] direction [-0.7, 0, 0.6] width 1.8 height 14; [8.6, 0.3, 0] direction [1, 0, 0] width 1.4 height 12; [-8.6, 0.3, -1] direction [-1, 0, 0] width 1.4 height 12. Also a small blue pond of flat cubes on the grass near [4, 0.35, 5], and mist where the water disappears: K.particles (count 260, box [22, 5, 16], center [0, -11, 4], color 0xcfe6ff, size 240, fall 0.2)."
+  },
+  {
+   "file": "flowers.js",
+   "does": "Use the recipe \"Flowers and blades on the ground\" of threejs-recipes. 1100 flowers in a radius of 7.6, in pink 0xff8fc0, white 0xffffff, yellow 0xffe070 and violet 0xb090ff. Then a second list of 1600 thin blades of grass, size [0.05, 0.5, 0.05], in light greens, w = 0.05."
+  },
+  {
+   "file": "clouds.js",
+   "does": "Use the recipe \"Sea of clouds\" of threejs-recipes. 1000 puffs of 2.5 to 7 units in the colours of the sunset: 0xffe4dc, 0xffd0c8, 0xf4c0d8, emissive 0x6a4a50. Also three tiny islands far behind, each one made with 200 cubes of 0.5 in a small upside-down cone, green on top and grey below, centred at [-17, 6, -16], [18, 8, -20] and [-13, -3, -22]."
+  },
+  {
+   "file": "life.js",
+   "does": "The air: golden fireflies and pollen with K.particles (count 500, box [26, 18, 26], center [0, 6, 0], color 0xffd070, size 60, fall -0.2, twinkle 1, glow 2), and a few falling leaves (count 160, box [16, 20, 16], center [0, 2, 0], color 0xd8e070, size 70, fall 0.7)."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera. The sun must stay behind the tree, so it only swings from left to right in front: from = [Math.sin(a) * 13, 4.5 + Math.cos(a) * 2.5, 25 + Math.cos(a * 2) * 2], to = [0, 3, 0]. loop 40, exposure 1.0, bloom 0.45, sun: new THREE.Vector3(0, 5, -40), rays 2.2."
+  }
+ ]
+}

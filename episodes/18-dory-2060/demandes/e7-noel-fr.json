@@ -1,0 +1,54 @@
+{
+ "vue": [
+  [
+   0,
+   6,
+   19
+  ],
+  [
+   0,
+   4,
+   0
+  ]
+ ],
+ "scene": "La veille de Noël, la nuit. Un grand sapin (tronc en x = 0, z = 0, pied en y = 0, sommet en y = 9) se dresse dans la neige fraîche, couvert de guirlandes lumineuses, de boules brillantes et d'une étoile dorée. Des cadeaux avec des rubans sont posés à son pied. La neige tombe, des paillettes flottent, une forêt sombre dort derrière.",
+ "parts": [
+  {
+   "file": "light.js",
+   "does": "Le ciel de nuit et la lumière. K.skyDome avec la lune dans la direction [-8, 6, -14], horizon 0x2a3f78, milieu 0x14204a, zénith 0x060a1e. Clair de lune avec K.sunLight depuis [-18, 24, 16], couleur 0x9fb8ff, puissance 1.3. Quatre THREE.PointLight chaudes (couleur 0xffa040, intensité 30, distance 14) en cercle de rayon 4.5 autour du sapin, à y = 2, ajoutées avec K.scene.add."
+  },
+  {
+   "file": "snow.js",
+   "does": "Utilise la recette \"Snow or earth ground made of cubes\" de threejs-recipes. Couvre x et z de -36 à 36. Couleurs : blanc 0xffffff et deux bleus très pâles, presque blancs."
+  },
+  {
+   "file": "tree.js",
+   "does": "Utilise la recette \"Fir tree\" de threejs-recipes. Fais-le plus grand et plus riche : H = 7.6, R = 3.4, LAYERS = 8, 3000 aiguilles par étage. Verts profonds : 0x0f3d22 à l'intérieur, 0x1f6b38 et 0x2f8a4a à l'extérieur, neige blanche 0xeaf4ff sur quelques pointes. Un tronc en proportion."
+  },
+  {
+   "file": "lights.js",
+   "does": "La guirlande et l'étoile. 340 lampes avec K.lamps (rayon 0.075, puissance 3) sur une spirale de 9 tours à la surface du sapin : pour h de 0 à 1, y = 0.8 + h * 7.6 et rayon = 3.4 * (1 - h * 0.88) + 0.12. Surtout de l'or chaud 0xffb040, un peu de rouge, de vert et de bleu. Ensuite la recette \"Star\" de threejs-recipes : rayon extérieur 0.7, intérieur 0.3, placée à y = 9.1, en or lumineux (THREE.Color(3, 2.1, 0.7))."
+  },
+  {
+   "file": "baubles.js",
+   "does": "Utilise la recette \"Baubles on a cone\" de threejs-recipes. Ce sapin a une hauteur de 7.6 et un rayon de 3.4 : remplace 6 et 2.4. 100 boules, rayon de 0.14 à 0.25, en rouge 0xc01020, or 0xe0a020, argent 0xd8e0f0 et bleu profond 0x1840b0."
+  },
+  {
+   "file": "gifts.js",
+   "does": "Utilise la recette \"Wrapped gift\" de threejs-recipes. 12 cadeaux de 0.7 à 1.6 unité, entre 3.4 et 5.4 unités du tronc, du côté z > 0 où se trouve la caméra. Papiers : rouge 0xb81428, émeraude 0x0f7a4a, bleu roi 0x1c3fb0, blanc 0xf4f0e8, violet 0x6a2a9a. Rubans or 0xe8b030 ou rouge 0xd01828 (jamais la couleur du papier)."
+  },
+  {
+   "file": "snowfall.js",
+   "does": "L'air. La neige qui tombe avec K.particles (count 2600, box [44, 26, 44], center [0, 11, 0], size 70, fall 1.2). Des paillettes dorées autour du sapin avec un second K.particles (count 700, box [11, 11, 11], center [0, 5, 0], color 0xffd070, size 45, fall 0.1, twinkle 1, glow 3). Quelques ronds de lumière chauds avec K.bokeh (0xffb060, 16, 0.12)."
+  },
+  {
+   "file": "forest.js",
+   "does": "Utilise la recette \"Forest far away\" de threejs-recipes. 90 arbres, entre 18 et 34 unités du centre, hauteurs de 5 à 10. Couleurs d'une nuit de neige : 0x14304a, 0x1c4650, 0x24505c, et un bleu de neige pâle 0x8fb0d8 pour le cône du haut d'un arbre sur deux."
+  },
+  {
+   "file": "camera.js",
+   "does": "La caméra. path(a, t) : elle tourne doucement devant le sapin, from = [Math.sin(a) * 9, 4.5 + Math.sin(a * 2) * 2.2, 16 + Math.cos(a) * 3.5], to = [0, 4.2, 0]. loop 40, exposure 1.05, bloom 0.55, threshold 0.8."
+  }
+ ],
+ "langue": "fr"
+}
