@@ -4,6 +4,30 @@ Dory 2.0 est un modèle de NVIDIA de 4 milliards de paramètres. Avant d'écrire
 
 Vidéo : https://youtu.be/1IerO8d5xik
 
+## Installer en un clic
+
+- **Windows** : télécharger [INSTALLER-DORY-WINDOWS.bat](https://raw.githubusercontent.com/svoer/opensource-lab/main/episodes/18-dory-2060/INSTALLER-DORY-WINDOWS.bat) (clic droit, « Enregistrer le lien sous »), puis double clic. Windows peut afficher un avertissement, parce que le fichier n'est pas signé : « Informations complémentaires », puis « Exécuter quand même ».
+- **Linux avec une carte NVIDIA, ou Mac Apple Silicon** : coller ces deux lignes dans un terminal.
+
+```bash
+curl -fLO https://raw.githubusercontent.com/svoer/opensource-lab/main/episodes/18-dory-2060/installer-dory-linux-mac.sh
+bash installer-dory-linux-mac.sh
+```
+
+Le programme vérifie la machine, télécharge ce qui manque (environ 5 Go en tout), contrôle chaque fichier par son empreinte, lance Dory et ouvre la page de discussion dans le navigateur. La deuxième fois, il lance directement. Rien n'est ouvert sur le réseau.
+
+Il faut 5,4 Go de mémoire libre sur la carte et 8 Go sur le disque. Le contexte s'adapte à la mémoire libre : 131 072 tokens sur une carte de 8 Go vide, moins si elle est déjà occupée.
+
+La prise en charge de Dory 2.0 n'est pas encore dans la version officielle de llama.cpp. Le moteur est donc compilé par GitHub à partir de la branche indiquée par NVIDIA : [la recette](https://github.com/svoer/opensource-lab/blob/main/.github/workflows/moteur-dory.yml), [les fichiers](https://github.com/svoer/opensource-lab/releases/tag/dory-moteur-1). Le modèle est la version Q8_K_XL de maternion ; dans la vidéo, j'ai utilisé ma propre conversion Q8_0.
+
+Ce que j'ai testé, le 25 décembre 2026 :
+
+- **Windows 11, RTX 5070 Ti** : installation complète, 73 tokens/s avec 2 passages. Le tout premier lancement a pris 3 minutes, le suivant 17 secondes.
+- **Mac mini M4, 32 Go** : installation complète, 16 tokens/s avec 2 passages.
+- **Linux, RTX 2060 Super** : l'installation va au bout et le modèle répond, mais ma carte était occupée par d'autres programmes. Je n'ai donc pas pu le charger entièrement dessus avec cet installateur. Les mesures de la vidéo ont été faites sur cette carte, vide, avec ma propre compilation.
+
+Je n'ai pas essayé les autres cartes. Sous Windows, le contexte complet prend 7,4 Go : sur une carte de 8 Go qui affiche aussi l'écran, le programme choisira souvent un contexte plus petit.
+
 ## Le contenu du dossier
 
 - `skills/` : les fiches de travail données au modèle. `skills/README.md` explique comment s'en servir.
