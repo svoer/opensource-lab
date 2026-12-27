@@ -1,0 +1,7 @@
+- Lundi : plombier  
+- Mardi : banque  
+- Mercredi : garage  
+- Jeudi : dentiste  
+- Vendredi : coiffeur  
+
+Il n’existe aucune autre solution.

@@ -1,0 +1,36 @@
+{
+ "vue": [
+  [
+   0,
+   2.2,
+   30
+  ],
+  [
+   0,
+   9,
+   0
+  ]
+ ],
+ "scene": "A giant tornado crosses a wide plain at the end of the day, drawn in one full-screen shader with K.fullScreen. The ground is the plane y = 0. The tornado stands at the origin, from y = 0 to y = 22, and melts into a dark rotating storm cloud above. The camera is low, 30 units away. A strip of golden light shines at the horizon.",
+ "parts": [
+  {
+   "file": "storm.js",
+   "does": "The whole landscape and the tornado, in ONE call of K.fullScreen with vec3 trace(vec3 ro, vec3 rd). Write three helper functions before trace.\n1) vec3 sky(vec3 rd): a stormy sky. Slate blue (0.10, 0.13, 0.18) high up, greenish grey (0.20, 0.25, 0.23) in the middle, and golden orange (1.0, 0.55, 0.20) times exp(-max(rd.y, 0.0) * 14.0) at the horizon. Add dark clouds: when rd.y > 0.02, vec2 u = rd.xz / (rd.y + 0.12); rotate u slowly with uTime * 0.05; float c = fbm(vec3(u * 0.9, uTime * 0.03)); darken with mix(col, vec3(0.035, 0.045, 0.055), smoothstep(0.35, 0.7, c) * smoothstep(0.02, 0.25, rd.y)).\n2) vec2 axis(float y): the centre of the funnel at the height y: vec2(sin(y * 0.22 + uTime * 0.5) * 0.10 * y, cos(y * 0.17 + uTime * 0.37) * 0.07 * y).\n3) float dens(vec3 p): vec2 q = p.xz - axis(p.y); float r = length(q); float R = 0.55 + 0.022 * p.y * p.y; float an = atan(q.y, q.x); float sw = fbm(vec3(cos(an + p.y * 0.35 - uTime * 2.6) * 2.2, p.y * 0.55 - uTime * 0.7, sin(an + p.y * 0.35 - uTime * 2.6) * 2.2)); float wall = smoothstep(R * 1.25, R * 0.55, r + (sw - 0.5) * R * 1.3); float dust = smoothstep(5.0, 0.5, r) * smoothstep(3.2, 0.0, p.y) * fbm(vec3(q * 0.9, uTime)) * 0.9; return (wall * (0.35 + sw) + dust) * smoothstep(-0.05, 0.3, p.y) * smoothstep(23.0, 17.0, p.y).\nIn trace: start with vec3 col = sky(rd). If rd.y < 0.0, the ground: float tg = -ro.y / rd.y; vec3 g = ro + rd * tg; grass colour mix(vec3(0.055, 0.060, 0.025), vec3(0.20, 0.15, 0.055), fbm(vec3(g.xz * vec2(0.8, 2.6), 0.0))), a little golden light, and mix with the horizon colour (0.55, 0.33, 0.16) by 1.0 - exp(-tg * 0.012). Then march the funnel with 90 steps between t = 14.0 and t = 50.0 (stop at the ground distance tg when rd.y < 0.0): vec3 p = ro + rd * t; float d = dens(p); if (d > 0.01) { a light from the left: float l = clamp(d - dens(p + vec3(-0.7, 0.35, 0.3)), 0.0, 1.0); vec3 c = mix(vec3(0.055, 0.060, 0.065), vec3(0.62, 0.42, 0.24), l * 1.3 + 0.12); lightning: c += vec3(0.55, 0.65, 1.0) * flash * smoothstep(9.0, 20.0, p.y); accumulate from front to back: float al = d * 0.42 * (1.0 - acc.a); acc.rgb += c * al; acc.a += al; }. flash is pow(max(0.0, sin(uTime * 1.3) * sin(uTime * 7.1)), 12.0). Return col * (1.0 - acc.a) + acc.rgb, plus a little flash * 0.12 on the sky."
+  },
+  {
+   "file": "debris.js",
+   "does": "Debris torn from the ground: ONE THREE.InstancedMesh of 1400 small BoxGeometry(0.10, 0.03, 0.16), or THREE.Points if you prefer, that spiral around the foot of the tornado and rise. Compute the motion in the vertex shader of a THREE.ShaderMaterial with K.uTime and one random seed per piece: float h = fract(seed * 7.13 + uTime * (0.05 + 0.08 * seed)) * 11.0; float an = seed * 200.0 + uTime * (3.2 - h * 0.12); float r = 1.0 + 0.32 * h + seed * 2.4; centre = vec3(cos(an) * r, h, sin(an) * r). Dark brown colour vec3(0.05, 0.035, 0.02) with some golden pieces vec3(0.5, 0.32, 0.14). frustumCulled = false, renderOrder = 5, depthTest: false."
+  },
+  {
+   "file": "grass.js",
+   "does": "Tall grass in the foreground, bent by the wind towards the tornado: ONE THREE.InstancedMesh of 15000 thin blades (PlaneGeometry(0.035, 1, 1, 4) moved up so that its base is at y = 0), x from -26 to 26, z from 8 to 29, height 0.5 to 1.2. THREE.ShaderMaterial, side: THREE.DoubleSide. In the vertex shader, the higher the point (position.y), the more it bends towards -z and swings: bend = position.y * position.y * (0.55 + 0.35 * sin(uTime * 3.0 + instanceMatrix[3].x * 0.7 + instanceMatrix[3].z * 0.5)). Colour from vec3(0.03, 0.035, 0.015) at the base to vec3(0.55, 0.36, 0.13) at the tip. frustumCulled = false, renderOrder = 6."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera stays low above the grass, turns slowly in front of the tornado and shakes a little: from = [Math.sin(a) * 7 + Math.sin(t * 9) * 0.03, 2.3 + Math.sin(a * 2) * 0.5 + Math.sin(t * 11) * 0.03, 30], to = [0, 8.5, 0]. path receives (a, t). loop 40, exposure 1.25, bloom 0.25, threshold 0.85."
+  }
+ ],
+ "skills": [
+  "threejs-kit"
+ ]
+}

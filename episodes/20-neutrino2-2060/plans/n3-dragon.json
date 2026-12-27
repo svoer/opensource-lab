@@ -1,0 +1,41 @@
+{
+ "vue": [
+  [
+   0,
+   4,
+   34
+  ],
+  [
+   0,
+   3,
+   0
+  ]
+ ],
+ "scene": "A dragon made of glowing embers flies between dark mountains at dusk. The dragon follows the closed curve P(u) = (sin(u) * 15, 4 + sin(u * 2.0) * 2.6, cos(u) * 7), its head at u = uTime * 0.35, its body stretches behind the head (smaller u) over 1.5 radians. Mountains and sky are far behind.",
+ "parts": [
+  {
+   "file": "sky.js",
+   "does": "Call K.skyDome([0.2, 0.03, -1], 0xff7a3c, 0x5a2a5e, 0x0c1030), then the recipe \"Stars\" of threejs-recipes with 900 small stars."
+  },
+  {
+   "file": "mountains.js",
+   "does": "Four layers of dark mountains, one behind the other, at z = -45, -70, -100 and -140. Each layer is one THREE.Mesh made of a PlaneGeometry(420, 60, 260, 1) whose top vertices follow a jagged ridge: height = 8 + layer * 5 + K.noise2(x * 0.05 + layer * 10, layer) * 22 + K.noise2(x * 0.21, layer * 3) * 6; the bottom vertices are at y = -30. THREE.MeshBasicMaterial with a flat colour: 0x120c1c for the nearest, then 0x23152f, 0x3a2143, 0x5a3352 for the farthest, so that the mist swallows them."
+  },
+  {
+   "file": "dragon.js",
+   "does": "The dragon: ONE THREE.Points of 60000 embers, everything in the vertex shader of a THREE.ShaderMaterial, uniform uTime = K.uTime. Attributes with random numbers: aS from 0 to 1 (place along the body, 0 = head, 1 = tip of the tail), aR (vec3, a random direction times the cube root of a random number, so that the volume is filled), aSeed from 0 to 1, aPart: 0.0 for the body (62 % of the embers), 1.0 for the wings (30 %), 2.0 for the head and the two horns (8 %). In the shader write vec3 P(float u) with the curve of the scene. For a place s: float u = uTime * 0.35 - s * 1.5; vec3 c = P(u); vec3 f = normalize(P(u + 0.02) - P(u - 0.02)); vec3 side = normalize(cross(f, vec3(0.0, 1.0, 0.0))); vec3 up = cross(side, f).\nBody: radius = 0.95 * sin(3.14159 * pow(1.0 - aS, 0.55)) * (1.0 - aS * 0.75) + 0.05; position = c + side * aR.x * radius + up * aR.y * radius + f * aR.z * 0.2 + up * sin(aS * 14.0 - uTime * 4.0) * 0.35 * aS.\nWings: they grow at s = 0.22 to 0.42. float w = aSeed (0 at the shoulder, 1 at the tip); float sgn = aR.x > 0.0 ? 1.0 : -1.0; float s2 = 0.22 + 0.20 * aS * (1.0 - w * 0.55); position = centre at s2 + side * sgn * w * 6.2 + up * (sin(uTime * 3.4) * 2.8 * w * w + sin(w * 3.14159) * 1.0) - f * w * w * 1.8.\nHead: centre at s = 0.0, an ellipsoid aR * vec3(0.55, 0.5, 1.15) in the base (side, up, f), and for aSeed > 0.7 two horns that go back and up: side * sgn * 0.35 - f * k * 1.5 + up * (0.4 + k * 0.9) with k = (aSeed - 0.7) / 0.3.\nColour: heat = 1.0 - length(aR) for the body and the head, 0.55 - 0.45 * w for the wings; mix from deep red vec3(0.75, 0.07, 0.01) to orange vec3(1.0, 0.36, 0.05) to white-hot vec3(1.0, 0.86, 0.55); flicker with 0.7 + 0.3 * sin(uTime * 9.0 + aSeed * 80.0). gl_PointSize = (30.0 + 30.0 * aSeed) / -mv.z. Fragment: soft round point. Transparent, depthWrite false, THREE.AdditiveBlending, frustumCulled = false. Multiply the final colour by 0.5, because thousands of embers add up."
+  },
+  {
+   "file": "sparks.js",
+   "does": "The trail of sparks and the breath of fire: ONE THREE.Points of 9000 particles in a THREE.ShaderMaterial, uniform uTime = K.uTime, the same function vec3 P(float u) as in the scene. Attributes: aR (random direction), aSeed from 0 to 1, aKind (0.0 trail, 1.0 fire). float age = fract(aSeed + uTime * 0.45). Trail: born on the body at u = uTime * 0.35 - 1.5 * fract(aSeed * 17.0) - age * 0.7, position = P(u) + aR * (0.4 + age * 2.2) - vec3(0.0, age * age * 2.2, 0.0); orange, fades with 1.0 - age. Fire: float on = smoothstep(0.35, 0.8, sin(uTime * 0.7)); float h = uTime * 0.35; vec3 f = normalize(P(h + 0.02) - P(h - 0.02)); position = P(h) + f * (1.3 + age * 9.0) + aR * age * 1.7; colour from white-yellow to red with age, times on * (1.0 - age). gl_PointSize = (22.0 + 60.0 * age * aKind) / -mv.z, soft round points, transparent, depthWrite false, THREE.AdditiveBlending, frustumCulled = false."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera follows the dragon: from = [Math.sin(a) * 9, 5 + Math.sin(a * 2) * 2, 30 - 5 * Math.cos(a)], to = [Math.sin(t * 0.35 - 0.4) * 6, 4.5, 0]. path receives (a, t). loop 40, exposure 1.0, bloom 0.7, threshold 0.6."
+  }
+ ],
+ "skills": [
+  "threejs-kit",
+  "threejs-recipes"
+ ]
+}

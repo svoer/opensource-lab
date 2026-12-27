@@ -1,0 +1,336 @@
+Create a brick breaker game that is fun to play and beautiful to look at.
+
+- One complete index.html file with a canvas and plain JavaScript, no library, no external file.
+- The paddle follows the mouse and also moves with the left and right arrow keys.
+- 8 columns and 5 rows of coloured bricks, a score, 3 lives, and a message when the player wins or loses. A click restarts the game.
+- Particles when a brick breaks, a soft glow and a trail behind the ball.
+- The game starts by itself on load, and the ball speeds up slowly.
+- Texts in French.
+
+Write the whole page to index.html in the current directory with the write tool, then stop. A page checker will open it.
+
+
+Here is the current index.html, that you wrote:
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casse-Briques</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0b0e1a; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #fff; }
+  #game { display: block; width: 100%; height: 100%; position: relative; }
+  canvas { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  #hud {
+    position: absolute; top: 14px; left: 20px;
+    font-size: 22px; letter-spacing: 1px; font-weight: 600;
+    text-shadow: 0 0 12px #ffd76a;
+  }
+  #score { font-size: 22px; font-weight: 700; }
+  #lives { font-size: 18px; color: #ff8f8f; letter-spacing: 2px; margin-top: 2px; }
+  #message {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 46px; font-weight: 800;
+    text-shadow: 0 0 30px #ff6b6b, 0 0 60px #ff6b6b;
+    letter-spacing: 2px; text-align: center;
+    pointer-events: none;
+    opacity: 0; transition: opacity .4s;
+  }
+  #hint {
+    position: absolute; bottom: 16px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px; color: rgba(255,255,255,.45);
+    letter-spacing: 1px; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="canvas"></canvas>
+  <div id="hud">
+    <div id="score">Score : 0</div>
+    <div id="lives">❤️❤️❤️</div>
+  </div>
+  <div id="message"></div>
+  <div id="hint">← → pour déplacer la raquette</div>
+</div>
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const messageEl = document.getElementById('message');
+const hintEl = document.getElementById('hint');
+const hudScore = document.getElementById('score');
+const hudLives = document.getElementById('lives');
+
+const COLS = 8, ROWS = 5;
+const BRICK_GAP = 6;
+const BRICK_H = 26;
+const TOP_PAD = 80;
+
+let fw = 0, fh = 0, BRICK_W = 0;
+let bricks, paddle, ball, particles, trail, score, lives, state, elapsed, mouseX, keyDir;
+
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+
+function resize() {
+  fw = window.innerWidth;
+  fh = window.innerHeight;
+  canvas.width = fw * DPR;
+  canvas.height = fh * DPR;
+  canvas.style.width = fw + 'px';
+  canvas.style.height = fh + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  BRICK_W = (fw - 40) / COLS;
+}
+
+function setup() {
+  bricks = [];
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      bricks.push({
+        x: 20 + c * BRICK_W + BRICK_GAP / 2,
+        y: TOP_PAD + r * (BRICK_H + BRICK_GAP),
+        w: BRICK_W - BRICK_GAP,
+        h: BRICK_H,
+        alive: true,
+        hue: (r * 45 + c * 12) % 360,
+        points: 10 + r * 5
+      });
+    }
+  }
+  paddle = { x: fw / 2, y: fh - 70, w: 120, h: 14 };
+  ball = { x: fw / 2, y: fh - 140, vx: 3.5, vy: -4.5, r: 9 };
+  particles = [];
+  trail = [];
+  score = 0;
+  lives = 3;
+  elapsed = 0;
+  state = 'play';
+  mouseX = fw / 2;
+  keyDir = 0;
+  messageEl.textContent = '';
+  messageEl.style.opacity = '0';
+  hudScore.textContent = 'Score : 0';
+  hudLives.textContent = '❤️❤️❤️';
+  hintEl.textContent = '← → pour déplacer la raquette';
+}
+
+function restart() { setup(); }
+
+// ---------- input ----------
+window.addEventListener('mousemove', e => { mouseX = e.clientX; });
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') keyDir = -1;
+  else if (e.key === 'ArrowRight') keyDir = 1;
+});
+window.addEventListener('keyup', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keyDir = 0;
+});
+canvas.addEventListener('click', () => {
+  if (state !== 'play') restart();
+});
+window.addEventListener('resize', () => { resize(); setup(); });
+
+// ---------- logic ----------
+function spawnParticles(brick) {
+  for (let i = 0; i < 26; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 1 + Math.random() * 3.5;
+    particles.push({
+      x: brick.x + brick.w / 2,
+      y: brick.y + brick.h / 2,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp,
+      life: 1,
+      hue: brick.hue + (Math.random() * 40 - 20),
+      size: 2 + Math.random() * 3
+    });
+  }
+}
+
+function showMessage(text) {
+  messageEl.textContent = text;
+  messageEl.style.opacity = '1';
+  hintEl.textContent = 'Cliquez pour recommencer';
+}
+
+function update() {
+  elapsed += 16;
+
+  // ball speeds up slowly
+  const factor = 1 + elapsed / 60000;
+  ball.vx *= factor;
+  ball.vy *= factor;
+
+  // paddle follows mouse, arrow keys override
+  if (keyDir !== 0) paddle.x += keyDir * 9;
+  else paddle.x += (mouseX - paddle.x) * 0.18;
+  paddle.x = Math.max(paddle.w / 2 + 4, Math.min(fw - paddle.w / 2 - 4, paddle.x));
+
+  // ball
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+
+  // trail
+  trail.push({ x: ball.x, y: ball.y, life: 1 });
+  if (trail.length > 40) trail.shift();
+  for (const t of trail) t.life -= 0.03;
+  trail = trail.filter(t => t.life > 0);
+
+  // walls
+  if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx = Math.abs(ball.vx); }
+  if (ball.x + ball.r > fw) { ball.x = fw - ball.r; ball.vx = -Math.abs(ball.vx); }
+  if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy = Math.abs(ball.vy); }
+
+  // paddle
+  if (ball.vy > 0 && ball.y + ball.r >= paddle.y - 2 && ball.y + ball.r <= paddle.y + paddle.h + 8 && Math.abs(ball.x - paddle.x) < paddle.w / 2 + ball.r) {
+    const offset = (ball.x - paddle.x) / (paddle.w / 2);
+    ball.vx = offset * 5.5;
+    ball.vy = -Math.abs(ball.vy) - 0.8;
+    ball.y = paddle.y - ball.r - 1;
+  }
+
+  // bricks
+  for (const b of bricks) {
+    if (!b.alive) continue;
+    if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w &&
+        ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+      const dLeft = Math.abs(ball.x - b.x);
+      const dRight = Math.abs(ball.x - (b.x + b.w));
+      const dTop = Math.abs(ball.y - b.y);
+      const dBottom = Math.abs(ball.y - (b.y + b.h));
+      const minDist = Math.min(dLeft, dRight, dTop, dBottom);
+      if (minDist === dLeft || minDist === dRight) ball.vx = -ball.vx;
+      else ball.vy = -ball.vy;
+      b.alive = false;
+      score += b.points;
+      spawnParticles(b);
+    }
+  }
+
+  // particles
+  for (const p of particles) {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= 0.02;
+  }
+  particles = particles.filter(p => p.life > 0 && p.y < fh + 20);
+
+  // lose ball
+  if (ball.y - ball.r > fh) {
+    lives--;
+    hudLives.textContent = '❤️'.repeat(Math.max(0, lives));
+    if (lives <= 0) {
+      state = 'lose';
+      showMessage('Vous avez perdu !');
+    } else {
+      ball.y = paddle.y - 30;
+      ball.vy = -3.5;
+      ball.vx = (Math.random() * 2 - 1) * 3;
+      ball.x = paddle.x;
+    }
+  }
+
+  // win
+  if (bricks.every(b => !b.alive) && state === 'play') {
+    state = 'win';
+    showMessage('Vous avez gagné ! 🎉');
+  }
+}
+
+function draw() {
+  const grad = ctx.createLinearGradient(0, 0, 0, fh);
+  grad.addColorStop(0, '#1a1233');
+  grad.addColorStop(1, '#0b0e1a');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, fw, fh);
+
+  ctx.globalAlpha = 0.5;
+  for (let i = 0; i < 40; i++) {
+    const sx = (i * 137.3) % fw, sy = (i * 89.7) % (fh * 0.7);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fillRect(sx, sy, 2, 2);
+  }
+  ctx.globalAlpha = 1;
+
+  for (const b of bricks) {
+    if (!b.alive) continue;
+    const g = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
+    g.addColorStop(0, `hsl(${b.hue}, 85%, 62%)`);
+    g.addColorStop(1, `hsl(${b.hue}, 85%, 38%)`);
+    ctx.fillStyle = g;
+    ctx.shadowColor = `hsl(${b.hue}, 90%, 60%)`;
+    ctx.shadowBlur = 12;
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(b.x, b.y, b.w, b.h);
+  }
+
+  for (const t of trail) {
+    const alpha = t.life * 0.5;
+    ctx.fillStyle = `rgba(255, 214, 106, ${alpha})`;
+    ctx.beginPath();
+    ctx.arc(t.x, t.y, ball.r * t.life * 0.7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  for (const p of particles) {
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = `hsl(${p.hue}, 90%, 65%)`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.shadowColor = '#ffd76a';
+  ctx.shadowBlur = 24;
+  const bg = ctx.createRadialGradient(ball.x - 3, ball.y - 3, 1, ball.x, ball.y, ball.r);
+  bg.addColorStop(0, '#fff8e6');
+  bg.addColorStop(1, '#ffb347');
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  const pg = ctx.createLinearGradient(0, paddle.y, 0, paddle.y + paddle.h);
+  pg.addColorStop(0, '#8e6bff');
+  pg.addColorStop(1, '#4d2f9f');
+  ctx.fillStyle = pg;
+  ctx.shadowColor = '#8e6bff';
+  ctx.shadowBlur = 18;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(paddle.x - paddle.w / 2, paddle.y, paddle.w, paddle.h, 7);
+  else ctx.rect(paddle.x - paddle.w / 2, paddle.y, paddle.w, paddle.h);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  hudScore.textContent = 'Score : ' + score;
+  if (state !== 'play') {
+    hintEl.textContent = 'Cliquez pour recommencer';
+  } else {
+    hintEl.textContent = '← → pour déplacer la raquette';
+  }
+}
+
+function loop() {
+  if (state === 'play') update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+resize();
+restart();
+loop();
+</script>
+</body>
+</html>
+
+
+A player tried it and says: the game starts well, but after two seconds the ball becomes so fast that nobody can follow it, and the three lives are lost in about four seconds. The ball must get faster only a little, very slowly, and the game must stay playable for several minutes.
+
+Write the complete corrected file to index.html with the write tool. Keep everything that works. Then stop.

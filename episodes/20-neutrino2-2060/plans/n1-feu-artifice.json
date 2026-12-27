@@ -1,0 +1,45 @@
+{
+ "vue": [
+  [
+   0,
+   5,
+   46
+  ],
+  [
+   0,
+   16,
+   -60
+  ]
+ ],
+ "scene": "New Year's Eve fireworks over a big city at night, seen from the middle of a wide calm river. The camera is just above the water and looks towards -z. The city stands on the far bank, from z = -60 to z = -95, 150 units wide. The rockets burst high above the city, between y = 26 and y = 52, at z = -70. The water is the plane y = 0.",
+ "parts": [
+  {
+   "file": "sky.js",
+   "does": "The night sky. One THREE.Mesh, SphereGeometry(900, 48, 24), THREE.ShaderMaterial with side: THREE.BackSide and depthWrite: false. Varying vD = normalize(position). Colour: mix(vec3(0.05, 0.05, 0.13), vec3(0.004, 0.006, 0.025), smoothstep(0.0, 0.5, vD.y)), plus a faint warm glow of the city near the horizon: vec3(0.16, 0.07, 0.03) * smoothstep(0.16, 0.0, abs(vD.y)). Then the recipe \"Stars\" of threejs-recipes with 1500 stars, only small ones."
+  },
+  {
+   "file": "city.js",
+   "does": "The skyline: about 170 buildings in ONE THREE.InstancedMesh of BoxGeometry(1, 1, 1). x from -75 to 75, z from -60 to -95, width 3 to 7, depth 3 to 7, height 5 to 16 on the sides and up to 27 near x = 0. The base of each building is at y = 0, so its centre is at height / 2. The material is a THREE.ShaderMaterial. Vertex shader: varying vec3 vW = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz; varying vec3 vN = normal; varying float vId = instanceMatrix[3].x + instanceMatrix[3].z. Fragment shader: a very dark blue wall vec3(0.012, 0.015, 0.032), and a grid of small windows: vec2 g = vec2(abs(vN.x) > 0.5 ? vW.z : vW.x, vW.y) * vec2(1.6, 1.3); vec2 f = fract(g); vec2 c = floor(g); a window is lit when fract(sin(dot(c, vec2(12.9898, 78.233)) + vId) * 43758.5453) > 0.55; its shape is step(0.25, f.x) * step(f.x, 0.75) * step(0.3, f.y) * step(f.y, 0.75); its colour is warm (1.0, 0.72, 0.36) or sometimes cold white (0.7, 0.85, 1.0), times 0.9. No window on the roof (vN.y > 0.5). frustumCulled = false."
+  },
+  {
+   "file": "fireworks.js",
+   "does": "The fireworks, computed on the graphics card: ONE THREE.Points with 26 shells of 900 sparks. For each shell choose: centre x from -48 to 48, y from 27 to 50, z = -70; a start offset between 0 and 6; a radius from 9 to 17; a colour from the list gold 0xffc45a, white 0xfff2dd, red 0xff3b30, blue 0x4a8bff, violet 0xb45cff, green 0x4dff9a. Attributes per spark: position (the centre of its shell), aDir (random unit direction on a sphere times a random length between 0.86 and 1.0), aStart (the offset), aRadius, aColor (vec3), aSeed. Uniform uTime = K.uTime. Vertex shader: float t = mod(uTime + aStart, 6.0) - 1.2; when t < 0.0 the spark is the rocket that climbs: position = vec3(centre.x, centre.y * (1.0 + t / 1.2) - aSeed * 3.0, centre.z), and only sparks with aSeed < 0.06 are visible; when t >= 0.0 the shell bursts: float e = 1.0 - exp(-t * 2.4); position = centre + aDir * aRadius * e + vec3(0.0, -1.5 * t * t, 0.0). varying float vA = t < 0.0 ? 0.8 : pow(max(0.0, 1.0 - t / 3.6), 1.6) * (0.65 + 0.35 * sin(uTime * 30.0 + aSeed * 90.0)). gl_PointSize = 260.0 / -mv.z * (0.7 + aSeed * 0.6). Fragment shader: a soft round point, vec3 col = mix(aColor, vec3(1.0), 0.35 * vA) * 2.2 * vA. Transparent, depthWrite false, THREE.AdditiveBlending, frustumCulled = false. Give random values with K.rand."
+  },
+  {
+   "file": "river.js",
+   "does": "The river: one THREE.Mesh, PlaneGeometry(400, 160, 1, 1) turned flat (rotation.x = -Math.PI / 2) at [0, 0, 22], THREE.ShaderMaterial. Varying vec3 vW, the world position. Begin the fragment shader with K.NOISE and uniform float uTime (K.uTime). The water is almost black blue vec3(0.006, 0.010, 0.026). Long vertical reflections of the city lights: float r = noise(vec3(vW.x * 0.55 + (noise(vec3(vW.x * 0.6, vW.z * 1.6, uTime * 0.8)) - 0.5) * 2.4, 3.0, 0.0)); add vec3(1.0, 0.62, 0.28) * pow(r, 4.0) * 0.9 * smoothstep(50.0, -58.0, vW.z). Three big coloured reflections of the bursts that change with time: for each one, x centre = 34.0 * sin(uTime * 0.35 + k * 2.1), light = exp(-pow((vW.x - x centre) / 7.0, 2.0)) * (0.4 + 0.6 * noise(vec3(vW.x * 0.5, vW.z * 2.2, uTime * 1.4))) * (0.5 + 0.5 * sin(uTime * 1.7 + k * 1.9)), colours gold, blue and red, times 0.55. Small ripples: multiply everything by 0.75 + 0.5 * noise(vec3(vW.x * 0.9, vW.z * 3.5, uTime * 1.5))."
+  },
+  {
+   "file": "smoke.js",
+   "does": "Smoke lit by the explosions: 26 soft clouds in one THREE.Points. x from -50 to 50, y from 24 to 48, z = -72. THREE.ShaderMaterial, transparent, depthWrite false, THREE.AdditiveBlending, gl_PointSize = 9000.0 / -mv.z limited to 260.0. Fragment shader: begin with K.NOISE; float d = length(gl_PointCoord - 0.5) * 2.0; alpha = smoothstep(1.0, 0.0, d) * fbm(vec3(gl_PointCoord * 3.0, uTime * 0.05 + seed * 10.0)); very faint colour, between vec3(0.10, 0.05, 0.03) and vec3(0.04, 0.05, 0.12), times alpha. It must stay discreet."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera glides slowly just above the water and looks at the bursts: from = [Math.sin(a) * 16, 4.5 + Math.sin(a * 2) * 1.5, 46 + Math.cos(a) * 6], to = [Math.sin(a) * 5, 19, -60]. loop 40, exposure 1.05, bloom 0.75, threshold 0.55."
+  }
+ ],
+ "skills": [
+  "threejs-kit",
+  "threejs-recipes"
+ ]
+}

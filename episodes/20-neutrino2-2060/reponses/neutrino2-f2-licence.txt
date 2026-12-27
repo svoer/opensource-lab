@@ -1,0 +1,5 @@
+1. Non, c'est gratuit : section 1, point 1 (usage personnel, non commercial).
+2. Elle peut l'utiliser gratuitement (section 1, point 3), mais si elle l'utilise à des fins commerciales, elle doit d'abord enregistrer ce usage avant de commencer (section 1, point 3).
+3. 30 jours : section 1 (dernière phrase, « Evaluation by any organisation is permitted for up to 30 days »).
+4. Elle appartient à l'utilisateur : section 3 (« Text produced by the model belongs to you »).
+5. Non : section 4, point 1 (interdit de l'utiliser pour entraîner un autre modèle de langage qui n'est pas lui-même une Derivative).

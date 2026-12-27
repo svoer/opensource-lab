@@ -1,0 +1,5 @@
+1. Non, c'est gratuit pour un particulier en usage personnel non commercial (section 1, point 1).
+2. Elle reste gratuite (moins de 1 M$ de CA et de levées), mais elle doit s'inscrire gratuitement sur fermionresearch.com/phonon/register avant de commencer son usage commercial (section 1, point 3).
+3. 30 jours, car au-delà de 1 M$ elle n'entre pas dans la section 1 ; elle doit ensuite souscrire une licence commerciale (section 1 « Evaluation by any organisation » et section 2).
+4. À vous, le texte produit par le modèle vous appartient (section 3).
+5. Oui, mais uniquement si l'autre modèle est lui-même un Dérivé sous cette licence ; sinon c'est interdit (section 4, point 1).
