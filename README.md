@@ -46,6 +46,7 @@ Chaque banc se passe sur la machine où tourne ton modèle, derrière une API co
 | 17 | [150 tokens/s sur une RTX 3060 ? Ce LLM de 30B défie Qwen4 !](https://youtu.be/0DqxR_xnRvc) | [17-glimmer-3060](episodes/17-glimmer-3060/) | les résultats du duel Muse Glimmer 1.5 contre Qwen 4, les demandes envoyées mot pour mot et les mesures de chaque essai |
 | 18 | [Cette IA de 4,4 Go code en 3D sur ma vieille RTX 2060 Super](https://youtu.be/1IerO8d5xik) | [18-dory-2060](episodes/18-dory-2060/) | les fiches (skills) données à Dory 2.0, les demandes mot pour mot et les cinq scènes 3D à ouvrir chez vous |
 | 19 | [IA locale : équipe-toi avant de devoir louer ta carte](https://youtu.be/9-p4mSyflkk) | [19-louer-ou-posseder](episodes/19-louer-ou-posseder/) | quels modèles copier chez toi, où les trouver et quelle carte d'occasion regarder |
+| 20 | [26 milliards de paramètres sur une carte de 8 Go : ça vaut quoi ?](https://youtu.be/opyiu0iHCes) | [20-neutrino2-2060](episodes/20-neutrino2-2060/) | les fiches, les plans mot pour mot et les scènes 3D codées par Neutrino-2, avec ses réponses et celles de Qwen 4 |
 
 Hors série, sans dossier : [J'ai cloné mon visage et ma voix avec une IA locale (sans caméra, sur mon PC)](https://youtu.be/YBPsf3WLYgY).
 
