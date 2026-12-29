@@ -1,0 +1,20 @@
+{
+ "test": "a1-aurore",
+ "modele": "marlin",
+ "duree_s": 273,
+ "tokens_generes": 8971,
+ "essais": 14,
+ "reussis": 8,
+ "fichiers": [
+  "sky.js",
+  "mountains.js",
+  "aurora.js",
+  "lake.js",
+  "trees.js",
+  "cabin.js",
+  "snow.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 456, black pixels: 1 %, white pixels: 0 %, mean colour rgb: 67,98,117, distinct colours: 399\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 71 75 119 | 56 64 103 | 39 52 92 // 106 149 156 | 90 147 161 | 82 131 149 // 86 103 101 | 25 81 83 | 46 76 91"
+}

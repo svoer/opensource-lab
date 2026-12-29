@@ -1,0 +1,19 @@
+{
+ "test": "a2-lanternes",
+ "modele": "marlin",
+ "duree_s": 260,
+ "tokens_generes": 8089,
+ "essais": 13,
+ "reussis": 7,
+ "fichiers": [
+  "sky.js",
+  "mountains.js",
+  "water.js",
+  "lanterns.js",
+  "pagoda.js",
+  "floating.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 442, black pixels: 0 %, white pixels: 0 %, mean colour rgb: 210,158,128, distinct colours: 126\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 203 155 131 | 177 126 121 | 185 139 130 // 217 155 116 | 224 165 128 | 223 159 119 // 223 178 140 | 218 173 134 | 218 171 135"
+}

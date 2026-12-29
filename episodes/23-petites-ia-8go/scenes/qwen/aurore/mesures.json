@@ -1,0 +1,20 @@
+{
+ "test": "a1-aurore",
+ "modele": "qwen",
+ "duree_s": 262,
+ "tokens_generes": 8041,
+ "essais": 9,
+ "reussis": 8,
+ "fichiers": [
+  "sky.js",
+  "mountains.js",
+  "aurora.js",
+  "lake.js",
+  "trees.js",
+  "cabin.js",
+  "snow.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 245, black pixels: 0 %, white pixels: 0 %, mean colour rgb: 75,108,128, distinct colours: 347\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 67 72 113 | 48 59 94 | 56 62 106 // 120 164 172 | 85 141 158 | 100 158 170 // 101 124 124 | 36 89 92 | 65 107 124"
+}

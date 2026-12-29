@@ -1,0 +1,21 @@
+{
+ "test": "a3-ile",
+ "modele": "qwen",
+ "duree_s": 299,
+ "tokens_generes": 10800,
+ "essais": 10,
+ "reussis": 9,
+ "fichiers": [
+  "light.js",
+  "island.js",
+  "trunk.js",
+  "crown.js",
+  "water.js",
+  "clouds.js",
+  "islets.js",
+  "petals.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 457, black pixels: 0 %, white pixels: 0 %, mean colour rgb: 177,156,108, distinct colours: 288\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 230 146 97 | 221 134 121 | 240 169 117 // 188 169 146 | 133 142 99 | 184 171 140 // 142 156 97 | 119 160 70 | 132 158 84"
+}

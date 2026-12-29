@@ -1,0 +1,19 @@
+{
+ "test": "a2-lanternes",
+ "modele": "qwen",
+ "duree_s": 175,
+ "tokens_generes": 5304,
+ "essais": 7,
+ "reussis": 7,
+ "fichiers": [
+  "sky.js",
+  "mountains.js",
+  "water.js",
+  "lanterns.js",
+  "pagoda.js",
+  "floating.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 396, black pixels: 0 %, white pixels: 0 %, mean colour rgb: 128,78,103, distinct colours: 279\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 128 51 85 | 105 45 91 | 107 52 97 // 109 70 107 | 96 68 114 | 113 73 110 // 180 124 114 | 156 105 98 | 158 111 107"
+}

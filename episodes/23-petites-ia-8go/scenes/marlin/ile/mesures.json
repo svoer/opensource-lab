@@ -1,0 +1,21 @@
+{
+ "test": "a3-ile",
+ "modele": "marlin",
+ "duree_s": 192,
+ "tokens_generes": 5443,
+ "essais": 13,
+ "reussis": 9,
+ "fichiers": [
+  "light.js",
+  "island.js",
+  "trunk.js",
+  "crown.js",
+  "water.js",
+  "clouds.js",
+  "islets.js",
+  "petals.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 436, black pixels: 0 %, white pixels: 0 %, mean colour rgb: 201,157,144, distinct colours: 412\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 230 147 98 | 218 133 119 | 221 157 112 // 214 175 176 | 149 139 117 | 217 180 177 // 216 179 181 | 146 147 145 | 195 155 172"
+}
