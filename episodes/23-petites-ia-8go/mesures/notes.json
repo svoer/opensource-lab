@@ -1,0 +1,103 @@
+{
+ "marlin": {
+  "logique": [
+   10,
+   12
+  ],
+  "code": [
+   0,
+   9
+  ],
+  "detail": {
+   "code-bogue": 0,
+   "code-durees": 0,
+   "code-journal": 0,
+   "logique-disque": 2,
+   "logique-freres": 2,
+   "logique-remise": 3,
+   "logique-train": 3
+  },
+  "a_relire": [
+   [
+    "logique-freres",
+    3,
+    " sœurs, et que Julie est l'une d'elles, alors il y a une autre sœur. Julie a donc 2 sœurs."
+   ],
+   [
+    "logique-disque",
+    3,
+    ""
+   ]
+  ],
+  "code_simple": [
+   9,
+   10
+  ],
+  "code_total": [
+   9,
+   19
+  ]
+ },
+ "qwen": {
+  "logique": [
+   11,
+   12
+  ],
+  "code": [
+   3,
+   9
+  ],
+  "detail": {
+   "code-bogue": 0,
+   "code-durees": 0,
+   "code-journal": 3,
+   "logique-disque": 3,
+   "logique-freres": 2,
+   "logique-remise": 3,
+   "logique-train": 3
+  },
+  "a_relire": [
+   [
+    "logique-freres",
+    1,
+    "oit les mêmes sœurs (Julie et ses sœurs), donc si chaque frère a 2 sœurs, Julie a 2 sœurs."
+   ]
+  ],
+  "code_simple": [
+   9,
+   10
+  ],
+  "code_total": [
+   12,
+   19
+  ]
+ },
+ "gemma": {
+  "logique": [
+   12,
+   12
+  ],
+  "code": [
+   5,
+   9
+  ],
+  "detail": {
+   "code-bogue": 2,
+   "code-durees": 0,
+   "code-journal": 3,
+   "logique-disque": 3,
+   "logique-freres": 3,
+   "logique-remise": 3,
+   "logique-train": 3
+  },
+  "a_relire": [],
+  "code_simple": [
+   8,
+   10
+  ],
+  "code_total": [
+   13,
+   19
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "epreuve": "code2-doublons",
+  "essai": 1,
+  "ok": true,
+  "s": 9.7,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier `doublons.py` créé avec succès. La fonction `sans_doublons` utilise un ensemble pour suivre les éléments déjà vus et une liste pour préserver l'ordre de première apparition, sans modifier la liste d'origine."
+ },
+ {
+  "epreuve": "code2-doublons",
+  "essai": 2,
+  "ok": true,
+  "s": 9.8,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès. La fonction `sans_doublons` utilise un ensemble pour suivre les éléments déjà vus et une liste pour préserver l'ordre de première apparition."
+ },
+ {
+  "epreuve": "code2-facture",
+  "essai": 1,
+  "ok": true,
+  "s": 13.5,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès. La fonction `ttc(ht, taux=20)` calcule le montant TTC en ajoutant la TVA au montant donné, arrondit à 2 décimales et lève un `ValueError` si le montant est négatif."
+ },
+ {
+  "epreuve": "code2-facture",
+  "essai": 2,
+  "ok": true,
+  "s": 8.2,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier `facture.py` créé avec la fonction `ttc(ht, taux=20)` qui :\n- Vérifie que `ht` est non négatif (lève `ValueError` sinon)\n- Calcule le TTC avec la formule : `ht * (1 + taux/100)`\n- Arrondit le résultat à 2 décimales"
+ },
+ {
+  "epreuve": "code2-motdepasse",
+  "essai": 1,
+  "ok": false,
+  "s": 10.1,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès. La fonction vérifie la longueur (≥12), la présence d'une minuscule, d'une majuscule et d'un chiffre."
+ },
+ {
+  "epreuve": "code2-motdepasse",
+  "essai": 2,
+  "ok": false,
+  "s": 10.6,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès. La fonction vérifie :\n- Longueur ≥ 12 caractères\n- Au moins une minuscule\n- Au moins une majuscule\n- Au moins un chiffre"
+ },
+ {
+  "epreuve": "code2-tailles",
+  "essai": 1,
+  "ok": true,
+  "s": 19.4,
+  "outils": 1,
+  "fin": 0,
+  "reponse": ""
+ },
+ {
+  "epreuve": "code2-tailles",
+  "essai": 2,
+  "ok": true,
+  "s": 11.7,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès. La fonction `lisible()` convertit les octets en taille lisible avec une décimale, en utilisant 1024 comme facteur de conversion pour les unités (o, Ko, Mo, Go)."
+ },
+ {
+  "epreuve": "code2-stock",
+  "essai": 1,
+  "ok": true,
+  "s": 8.0,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Corrigé. La méthode `retirer` vérifie maintenant si le stock actuel est inférieur à la quantité demandée. Si c'est le cas, elle lève une `ValueError` avec un message explicite indiquant le stock disponible et la quantité demandée."
+ },
+ {
+  "epreuve": "code2-stock",
+  "essai": 2,
+  "ok": true,
+  "s": 10.3,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Corrigé. La méthode `retirer` vérifie maintenant si le stock est suffisant avant de modifier la quantité. Si on retire plus que disponible, elle lève une `ValueError` sans toucher au stock."
+ },
+ {
+  "epreuve": "code2-moyennes",
+  "essai": 1,
+  "ok": false,
+  "s": 11.8,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Fichier `moyennes.py` créé avec succès. La fonction `moyennes(chemin)` lit le CSV séparé par `;`, convertit les notes (séparées par `,`) en float, calcule la moyenne par élève et retourne un dictionnaire avec les moyennes arrondies à 1 décimale."
+ },
+ {
+  "epreuve": "code2-moyennes",
+  "essai": 2,
+  "ok": true,
+  "s": 8.6,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès. La fonction `moyennes(chemin)` lit le CSV, convertit les notes (virgule décimale) et renvoie un dictionnaire avec les moyennes arrondies à 1 décimale."
+ }
+]

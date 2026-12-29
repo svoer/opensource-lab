@@ -1,0 +1,40 @@
+{
+ "modele": "gemma",
+ "contexte": 32768,
+ "vram_mio": 3648,
+ "essais": [
+  {
+   "q": "Écris une histoire de 600 mots",
+   "tokens": 700,
+   "tok_s": 75.6
+  },
+  {
+   "q": "Écris une histoire de 600 mots",
+   "tokens": 700,
+   "tok_s": 75.2
+  },
+  {
+   "q": "Écris en Python une classe de ",
+   "tokens": 700,
+   "tok_s": 74.9
+  },
+  {
+   "q": "Écris en Python une classe de ",
+   "tokens": 700,
+   "tok_s": 75.7
+  },
+  {
+   "q": "Explique en détail comment fon",
+   "tokens": 700,
+   "tok_s": 76.3
+  },
+  {
+   "q": "Explique en détail comment fon",
+   "tokens": 700,
+   "tok_s": 73.6
+  }
+ ],
+ "tok_s_moyen": 75.2,
+ "lecture_tokens": 7350,
+ "lecture_tok_s": 3013
+}

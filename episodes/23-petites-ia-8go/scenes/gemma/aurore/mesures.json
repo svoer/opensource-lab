@@ -1,0 +1,20 @@
+{
+ "test": "a1-aurore",
+ "modele": "gemma",
+ "duree_s": 362,
+ "tokens_generes": 9617,
+ "essais": 9,
+ "reussis": 8,
+ "fichiers": [
+  "sky.js",
+  "mountains.js",
+  "aurora.js",
+  "lake.js",
+  "trees.js",
+  "cabin.js",
+  "snow.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 455, black pixels: 0 %, white pixels: 0 %, mean colour rgb: 72,106,129, distinct colours: 360\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 72 76 120 | 58 65 105 | 40 53 93 // 114 164 175 | 90 149 164 | 91 146 165 // 88 113 118 | 26 85 89 | 66 104 129"
+}

@@ -1,0 +1,59 @@
+{
+ "code-bogue": {
+  "prompt": "Le fichier panier.py contient des erreurs. La remise s'exprime en pourcentage du total, la livraison coûte 5 euros et devient gratuite à partir de 50 euros après remise (50 compris). Un panier vide coûte 0. Corrige panier.py sans changer le nom des fonctions.",
+  "fichiers": {
+   "panier.py": "def total(articles):\n    s = 0\n    for prix, quantite in articles:\n        s += prix + quantite\n    return s\n\ndef a_payer(articles, remise=0):\n    t = total(articles) - remise\n    if t > 50:\n        return round(t, 2)\n    return round(t + 5, 2)\n"
+  },
+  "test": "from panier import total, a_payer\ndef test_total(): assert total([(10, 2), (3, 1)]) == 23\ndef test_remise(): assert a_payer([(100, 1)], 10) == 90\ndef test_seuil(): assert a_payer([(50, 1)]) == 50\ndef test_livraison(): assert a_payer([(20, 1)]) == 25\ndef test_seuil_remise(): assert a_payer([(52, 1)], 10) == 51.8\ndef test_vide(): assert a_payer([]) == 0\n",
+  "essais": 1
+ },
+ "code-durees": {
+  "prompt": "Crée le fichier durees.py avec une fonction en_secondes(texte) qui convertit une durée comme « 1h30 », « 45min », « 2h », « 1h05min10s » ou « 30s » en secondes. Les espaces et les majuscules sont acceptés. Dans « 1h30 », 30 veut dire 30 minutes. Un texte invalide ou vide lève ValueError.",
+  "test": "import pytest\nfrom durees import en_secondes as f\n@pytest.mark.parametrize('t,s', [('1h30', 5400), ('45min', 2700), ('2h', 7200), ('1h05min10s', 3910), ('30s', 30), (' 1H 30 ', 5400)])\ndef test_ok(t, s): assert f(t) == s\n@pytest.mark.parametrize('t', ['', 'abc', '1x'])\ndef test_non(t):\n    with pytest.raises(ValueError): f(t)\n",
+  "essais": 1
+ },
+ "code-journal": {
+  "prompt": "Crée le fichier journal.py avec une fonction resume(chemin) qui lit un journal dont chaque ligne ressemble à « 2026-12-29 18:02:11 ERREUR disque plein ». Elle renvoie un dictionnaire {niveau: nombre de lignes}. Les lignes vides ou mal formées sont ignorées. Regarde exemple.log pour le format.",
+  "fichiers": {
+   "exemple.log": "2026-12-29 18:02:11 ERREUR disque plein\n2026-12-29 18:02:15 INFO relance\n\nligne cassée\n2026-12-29 18:03:00 INFO tout va bien\n"
+  },
+  "test": "from journal import resume\ndef test_resume(tmp_path):\n    p = tmp_path / 'a.log'\n    p.write_text('2026-12-29 18:02:11 ERREUR disque plein\\n2026-12-29 18:02:15 INFO relance\\n\\nligne cassée\\n2026-12-30 08:00:00 ALERTE chaud\\n2026-12-30 08:01:00 INFO ok\\n', encoding='utf-8')\n    assert dict(resume(str(p))) == {'ERREUR': 1, 'INFO': 2, 'ALERTE': 1}\ndef test_vide(tmp_path):\n    p = tmp_path / 'b.log'; p.write_text(''); assert dict(resume(str(p))) == {}\n",
+  "essais": 1
+ },
+ "code2-doublons": {
+  "prompt": "Crée le fichier doublons.py avec une fonction sans_doublons(liste) qui renvoie une nouvelle liste sans les doublons, en gardant l'ordre de première apparition. La liste d'origine ne doit pas être modifiée.",
+  "test": "from doublons import sans_doublons as f\ndef test_a(): assert f([3,1,3,2,1]) == [3,1,2]\ndef test_b():\n    l=[1,1]; f(l); assert l == [1,1]\ndef test_c(): assert f([]) == []\n",
+  "essais": 1
+ },
+ "code2-facture": {
+  "prompt": "Crée le fichier facture.py avec une fonction ttc(ht, taux=20) qui ajoute la TVA, taux en pourcentage, et arrondit à 2 décimales. Un montant négatif lève ValueError.",
+  "test": "import pytest\nfrom facture import ttc\ndef test_a(): assert ttc(100) == 120\ndef test_b(): assert ttc(19.99, 5.5) == 21.09\ndef test_c():\n    with pytest.raises(ValueError): ttc(-1)\n",
+  "essais": 1
+ },
+ "code2-motdepasse": {
+  "prompt": "Crée le fichier motdepasse.py avec une fonction solide(texte) qui renvoie True si le mot de passe a au moins 12 caractères, une minuscule, une majuscule et un chiffre, sinon False.",
+  "test": "from motdepasse import solide as f\ndef test_a(): assert f('Bonjour12345') is True\ndef test_b(): assert f('Bonjour1234') is False\ndef test_c(): assert f('bonjour123456') is False\ndef test_d(): assert f('BonjourBonjour') is False\n",
+  "essais": 1
+ },
+ "code2-tailles": {
+  "prompt": "Crée le fichier tailles.py avec une fonction lisible(octets) qui renvoie une taille lisible, avec 1 Ko = 1024 octets et une décimale : 500 donne '500 o', 1536 donne '1.5 Ko', 1048576 donne '1.0 Mo', 1073741824 donne '1.0 Go'.",
+  "test": "from tailles import lisible as f\ndef test_a(): assert f(500) == '500 o'\ndef test_b(): assert f(1536) == '1.5 Ko'\ndef test_c(): assert f(1048576) == '1.0 Mo'\ndef test_d(): assert f(5*1073741824) == '5.0 Go'\ndef test_e(): assert f(0) == '0 o'\n",
+  "essais": 1
+ },
+ "code2-stock": {
+  "prompt": "Le fichier stock.py contient une erreur : quand on retire plus que le stock, la quantité devient négative. Corrige retirer pour qu'elle lève ValueError dans ce cas, sans modifier le stock.",
+  "test": "import pytest\nfrom stock import Stock\ndef test_a():\n    s=Stock(); s.ajouter('vis',5); s.retirer('vis',5); assert s.quantite('vis') == 0\ndef test_b():\n    s=Stock(); s.ajouter('vis',5)\n    with pytest.raises(ValueError): s.retirer('vis',6)\n    assert s.quantite('vis') == 5\ndef test_c():\n    with pytest.raises(ValueError): Stock().retirer('clou',1)\n",
+  "essais": 1,
+  "fichiers": {
+   "stock.py": "class Stock:\n    def __init__(self):\n        self.q = {}\n\n    def ajouter(self, nom, n):\n        self.q[nom] = self.q.get(nom, 0) + n\n\n    def retirer(self, nom, n):\n        self.q[nom] = self.q.get(nom, 0) - n\n\n    def quantite(self, nom):\n        return self.q.get(nom, 0)\n"
+  }
+ },
+ "code2-moyennes": {
+  "prompt": "Crée le fichier moyennes.py avec une fonction moyennes(chemin) qui lit un CSV séparé par des points-virgules, avec les colonnes eleve et note, et renvoie {élève: moyenne arrondie à 1 décimale}. Les notes utilisent la virgule, comme 12,5. Regarde notes.csv.",
+  "test": "from moyennes import moyennes\ndef test_a(tmp_path):\n    p=tmp_path/'n.csv'; p.write_text('eleve;note\\nZoé;12,5\\nMax;8\\nZoé;15\\n',encoding='utf-8'); assert moyennes(str(p)) == {'Zoé': 13.8, 'Max': 8.0}\n",
+  "essais": 1,
+  "fichiers": {
+   "notes.csv": "eleve;note\nLéa;14,5\nTom;9\nLéa;11\n"
+  }
+ }
+}

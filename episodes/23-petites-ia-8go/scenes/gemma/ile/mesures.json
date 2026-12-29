@@ -1,0 +1,21 @@
+{
+ "test": "a3-ile",
+ "modele": "gemma",
+ "duree_s": 379,
+ "tokens_generes": 10082,
+ "essais": 10,
+ "reussis": 9,
+ "fichiers": [
+  "light.js",
+  "island.js",
+  "trunk.js",
+  "crown.js",
+  "water.js",
+  "clouds.js",
+  "islets.js",
+  "petals.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 451, black pixels: 0 %, white pixels: 0 %, mean colour rgb: 201,155,141, distinct colours: 424\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 230 146 96 | 221 135 120 | 239 169 117 // 214 175 176 | 157 147 124 | 208 173 167 // 215 178 181 | 126 116 116 | 196 155 172"
+}

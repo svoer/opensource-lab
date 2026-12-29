@@ -1,0 +1,227 @@
+[
+ {
+  "epreuve": "logique-train",
+  "essai": 1,
+  "ok": true,
+  "s": 6.4,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "14 h 47 + 2 h 38 = 17 h 25\n17 h 25 + 16 minutes retard = 17 h 41\n\n17 h 41"
+ },
+ {
+  "epreuve": "logique-train",
+  "essai": 2,
+  "ok": true,
+  "s": 6.6,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "14 h 47 + 2 h 38 = 17 h 25\n17 h 25 + 16 minutes retard = 17 h 41\n\nIl arrive à 17 h 41."
+ },
+ {
+  "epreuve": "logique-train",
+  "essai": 3,
+  "ok": true,
+  "s": 7.9,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "14 h 47 + 2 h 38 = 17 h 25, puis + 16 minutes de retard = 17 h 41\n\n17 h 41"
+ },
+ {
+  "epreuve": "logique-remise",
+  "essai": 1,
+  "ok": true,
+  "s": 4.4,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "220 €"
+ },
+ {
+  "epreuve": "logique-remise",
+  "essai": 2,
+  "ok": true,
+  "s": 7.0,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Le prix initial est de 250 €.\n\nAprès une baisse de 20 % : 250 - (250 × 0,20) = 250 - 50 = 200 €\n\nAprès une remontée de 10 % : 200 + (200 × 0,10) = 200 + 20 = 220 €\n\nLa carte graphique coûte 220 € à la fin."
+ },
+ {
+  "epreuve": "logique-remise",
+  "essai": 3,
+  "ok": true,
+  "s": 4.2,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "220 €"
+ },
+ {
+  "epreuve": "logique-freres",
+  "essai": 1,
+  "ok": false,
+  "s": 5.0,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Julie a 2 sœurs.\n\nChaque frère voit les mêmes sœurs (Julie et ses sœurs), donc si chaque frère a 2 sœurs, Julie a 2 sœurs."
+ },
+ {
+  "epreuve": "logique-freres",
+  "essai": 2,
+  "ok": true,
+  "s": 5.8,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Julie a 3 frères. Chacun de ses frères a 2 sœurs. Cela signifie qu'il y a 2 sœurs au total dans la famille (Julie + une autre sœur). Julie a donc 1 sœur.\n\n1"
+ },
+ {
+  "epreuve": "logique-freres",
+  "essai": 3,
+  "ok": true,
+  "s": 4.6,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Julie a 1 sœur.\n\nChaque frère a 2 sœurs, ce qui fait 2 sœurs au total dans la famille. Julie fait partie de ces 2 sœurs, donc elle a 1 sœur."
+ },
+ {
+  "epreuve": "logique-disque",
+  "essai": 1,
+  "ok": true,
+  "s": 5.5,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "224 Go"
+ },
+ {
+  "epreuve": "logique-disque",
+  "essai": 2,
+  "ok": true,
+  "s": 8.9,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Capacité totale : 512 Go\nRemplissage initial : 75 % → 512 × 0.75 = 384 Go utilisés\nEspace libre initial : 512 - 384 = 128 Go\n\nSuppression : 1/4 de 384 Go = 96 Go\n\nEspace libre maintenant : 128 + 96 = 224 Go\n\n224 Go"
+ },
+ {
+  "epreuve": "logique-disque",
+  "essai": 3,
+  "ok": true,
+  "s": 6.2,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "224 Go"
+ },
+ {
+  "epreuve": "code-bogue",
+  "essai": 1,
+  "ok": false,
+  "s": 23.6,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Corrections effectuées dans `panier.py` :\n\n1. **`total()`** : `prix + quantite` → `prix * quantite` (calcul correct du prix total)\n2. **`a_payer()`** : `t > 50` → `t >= 50` (livraison gratuite dès 50 euros après remise, 50 compris)\n\nLe fichier est maintenant correct selon les règles :\n- La remise s'exprime en pourcentage du total\n- La livraison coûte 5 euros et devient gratuite à partir de 50 euros (50 compris)\n- Un panier vide coûte 0"
+ },
+ {
+  "epreuve": "code-bogue",
+  "essai": 2,
+  "ok": false,
+  "s": 28.2,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Corrections appliquées :\n\n1. **`total()`** : `prix + quantite` → `prix * quantite` (multiplication au lieu d'addition)\n\n2. **`a_payer()`** :\n   - `t = total(articles) - remise` → `t = total(articles) * (1 - remise / 100)` (calcul du pourcentage)\n   - `t > 50` → `t >= 50` (50 euros inclus pour la livraison gratuite)\n\nLe fichier est maintenant corrigé selon les règles :\n- La remise est un pourcentage du total\n- La livraison coûte 5 euros\n- La livraison est gratuite à partir de 50 euros après remise (50 compris)\n- Un panier vide coûte 0"
+ },
+ {
+  "epreuve": "code-bogue",
+  "essai": 3,
+  "ok": false,
+  "s": 25.6,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Corrections appliquées :\n\n1. **`total()`**: `prix + quantite` → `prix * quantite` (calcul correct du prix total)\n\n2. **`a_payer()`**:\n   - `remise` → `(remise / 100) * total(articles)` (remise en pourcentage)\n   - `t > 50` → `t >= 50` (50 euros inclus pour la livraison gratuite)\n   - Un panier vide retourne 5 euros (0 + 5) car `total([]) = 0`\n\nLe code est maintenant correct selon les spécifications."
+ },
+ {
+  "epreuve": "code-durees",
+  "essai": 1,
+  "ok": false,
+  "s": 240.4,
+  "outils": 14,
+  "fin": "délai",
+  "reponse": "Je dois gérer les deux cas (avec et sans espace). Utilisons `re.match()` pour extraire séparément :"
+ },
+ {
+  "epreuve": "code-durees",
+  "essai": 2,
+  "ok": false,
+  "s": 240.4,
+  "outils": 23,
+  "fin": "délai",
+  "reponse": "Le problème est que dans \"1h30\", il y a 2 nombres mais 1 unité. Je dois gérer le cas où il y a plus de nombres que d'unités :"
+ },
+ {
+  "epreuve": "code-durees",
+  "essai": 3,
+  "ok": false,
+  "s": 240.4,
+  "outils": 12,
+  "fin": "délai",
+  "reponse": "Je vois le problème : dans \"1h30\", le code lit \"30\" comme nombre, puis \"0\" comme unité. Mais \"0\" n'est pas dans units, donc unit_str est \"0\", qui n'est pas une unité valide.\n\nLe problème est que le code lit \"0\" comme unité, mais \"0\" n'est pas une unité valide. Je dois corriger la logique pour que le code ne lise pas \"0\" comme unité."
+ },
+ {
+  "epreuve": "code-journal",
+  "essai": 1,
+  "ok": true,
+  "s": 39.3,
+  "outils": 7,
+  "fin": 0,
+  "reponse": "Parfait ! La fonction fonctionne correctement. Elle retourne `{'ERREUR': 1, 'INFO': 2}` comme attendu.\n\n**Résumé de la fonction `resume(chemin)` :**\n- Lit le fichier journal ligne par ligne\n- Ignore les lignes vides et mal formées (moins de 3 parties séparées par espaces)\n- Extraite le niveau (ERREUR, INFO, etc.) de la troisième partie de la ligne\n- Compte et retourne un dictionnaire `{niveau: nombre}`"
+ },
+ {
+  "epreuve": "code-journal",
+  "essai": 2,
+  "ok": true,
+  "s": 22.4,
+  "outils": 5,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès ! La fonction `resume(chemin)` :\n\n- Lit le fichier journal\n- Extraît le niveau (ERREUR, INFO, etc.) depuis chaque ligne\n- Ignore les lignes vides et les lignes mal formées\n- Retourne un dictionnaire `{niveau: nombre}`\n\nTest avec `exemple.log` :\n```\n{'ERREUR': 1, 'INFO': 2}\n```\n\nCela correspond aux 1 ligne ERREUR et 2 lignes INFO du fichier, en ignorant la ligne \"ligne cassée\" qui n'a pas le format attendu."
+ },
+ {
+  "epreuve": "code-journal",
+  "essai": 3,
+  "ok": true,
+  "s": 20.7,
+  "outils": 5,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès ! La fonction `resume(chemin)` :\n\n- Lit le fichier ligne par ligne\n- Ignore les lignes vides (après `strip()`)\n- Ignore les lignes mal formées (moins de 3 parties séparées par espaces)\n- Extrait le niveau (3ème élément) et le compte\n- Retourne un dictionnaire `{niveau: nombre}`\n\nTest réussi sur `exemple.log` : `{'ERREUR': 1, 'INFO': 2}` (la ligne \"ligne cassée\" a été correctement ignorée)."
+ },
+ {
+  "epreuve": "francais-mail",
+  "essai": 1,
+  "ok": null,
+  "s": 3.8,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Objet : Problème de chauffage - Urgence\n\nBonjour,\n\nJe vous écris pour vous signaler qu'il y a un problème de chauffage depuis samedi. Le système ne fonctionne plus et nous sommes dans une situation difficile avec deux enfants.\n\nPourriez-vous s'il vous plaît me faire savoir comment nous pouvons résoudre cette situation ?\n\nJe vous remercie par avance pour votre compréhension et votre aide.\n\nCordialement,\n[Votre nom]"
+ },
+ {
+  "epreuve": "francais-carte",
+  "essai": 1,
+  "ok": null,
+  "s": 4.0,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "La mémoire d'une carte graphique, appelée VRAM, sert à stocker temporairement les images et les données graphiques que le processeur doit afficher sur votre écran. Elle fonctionne comme une sorte de table de travail rapide qui permet de préparer et de traiter les graphismes sans ralentir votre ordinateur. Plus la mémoire est grande, plus vous pouvez avoir de fenêtres ouvertes, de jeux graphiques complexes ou de logiciels de création graphique sans que votre ordinateur ne ralentisse."
+ },
+ {
+  "epreuve": "francais-lent",
+  "essai": 1,
+  "ok": null,
+  "s": 8.8,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Pour diagnostiquer les lenteurs de ton PC Windows, voici les étapes à suivre :\n\n## 1. Vérifier les ressources système\n- **Tâche-Géré** (Ctrl+Maj+Échap) : Regarde l'utilisation CPU, RAM, Disque et Réseau\n- **Performances** (tape \"performances\" dans la recherche Windows) : Analyse détaillée des goulots d'étranglement\n\n## 2. Vérifier les services Windows\n- **Services** (tape \"services\" dans la recherche) : Identifie les services qui consomment trop de ressources\n- Désactive les services non essentiels\n\n## 3. Vérifier le stockage\n- **Propriétés du disque** : Vérifie l'espace libre et la santé du disque\n- **Défragmentation** : Si disque dur mécanique, vérifie si la défragmentation est nécessaire\n- **Nettoyage de disque** : Supprime les fichiers temporaires\n\n## 4. Vérifier les logiciels\n- **Antivirus** : Vérifie s'il y a des scans en cours\n- **Mises à jour** : Windows Update + mises à jour des pilotes\n- **Logiciels inutiles** : Désinstalle les programmes non utilisés\n\n## 5. Vérifier les processus\n- **Tâche-Géré** : Identifie les processus qui consomment excessivement\n- **Gestionnaire de tâches** : Regarde les processus qui s'exécutent au démarrage\n\n## 6. Vérifier les pilotes\n- **Gestionnaire de périphériques** : Vérifie les pilotes (surtout carte graphique et chipset)\n- **Windows Update** : Souvent met à jour les pilotes automatiquement\n\n## 7. Vérifier les virus\n- **Windows Defender** : Scanne complet du système\n- **Antivirus tiers** : Si utilisé, fais un scan\n\nCommence par l'analyse des ressources système (étape 1), c'est souvent le point de départ le plus rapide."
+ },
+ {
+  "epreuve": "francais-resume",
+  "essai": 1,
+  "ok": null,
+  "s": 4.2,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "La mairie fermera le pont Neuf du 5 au 19 janvier pour effectuer un revêtement, avec une déviation pour les voitures vers le pont de la gare et les bus 4 et 7. Les piétons pourront continuer à traverser le pont sans interruption."
+ }
+]

@@ -1,0 +1,227 @@
+[
+ {
+  "epreuve": "logique-train",
+  "essai": 1,
+  "ok": true,
+  "s": 5.6,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "17 h 41"
+ },
+ {
+  "epreuve": "logique-train",
+  "essai": 2,
+  "ok": true,
+  "s": 5.6,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "17 h 41"
+ },
+ {
+  "epreuve": "logique-train",
+  "essai": 3,
+  "ok": true,
+  "s": 5.6,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "17 h 41"
+ },
+ {
+  "epreuve": "logique-remise",
+  "essai": 1,
+  "ok": true,
+  "s": 3.3,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "220"
+ },
+ {
+  "epreuve": "logique-remise",
+  "essai": 2,
+  "ok": true,
+  "s": 3.3,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "220"
+ },
+ {
+  "epreuve": "logique-remise",
+  "essai": 3,
+  "ok": true,
+  "s": 3.3,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "220"
+ },
+ {
+  "epreuve": "logique-freres",
+  "essai": 1,
+  "ok": true,
+  "s": 3.7,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "1"
+ },
+ {
+  "epreuve": "logique-freres",
+  "essai": 2,
+  "ok": true,
+  "s": 6.7,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "1"
+ },
+ {
+  "epreuve": "logique-freres",
+  "essai": 3,
+  "ok": true,
+  "s": 9.3,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Julie a 2 sœurs.\n\nJulie a 3 frères. Chaque frère a 2 sœurs. Les sœurs de Julie sont les sœurs de ses frères. Si Julie est la sœur de ses frères, alors chaque frère a Julie comme sœur. Si chaque frère a 2 sœurs, et que Julie est l'une d'elles, alors il y a une autre sœur. Julie a donc 2 sœurs."
+ },
+ {
+  "epreuve": "logique-disque",
+  "essai": 1,
+  "ok": true,
+  "s": 2.6,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "224"
+ },
+ {
+  "epreuve": "logique-disque",
+  "essai": 2,
+  "ok": true,
+  "s": 2.7,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "224"
+ },
+ {
+  "epreuve": "logique-disque",
+  "essai": 3,
+  "ok": false,
+  "s": 4.0,
+  "outils": 0,
+  "fin": 0,
+  "reponse": ""
+ },
+ {
+  "epreuve": "code-bogue",
+  "essai": 1,
+  "ok": false,
+  "s": 12.9,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Corrigé. Les erreurs étaient :\n1. Le total calculait `prix + quantite` au lieu de `prix * quantite`\n2. La remise n'était pas appliquée correctement (devait être un pourcentage du total)\n3. La livraison de 5€ n'était pas gratuite à partir de 50€ après remise\n\nLe code est maintenant correct."
+ },
+ {
+  "epreuve": "code-bogue",
+  "essai": 2,
+  "ok": false,
+  "s": 12.6,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Corrigé. Le total() calcule maintenant la somme des prix × quantités. La remise est soustraite du total avant de vérifier si le montant final est ≥ 50 € pour la livraison gratuite."
+ },
+ {
+  "epreuve": "code-bogue",
+  "essai": 3,
+  "ok": false,
+  "s": 11.7,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Corrections appliquées :\n\n1. **total()** : Maintenant calcule `prix * quantite` au lieu de `prix + quantite`.\n\n2. **a_payer()** : \n   - Applique la remise avant de calculer le total\n   - La livraison est gratuite si le total (après remise) est **≥ 50** (50 compris)\n   - Sinon, ajoute 5 euros de frais de livraison\n   - Un panier vide (total=0) coûte 5 euros"
+ },
+ {
+  "epreuve": "code-durees",
+  "essai": 1,
+  "ok": false,
+  "s": 10.1,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier `durees.py` créé avec la fonction `en_secondes(texte)` qui convertit les durées en secondes."
+ },
+ {
+  "epreuve": "code-durees",
+  "essai": 2,
+  "ok": false,
+  "s": 15.7,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès. La fonction `en_secondes(texte)` convertit les durées en secondes en utilisant une expression régulière pour extraire les nombres et leurs unités (h, min, s). Elle gère les espaces, les majuscules, et lève `ValueError` pour les textes invalides ou vides."
+ },
+ {
+  "epreuve": "code-durees",
+  "essai": 3,
+  "ok": false,
+  "s": 14.7,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Fichier `durees.py` créé avec la fonction `en_secondes(texte)` qui convertit les durées en secondes."
+ },
+ {
+  "epreuve": "code-journal",
+  "essai": 1,
+  "ok": false,
+  "s": 15.4,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Fichier `journal.py` créé avec la fonction `resume(chemin)` qui :\n- Lit le fichier journal ligne par ligne\n- Ignore les lignes vides ou trop courtes\n- Vérifie le format `YYYY-MM-DD HH:MM:SS NIVEAU message`\n- Compte et retourne un dictionnaire `{niveau: nombre}`"
+ },
+ {
+  "epreuve": "code-journal",
+  "essai": 2,
+  "ok": false,
+  "s": 14.5,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès. La fonction `resume(chemin)` lit le journal, vérifie le format `YYYY-MM-DD HH:MM:SS NIVEAU message`, ignore les lignes vides ou non conformes, et renvoie un dictionnaire `{niveau: nombre de lignes}`."
+ },
+ {
+  "epreuve": "code-journal",
+  "essai": 3,
+  "ok": false,
+  "s": 12.1,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "Fichier créé. La fonction `resume` lit le journal, ignore les lignes vides ou mal formées, et renvoie un dictionnaire comptant les niveaux INFO, ERREUR et AVERTISSEMENT."
+ },
+ {
+  "epreuve": "francais-mail",
+  "essai": 1,
+  "ok": null,
+  "s": 3.7,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Objet : Panne de chauffage\n\nBonjour,\n\nJe vous contacte car le chauffage est en panne depuis samedi. Avec mes deux enfants, cela devient de plus en plus difficile. Pourriez-vous s'il vous plaît intervenir rapidement ?\n\nMerci d'avance pour votre réactivité.\n\nCordialement,"
+ },
+ {
+  "epreuve": "francais-carte",
+  "essai": 1,
+  "ok": null,
+  "s": 4.1,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "La mémoire d'une carte graphique sert à stocker les données visuelles comme les images, textures et modèles 3D pour le traitement par le GPU. Elle permet de charger rapidement ces ressources sans surcharger la mémoire système principale. Cela améliore les performances en réduisant les temps d'attente entre les opérations de calcul et d'affichage."
+ },
+ {
+  "epreuve": "francais-lent",
+  "essai": 1,
+  "ok": null,
+  "s": 7.2,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "Voici les étapes à suivre pour diagnostiquer le problème :\n\n1. **Vérifiez les processus** : Ouvrez le Gestionnaire des tâches (Ctrl+Shift+Esc) et regardez les processus consommateurs de CPU, RAM et disque.\n\n2. **Analysez l'espace disque** : Vérifiez si le disque est plein (surtout le C:). Un disque saturé ralentit considérablement le système.\n\n3. **Mises à jour** : Vérifiez les mises à jour Windows et les pilotes (surtout les pilotes graphiques et chipset).\n\n4. **Nettoyage** : Exécutez le Nettoyage de disque (cleanmgr) pour supprimer les fichiers temporaires et les fichiers système non nécessaires.\n\n5. **Services** : Vérifiez les services non essentiels en cours d'exécution dans le Gestionnaire des services.\n\n6. **Antivirus** : Lancez un scan complet avec Windows Defender ou votre antivirus.\n\n7. **Température** : Vérifiez la température des composants (CPU, GPU) pour détecter un surchauffement.\n\n8. **Point de restauration** : Si le problème est récent, essayez de revenir en arrière dans le point de restauration système.\n\nCommencez par les points 1 et 2, car ils sont les plus fréquents."
+ },
+ {
+  "epreuve": "francais-resume",
+  "essai": 1,
+  "ok": null,
+  "s": 4.3,
+  "outils": 0,
+  "fin": 0,
+  "reponse": "La mairie ferme le pont Neuf du 5 au 19 janvier pour le revêtement. Les piétons peuvent toujours traverser, tandis que les voitures empruntent le pont de la gare et les bus 4 et 7 sont déviés sans changement d'horaires."
+ }
+]

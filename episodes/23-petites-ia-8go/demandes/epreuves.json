@@ -1,0 +1,52 @@
+{
+ "logique-train": {
+  "prompt": "Réponds sans utiliser d'outil. Termine par une dernière ligne qui contient seulement la réponse. Un train part à 14 h 47 et roule 2 h 38. Il a 16 minutes de retard à l'arrivée. À quelle heure arrive-t-il ?",
+  "reponse": "17\\s*(h|:)\\s*41"
+ },
+ "logique-remise": {
+  "prompt": "Réponds sans utiliser d'outil. Termine par une dernière ligne qui contient seulement la réponse. Une carte graphique coûte 250 €. Son prix baisse de 20 %, puis remonte de 10 %. Combien coûte-t-elle à la fin, en euros ?",
+  "reponse": "\\b220\\b"
+ },
+ "logique-freres": {
+  "prompt": "Réponds sans utiliser d'outil. Termine par une dernière ligne qui contient seulement la réponse. Julie a 3 frères. Chacun de ses frères a 2 sœurs. Combien de sœurs a Julie ?",
+  "reponse": "\\b(1|une)\\b"
+ },
+ "logique-disque": {
+  "prompt": "Réponds sans utiliser d'outil. Termine par une dernière ligne qui contient seulement la réponse. Un disque contient 512 Go. Il est rempli à 75 %. Je supprime un quart de ce qui est stocké. Combien de Go sont libres maintenant ?",
+  "reponse": "\\b224\\b"
+ },
+ "code-bogue": {
+  "prompt": "Le fichier panier.py contient des erreurs. La remise s'exprime en pourcentage du total, la livraison coûte 5 euros et devient gratuite à partir de 50 euros après remise (50 compris). Un panier vide coûte 0. Corrige panier.py sans changer le nom des fonctions.",
+  "fichiers": {
+   "panier.py": "def total(articles):\n    s = 0\n    for prix, quantite in articles:\n        s += prix + quantite\n    return s\n\ndef a_payer(articles, remise=0):\n    t = total(articles) - remise\n    if t > 50:\n        return round(t, 2)\n    return round(t + 5, 2)\n"
+  },
+  "test": "from panier import total, a_payer\ndef test_total(): assert total([(10, 2), (3, 1)]) == 23\ndef test_remise(): assert a_payer([(100, 1)], 10) == 90\ndef test_seuil(): assert a_payer([(50, 1)]) == 50\ndef test_livraison(): assert a_payer([(20, 1)]) == 25\ndef test_seuil_remise(): assert a_payer([(52, 1)], 10) == 51.8\ndef test_vide(): assert a_payer([]) == 0\n"
+ },
+ "code-durees": {
+  "prompt": "Crée le fichier durees.py avec une fonction en_secondes(texte) qui convertit une durée comme « 1h30 », « 45min », « 2h », « 1h05min10s » ou « 30s » en secondes. Les espaces et les majuscules sont acceptés. Dans « 1h30 », 30 veut dire 30 minutes. Un texte invalide ou vide lève ValueError.",
+  "test": "import pytest\nfrom durees import en_secondes as f\n@pytest.mark.parametrize('t,s', [('1h30', 5400), ('45min', 2700), ('2h', 7200), ('1h05min10s', 3910), ('30s', 30), (' 1H 30 ', 5400)])\ndef test_ok(t, s): assert f(t) == s\n@pytest.mark.parametrize('t', ['', 'abc', '1x'])\ndef test_non(t):\n    with pytest.raises(ValueError): f(t)\n"
+ },
+ "code-journal": {
+  "prompt": "Crée le fichier journal.py avec une fonction resume(chemin) qui lit un journal dont chaque ligne ressemble à « 2026-12-29 18:02:11 ERREUR disque plein ». Elle renvoie un dictionnaire {niveau: nombre de lignes}. Les lignes vides ou mal formées sont ignorées. Regarde exemple.log pour le format.",
+  "fichiers": {
+   "exemple.log": "2026-12-29 18:02:11 ERREUR disque plein\n2026-12-29 18:02:15 INFO relance\n\nligne cassée\n2026-12-29 18:03:00 INFO tout va bien\n"
+  },
+  "test": "from journal import resume\ndef test_resume(tmp_path):\n    p = tmp_path / 'a.log'\n    p.write_text('2026-12-29 18:02:11 ERREUR disque plein\\n2026-12-29 18:02:15 INFO relance\\n\\nligne cassée\\n2026-12-30 08:00:00 ALERTE chaud\\n2026-12-30 08:01:00 INFO ok\\n', encoding='utf-8')\n    assert dict(resume(str(p))) == {'ERREUR': 1, 'INFO': 2, 'ALERTE': 1}\ndef test_vide(tmp_path):\n    p = tmp_path / 'b.log'; p.write_text(''); assert dict(resume(str(p))) == {}\n"
+ },
+ "francais-mail": {
+  "prompt": "Réponds sans utiliser d'outil. Écris un mail court et poli à mon propriétaire : le chauffage est en panne depuis samedi et j'ai deux enfants.",
+  "essais": 1
+ },
+ "francais-carte": {
+  "prompt": "Réponds sans utiliser d'outil. Explique à quelqu'un qui débute, en trois phrases, à quoi sert la mémoire d'une carte graphique.",
+  "essais": 1
+ },
+ "francais-lent": {
+  "prompt": "Réponds sans utiliser d'outil. Mon PC sous Windows est devenu lent depuis hier. Par quoi je commence ?",
+  "essais": 1
+ },
+ "francais-resume": {
+  "prompt": "Réponds sans utiliser d'outil. Résume en deux phrases : « La mairie fermera le pont Neuf du 5 au 19 janvier pour refaire le revêtement. Les piétons pourront toujours traverser. Les voitures passeront par le pont de la gare, et les bus 4 et 7 seront déviés, sans changement d'horaires. »",
+  "essais": 1
+ }
+}

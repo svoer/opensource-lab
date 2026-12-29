@@ -1,0 +1,19 @@
+{
+ "test": "a2-lanternes",
+ "modele": "gemma",
+ "duree_s": 350,
+ "tokens_generes": 10844,
+ "essais": 10,
+ "reussis": 8,
+ "fichiers": [
+  "sky.js",
+  "mountains.js",
+  "water.js",
+  "lanterns.js",
+  "pagoda.js",
+  "floating.js",
+  "camera.js"
+ ],
+ "code": 0,
+ "controle": "NO ERROR\ncanvas: 1, frames drawn: 465, black pixels: 0 %, white pixels: 0 %, mean colour rgb: 208,154,124, distinct colours: 137\nWhat the screen shows, mean rgb of 9 zones, top row then middle row then bottom row: 194 142 123 | 190 143 130 | 190 145 133 // 216 152 113 | 220 156 120 | 223 158 119 // 213 164 128 | 214 165 124 | 211 162 126"
+}

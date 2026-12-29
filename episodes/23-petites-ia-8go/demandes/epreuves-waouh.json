@@ -1,0 +1,10 @@
+{
+ "scene-ocean": {
+  "essais": 2,
+  "prompt": "Crée une scène magnifique : un coucher de soleil sur l'océan. Grand ciel dégradé du violet à l'orange, soleil lumineux avec un halo, vagues sur plusieurs couches qui bougent à des vitesses différentes, reflets du soleil qui scintillent sur l'eau, quelques oiseaux au loin. Écris tout dans un seul fichier index.html : HTML, CSS et JavaScript, sans aucune bibliothèque ni image externe. La scène est animée avec requestAnimationFrame, remplit toute la fenêtre et démarre toute seule. N'affiche aucun texte. Crée le fichier avec ton outil d'écriture."
+ },
+ "scene-espace": {
+  "essais": 2,
+  "prompt": "Crée une scène magnifique : une planète colorée entourée d'un anneau de milliers de particules qui tournent autour d'elle en perspective, devant un ciel étoilé avec des nébuleuses violettes et turquoise. L'anneau passe devant puis derrière la planète. Écris tout dans un seul fichier index.html : HTML, CSS et JavaScript, sans aucune bibliothèque ni image externe. La scène est animée avec requestAnimationFrame, remplit toute la fenêtre et démarre toute seule. N'affiche aucun texte. Crée le fichier avec ton outil d'écriture."
+ }
+}

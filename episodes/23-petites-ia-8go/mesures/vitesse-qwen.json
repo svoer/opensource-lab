@@ -1,0 +1,40 @@
+{
+ "modele": "qwen",
+ "contexte": 32768,
+ "vram_mio": 3542,
+ "essais": [
+  {
+   "q": "Écris une histoire de 600 mots",
+   "tokens": 700,
+   "tok_s": 90.9
+  },
+  {
+   "q": "Écris une histoire de 600 mots",
+   "tokens": 700,
+   "tok_s": 87.4
+  },
+  {
+   "q": "Écris en Python une classe de ",
+   "tokens": 700,
+   "tok_s": 90.0
+  },
+  {
+   "q": "Écris en Python une classe de ",
+   "tokens": 700,
+   "tok_s": 90.1
+  },
+  {
+   "q": "Explique en détail comment fon",
+   "tokens": 700,
+   "tok_s": 90.3
+  },
+  {
+   "q": "Explique en détail comment fon",
+   "tokens": 700,
+   "tok_s": 85.9
+  }
+ ],
+ "tok_s_moyen": 89.1,
+ "lecture_tokens": 7345,
+ "lecture_tok_s": 2059
+}

@@ -1,0 +1,50 @@
+{
+ "vue": [
+  [
+   0,
+   6,
+   44
+  ],
+  [
+   0,
+   15,
+   -30
+  ]
+ ],
+ "scene": "Hundreds of glowing paper lanterns rise into the evening sky above a calm lake, in front of blue mountains and a tall pagoda. The camera is above the water at [0, 6, 44] and looks towards -z. The water is the plane y = 0. The far shore is at z = -45.",
+ "parts": [
+  {
+   "file": "sky.js",
+   "does": "The sky at dusk, the sun is already below the horizon: K.skyDome(new THREE.Vector3(0.2, -0.16, -1), 0xb04a34, 0x3c2360, 0x070b26). Then K.sunLight(new THREE.Vector3(6, 14, -30), 0xffb080, 1.2). Then the recipe \"Stars\" of threejs-recipes with 900 stars, only where y is above 120."
+  },
+  {
+   "file": "mountains.js",
+   "does": "Four rows of mountains, one behind the other, each a flat shape: THREE.ShapeGeometry of a THREE.Shape that goes from x = -190 to x = 190 in steps of 2, with height base + amp * K.noise2(x * 0.022 + row * 31, row * 9) + 3 * K.noise2(x * 0.12, row * 5), and closes at y = -2. Row 0: z = -58, base 1, amp 13, colour 0x1c2344. Row 1: z = -80, base 5, amp 22, colour 0x33366a. Row 2: z = -105, base 9, amp 32, colour 0x5a4c86. Row 3: z = -135, base 12, amp 42, colour 0x8a6296. THREE.MeshBasicMaterial, side THREE.DoubleSide."
+  },
+  {
+   "file": "water.js",
+   "does": "The lake. Use the recipe \"Water with reflections\" of threejs-shaders. DEEP 'vec3(0.008, 0.012, 0.045)', FAR 'vec3(0.20, 0.07, 0.10)', LIGHT1 'vec3(1.0, 0.48, 0.12)', LIGHT2 'vec3(0.30, 0.10, 0.22)', POWER '0.9'."
+  },
+  {
+   "file": "lanterns.js",
+   "does": "The flying paper lanterns. Use the recipe \"Hundreds of lit objects that rise\" of threejs-shaders. N 800, BOX [-62, 62, -42, 26], RISE '58.0', BOTTOM 'vec3(1.0, 0.66, 0.24)', TOP 'vec3(0.92, 0.22, 0.05)', POWER '1.0'."
+  },
+  {
+   "file": "pagoda.js",
+   "does": "A tall pagoda on the far shore, everything in one THREE.Group at [17, 0, -46], scale 1.35. 5 floors: for floor i from 0 to 4, w = 7 - i * 1.05 and y = 1 + i * 3.4. Each floor: a dark red wall BoxGeometry(w, 2.3, w) 0x6a1e1e at y + 1.15; a warm lit band around it BoxGeometry(w * 1.02, 1.0, w * 1.02) with THREE.MeshBasicMaterial of colour new THREE.Color(2.2, 1.15, 0.38) at y + 1.2; a wide roof CylinderGeometry(w * 0.55, w * 1.12, 1.0, 4) of dark blue 0x1c2440, rotation.y = Math.PI / 4, at y + 2.85. At the top a golden needle CylinderGeometry(0.06, 0.2, 4, 8) 0xd8a848. Below, a stone base BoxGeometry(13, 1.2, 13) 0x3a3a48. Also a low dark bank along the shore: BoxGeometry(260, 1.4, 14) 0x12182c at [0, 0, -52], outside the group."
+  },
+  {
+   "file": "floating.js",
+   "does": "Small lanterns that float on the water: 110 positions, x from -45 to 45, z from -38 to 28, at least 5 away from x = 0 when z > 10. For each one, a small paper box in ONE K.instances: BoxGeometry(0.7, 0.7, 0.7), material new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.9, 1.6) }), y = 0.4, a random turn around y, c chosen among 0xffb050, 0xff7a50, 0xffd890, 0xff9ab0. And a flat wooden plate under each one, BoxGeometry(1, 0.1, 1) 0x3a2418 at y = 0.05, in a second K.instances."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera rises slowly among the lanterns: from = [Math.sin(a) * 8, 7 + Math.sin(a) * 3, 44 + Math.cos(a) * 4], to = [Math.sin(a) * 4, 15 + Math.sin(a) * 2, -30]. loop 40, exposure 1.05, bloom 0.7, threshold 0.65."
+  }
+ ],
+ "skills": [
+  "threejs-kit",
+  "threejs-recipes",
+  "threejs-shaders"
+ ]
+}

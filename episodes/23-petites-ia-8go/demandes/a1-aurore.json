@@ -1,0 +1,54 @@
+{
+ "vue": [
+  [
+   0,
+   4,
+   30
+  ],
+  [
+   0,
+   13,
+   -50
+  ]
+ ],
+ "scene": "A huge aurora borealis over a frozen lake at night, with snowy mountains, fir trees and a small lit cabin. The camera stands on the lake at [0, 4, 30] and looks towards -z. The lake is the plane y = 0. Mountains from z = -70 to z = -120. The aurora fills the sky from y = 16 to y = 60.",
+ "parts": [
+  {
+   "file": "sky.js",
+   "does": "The night sky. One THREE.Mesh, SphereGeometry(900, 48, 24), THREE.ShaderMaterial, side THREE.BackSide, depthWrite false. Varying vD = normalize(position). Colour: mix(vec3(0.03, 0.09, 0.16), vec3(0.004, 0.010, 0.035), smoothstep(0.0, 0.5, vD.y)). Then the recipe \"Stars\" of threejs-recipes with 3500 stars. Then a weak moonlight: a THREE.DirectionalLight 0xa8c8ff of intensity 1.1 at [-20, 30, 20] and a THREE.HemisphereLight(0x3fae90, 0x101828, 0.9), both with K.scene.add."
+  },
+  {
+   "file": "mountains.js",
+   "does": "Use the recipe \"Mountains with snow\" of threejs-shaders. snow 0xcfe2f5, rock 0x2c3a52, the other constants as in the recipe."
+  },
+  {
+   "file": "aurora.js",
+   "does": "Use the recipe \"Curtains of light in the sky\" of threejs-shaders. COUNT 5, LOW 'vec3(0.05, 1.0, 0.42)' (green), HIGH 'vec3(0.62, 0.12, 0.95)' (violet), POWER '0.75'."
+  },
+  {
+   "file": "lake.js",
+   "does": "The frozen lake. Use the recipe \"Water with reflections\" of threejs-shaders. DEEP 'vec3(0.008, 0.025, 0.050)', FAR 'vec3(0.02, 0.13, 0.12)', LIGHT1 'vec3(0.06, 0.75, 0.38)', LIGHT2 'vec3(0.34, 0.10, 0.60)', POWER '0.8', CRACKS '0.12'."
+  },
+  {
+   "file": "trees.js",
+   "does": "Snowy fir trees on both shores, following the recipe \"Forest far away\" of threejs-recipes: 170 trees, three cones per tree in ONE K.instances. x from 16 to 75 on the right and from -75 to -16 on the left, z from -62 to -12, height 4 to 10. Dark green cones 0x16382e and 0x1d4a3a, and for each cone a second smaller cone of snow 0xd8e8f5 a little higher (scale 0.72, height + 0.12 * H). Also a snowy bank under the trees on each side: a SphereGeometry(1, 48, 24) scaled [34, 2.2, 32] at [-49, -0.6, -38] and at [49, -0.6, -38], colour 0xc8d8e8, roughness 1."
+  },
+  {
+   "file": "cabin.js",
+   "does": "A small wooden cabin on the left bank, everything in one THREE.Group at [-17, 0.6, -14], turned by rotation.y = 0.5, scale 1.5. Walls: BoxGeometry(5, 2.6, 4) of brown wood 0x5a3a22, centre y = 1.3. Roof: two BoxGeometry(5.8, 0.3, 3.1), one leaning forwards and one backwards (rotation.x = 0.65 and -0.65), at y = 3.4 and z = 1.15 and -1.15, covered with snow 0xe4eef8. A chimney 0x4a4040. On the front (z = 2.02) two bright windows and a door: PlaneGeometry with THREE.MeshBasicMaterial of colour new THREE.Color(3.0, 1.7, 0.6) for the windows. A THREE.PointLight 0xffa048 of intensity 60 and distance 22 in front of the windows."
+  },
+  {
+   "file": "snow.js",
+   "does": "Light snow: K.particles with count 1600, box [70, 34, 60], center [0, 15, 0], color 0xe8f4ff, size 46, fall 0.7, twinkle 0.3."
+  },
+  {
+   "file": "camera.js",
+   "does": "The camera glides slowly above the ice: from = [Math.sin(a) * 9, 4 + Math.sin(a * 2) * 1.2, 30 + Math.cos(a) * 4], to = [Math.sin(a) * 5, 15, -50]. loop 40, exposure 1.1, bloom 0.55, threshold 0.6."
+  }
+ ],
+ "skills": [
+  "threejs-kit",
+  "threejs-recipes",
+  "threejs-shaders"
+ ]
+}

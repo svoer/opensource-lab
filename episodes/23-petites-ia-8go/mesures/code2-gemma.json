@@ -1,0 +1,110 @@
+[
+ {
+  "epreuve": "code2-doublons",
+  "essai": 1,
+  "ok": true,
+  "s": 11.1,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "J'ai créé le fichier `doublons.py` avec la fonction `sans_doublons(liste)` comme demandé."
+ },
+ {
+  "epreuve": "code2-doublons",
+  "essai": 2,
+  "ok": true,
+  "s": 14.8,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Le fichier `doublons.py` a été créé avec la fonction `sans_doublons(liste)` qui répond à vos exigences."
+ },
+ {
+  "epreuve": "code2-facture",
+  "essai": 1,
+  "ok": true,
+  "s": 18.3,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Le fichier `facture.py` a été créé avec la fonction `ttc(ht, taux=20)` qui ajoute la TVA, arrondit le résultat à 2 décimales et lève une `ValueError` si le montant HT est négatif."
+ },
+ {
+  "epreuve": "code2-facture",
+  "essai": 2,
+  "ok": true,
+  "s": 17.7,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Le fichier `facture.py` a été créé avec la fonction `ttc(ht, taux=20)` qui ajoute la TVA, arrondit le résultat à 2 décimales et lève une `ValueError` si le montant HT est négatif."
+ },
+ {
+  "epreuve": "code2-motdepasse",
+  "essai": 1,
+  "ok": false,
+  "s": 21.8,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Le fichier `motdepasse.py` a été créé avec la fonction `est_mot_de_passe_solide` qui vérifie si le mot de passe respecte les critères demandés (longueur >= 12, au moins une minuscule, une majuscule et un chiffre)."
+ },
+ {
+  "epreuve": "code2-motdepasse",
+  "essai": 2,
+  "ok": false,
+  "s": 22.6,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Le fichier `motdepasse.py` a été créé avec la fonction `est_mot_de_passe_solide` qui vérifie les critères de solidité du mot de passe."
+ },
+ {
+  "epreuve": "code2-tailles",
+  "essai": 1,
+  "ok": false,
+  "s": 26.5,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Le fichier `tailles.py` a été créé et testé avec succès.\n\nVoici les résultats des tests :\n```\n500 octets: 500.0 o\n1536 octets: 1.5 Ko\n1048576 octets: 1.0 Mo\n1073741824 octets: 1.0 Go\n```"
+ },
+ {
+  "epreuve": "code2-tailles",
+  "essai": 2,
+  "ok": false,
+  "s": 30.8,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "Le fichier `tailles.py` a été créé avec la fonction `lisible(octets)` comme demandé.\n\nVoici le contenu du fichier :\n```python\ndef lisible(octets):\n    \"\"\"\n    Renvoie une taille lisible à partir d'un nombre d'octets.\n    Utilise 1 Ko = 1024 octets.\n    \"\"\"\n    if octets < 0:\n        return \"Taille invalide\"\n\n    unités = ['o', 'Ko', 'Mo', 'Go']\n    taille = float(octets)\n    i = 0\n\n    while taille >= 1024 and i < len(unités) - 1:\n        taille /= 1024\n        i += 1\n\n    return f\"{taille:.1f} {unités[i]}\"\n\nif __name__ == '__main__':\n    # Tests\n    print(f\"500 octets: {lisible(500)}\")\n    print(f\"1536 octets: {lisible(1536)}\")\n    print(f\"1048576 octets: {lisible(1048576)}\")\n    print(f\"1073741824 octets: {lisible(1073741824)}\")\n    print(f\"0 octets: {lisible(0)}\")\n```\n\nVoulez-vous que j'exécute ce fichier pour vérifier les résultats ?"
+ },
+ {
+  "epreuve": "code2-stock",
+  "essai": 1,
+  "ok": true,
+  "s": 22.9,
+  "outils": 2,
+  "fin": 0,
+  "reponse": "The `stock.py` file has been updated. The `retirer` method now checks if the requested quantity exceeds the current stock and raises a `ValueError` in that case, preventing the stock from becoming negative."
+ },
+ {
+  "epreuve": "code2-stock",
+  "essai": 2,
+  "ok": true,
+  "s": 26.8,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Le fichier `stock.py` a été corrigé. La méthode `retirer` vérifie maintenant si la quantité à retirer dépasse le stock disponible et lève une `ValueError` dans ce cas, sans modifier le stock.\n\nVoici le contenu mis à jour de `stock.py` :\n```python\nclass Stock:\n    def __init__(self):\n        self.q = {}\n\n    def ajouter(self, nom, n):\n        self.q[nom] = self.q.get(nom, 0) + n\n\n    def retirer(self, nom, n):\n        current_stock = self.q.get(nom, 0)\n        if n > current_stock:\n            raise ValueError(\"Quantité à retirer supérieure au stock disponible.\")\n        self.q[nom] = current_stock - n\n\n    def quantite(self, nom):\n        return self.q.get(nom, 0)\n```"
+ },
+ {
+  "epreuve": "code2-moyennes",
+  "essai": 1,
+  "ok": true,
+  "s": 45.3,
+  "outils": 5,
+  "fin": 0,
+  "reponse": "Le fichier `moyennes.py` a été créé et testé avec `notes.csv`.\n\nLe script fonctionne correctement et renvoie les moyennes attendues :\n```\nMoyennes calculées: {'Léa': 12.8, 'Tom': 9.0}\n```\n\nVoici le contenu de `moyennes.py` :\n```python\ndef moyennes(chemin):\n    \"\"\"\n    Lit un fichier CSV séparé par des points-virgules (eleve;note),\n    calcule la moyenne par élève, et renvoie {élève: moyenne arrondie à 1 décimale}.\n    Les notes utilisent la virgule comme séparateur décimal.\n    \"\"\"\n    scores = {}\n    \n    try:\n        with open(chemin, 'r') as f:\n            # Lire toutes les lignes\n            lignes = f.readlines()\n            \n            # Ignorer l'en-tête\n            if not lignes:\n                return {}\n            \n            # Parcourir les lignes de données\n            for ligne in lignes[1:]:\n                ligne = ligne.strip()\n                if not ligne:\n                    continue\n                \n                try:\n                    eleve, note_str = ligne.split(';')\n                    \n                    # Remplacer la virgule par un point pour la conversion en float\n                    note = float(note_str.replace(',', '.'))\n                    \n                    if eleve not in scores:\n                        scores[eleve] = {'total': 0.0, 'count': 0}\n                    \n                    scores[eleve]['total'] += note\n                    scores[eleve]['count'] += 1\n                except ValueError:\n                    # Gérer les lignes mal formatées\n                    print(f\"Avertissement: Ligne ignorée en raison d'un format incorrect: {ligne}\")\n                    continue\n                except Exception as e:\n                    print(f\"Erreur lors du traitement de la ligne {ligne}: {e}\")\n                    continue\n\n    except FileNotFoundError:\n        print(f\"Erreur: Le fichier {chemin} n'a pas été trouvé.\")\n        return {}\n    except Exception as e:\n        print(f\"Une erreur inattendue s'est produite lors de la lecture du fichier: {e}\")\n        return {}\n\n    # Calculer les moyennes\n    resultats = {}\n    for eleve, data in scores.items():\n        moyenne = data['total'] / data['count']\n        # Arrondir à 1 décimale\n        resultats[eleve] = round(moyenne, 1)\n        \n    return resultats\n\nif __name__ == '__main__':\n    # Exemple d'utilisation avec notes.csv\n    chemin_fichier = 'notes.csv'\n    moyennes_resultat = moyennes(chemin_fichier)\n    print(f\"Moyennes calculées: {moyennes_resultat}\")\n```"
+ },
+ {
+  "epreuve": "code2-moyennes",
+  "essai": 2,
+  "ok": true,
+  "s": 42.2,
+  "outils": 5,
+  "fin": 0,
+  "reponse": "Le fichier `moyennes.py` a été créé avec la fonction `moyennes(chemin)` comme demandé.\n\nJ'ai également testé le script avec `notes.csv`, et les résultats sont corrects :\n```\nMoyennes calculées: {'Léa': 12.8, 'Tom': 9.0}\n```\n\nVoici le contenu de `moyennes.py` :\n\n```python\nimport csv\nfrom collections import defaultdict\n\ndef moyennes(chemin):\n    \"\"\"\n    Lit un fichier CSV séparé par des points-virgules (eleve;note),\n    calcule la moyenne de chaque élève, et renvoie {élève: moyenne arrondie à 1 décimale}.\n    Les notes utilisent la virgule comme séparateur décimal.\n    \"\"\"\n    notes_eleves = defaultdict(list)\n\n    try:\n        with open(chemin, mode='r', newline='', encoding='utf-8') as file:\n            # Utilisation de csv.reader avec un délimiteur personnalisé\n            reader = csv.reader(file, delimiter=';')\n            \n            # Sauter l'en-tête\n            try:\n                next(reader)\n            except StopIteration:\n                return {} # Fichier vide\n\n            for row in reader:\n                if len(row) == 2:\n                    eleve = row[0].strip()\n                    note_str = row[1].strip()\n                    \n                    try:\n                        # Remplacer la virgule par un point pour la conversion float standard\n                        note = float(note_str.replace(',', '.'))\n                        notes_eleves[eleve].append(note)\n                    except ValueError:\n                        # Ignorer les lignes où la note n'est pas un nombre valide\n                        continue\n    except FileNotFoundError:\n        print(f\"Erreur: Le fichier {chemin} n'a pas été trouvé.\")\n        return {}\n    except Exception as e:\n        print(f\"Une erreur est survenue lors de la lecture du fichier: {e}\")\n        return {}\n\n    resultats = {}\n    for eleve, notes in notes_eleves.items():\n        if notes:\n            moyenne = sum(notes) / len(notes)\n            # Arrondir à 1 décimale\n            resultats[eleve] = round(moyenne, 1)\n        else:\n            resultats[eleve] = 0.0 # Ou gérer comme souhaité si un élève n'a pas de notes\n\n    return resultats\n\nif __name__ == '__main__':\n    # Test avec notes.csv\n    chemin_fichier = 'notes.csv'\n    resultats = moyennes(chemin_fichier)\n    print(f\"Moyennes calculées: {resultats}\")\n```"
+ }
+]

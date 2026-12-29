@@ -1,0 +1,110 @@
+[
+ {
+  "epreuve": "code2-doublons",
+  "essai": 1,
+  "ok": true,
+  "s": 12.1,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "J'ai créé le fichier `doublons.py` avec la fonction `sans_doublons(liste)`.\n\nLa fonction utilise un ensemble (`set`) pour suivre les éléments déjà vus, ce qui permet de :\n- Détecter rapidement les doublons en temps constant\n- Garder l'ordre de première apparition des éléments\n- Ne pas modifier la liste d'origine (une nouvelle liste est retournée)\n\nVoici un exemple d'utilisation :\n\n```python\nfrom doublons import sans_doublons\n\nliste = [1, 2, 2, 3, 1, 4, 4, 5]\nprint(sans_doublons(liste))  # [1, 2, 3, 4, 5]\n```"
+ },
+ {
+  "epreuve": "code2-doublons",
+  "essai": 2,
+  "ok": true,
+  "s": 12.0,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "J'ai créé le fichier `doublons.py` avec la fonction `sans_doublons(liste)`.\n\nLa fonction utilise un ensemble (`set`) pour suivre les éléments déjà vus, ce qui permet de :\n- Détecter rapidement les doublons en temps constant\n- Garder l'ordre de première apparition des éléments\n- Ne pas modifier la liste d'origine (une nouvelle liste est retournée)\n\nVoici un exemple d'utilisation :\n\n```python\nfrom doublons import sans_doublons\n\nliste = [1, 2, 2, 3, 4, 4, 5]\nprint(sans_doublons(liste))  # [1, 2, 3, 4, 5]\n```"
+ },
+ {
+  "epreuve": "code2-facture",
+  "essai": 1,
+  "ok": true,
+  "s": 12.1,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "J'ai créé le fichier `facture.py` avec la fonction `ttc(ht, taux=20)`. Voici un résumé :\n\n- **Calcul** : `montant_ttc = ht + (ht * taux / 100)`\n- **Arrondi** : Utilise `round()` à 2 décimales\n- **Validation** : Lève `ValueError` si `ht < 0`\n\nVoulez-vous que je teste la fonction pour vérifier qu'elle fonctionne correctement ?"
+ },
+ {
+  "epreuve": "code2-facture",
+  "essai": 2,
+  "ok": true,
+  "s": 18.1,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Fichier `facture.py` créé avec succès !\n\nLa fonction `ttc(ht, taux=20)` :\n- Calcule le TTC en ajoutant la TVA au montant HT\n- Utilise un taux par défaut de 20%\n- Arrondit le résultat à 2 décimales\n- Lève une `ValueError` si le montant HT est négatif\n\nTests confirmés :\n- `ttc(100)` → 120.0 (20% de TVA)\n- `ttc(100, 10)` → 110.0 (10% de TVA)\n- `ttc(-10)` → `ValueError`"
+ },
+ {
+  "epreuve": "code2-motdepasse",
+  "essai": 1,
+  "ok": false,
+  "s": 10.0,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "J'ai créé le fichier `motdepasse.py` avec la fonction `est_mot_de_passe_solide`. Voici un résumé :\n\n```python\ndef est_mot_de_passe_solide(texte):\n    # Vérifie la longueur (≥ 12 caractères)\n    # Vérifie présence d'une minuscule, majuscule et chiffre\n    # Retourne True si tous les critères sont remplis\n```\n\nVoulez-vous que j'ajoute quelques tests pour vérifier que la fonction fonctionne correctement ?"
+ },
+ {
+  "epreuve": "code2-motdepasse",
+  "essai": 2,
+  "ok": false,
+  "s": 10.0,
+  "outils": 1,
+  "fin": 0,
+  "reponse": "J'ai créé le fichier `motdepasse.py` avec la fonction `est_mot_de_passe_valid`. Voici un résumé :\n\n- **Fonction** : `est_mot_de_passe_valid(texte)`\n- **Critères de validation** :\n  - Longueur minimale de 12 caractères\n  - Au moins une lettre minuscule\n  - Au moins une lettre majuscule\n  - Au moins un chiffre\n\nVoulez-vous que j'ajoute quelques tests pour vérifier que la fonction fonctionne correctement ?"
+ },
+ {
+  "epreuve": "code2-tailles",
+  "essai": 1,
+  "ok": false,
+  "s": 27.5,
+  "outils": 5,
+  "fin": 0,
+  "reponse": "Fichier créé avec succès ! Voici le résultat :\n\n```\n500.0 o\n1.5 Ko\n1.0 Mo\n1.0 Go\n```\n\nLa fonction `lisible_octets()` convertit correctement les tailles selon les unités :\n- **o** : octets (< 1024)\n- **Ko** : kilo-octets (1024 octets)\n- **Mo** : méga-octets (1024 Ko)\n- **Go** : giga-octets (1024 Mo)\n- **To** : téra-octets (1024 Go)\n\nLa fonction est lisible, avec une décimale et une validation pour les valeurs négatives."
+ },
+ {
+  "epreuve": "code2-tailles",
+  "essai": 2,
+  "ok": true,
+  "s": 19.4,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Fichier `tailles.py` créé avec succès ! La fonction `lisible()` fonctionne comme attendu :\n\n- `500` → `'500 o'`\n- `1536` → `'1.5 Ko'`\n- `1048576` → `'1.0 Mo'`\n- `1073741824` → `'1.0 Go'`"
+ },
+ {
+  "epreuve": "code2-stock",
+  "essai": 1,
+  "ok": true,
+  "s": 11.7,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Corrigé ! La fonction `retirer` vérifie maintenant si la quantité à retirer est supérieure au stock disponible. Si c'est le cas, elle lève une `ValueError` avec un message explicatif, sans modifier le stock."
+ },
+ {
+  "epreuve": "code2-stock",
+  "essai": 2,
+  "ok": true,
+  "s": 12.9,
+  "outils": 3,
+  "fin": 0,
+  "reponse": "Corrigé ! La méthode `retirer` vérifie maintenant si la quantité disponible est suffisante avant de procéder. Si on essaie de retirer plus que le stock disponible, elle lève une `ValueError` avec un message explicatif, sans modifier le stock."
+ },
+ {
+  "epreuve": "code2-moyennes",
+  "essai": 1,
+  "ok": true,
+  "s": 27.1,
+  "outils": 4,
+  "fin": 0,
+  "reponse": "La fonction fonctionne correctement :\n\n```python\n{'Léa': 12.8, 'Tom': 9.0}\n```\n\n- **Léa** : moyenne de (14.5 + 11) / 2 = 12.75 → arrondi à 12.8\n- **Tom** : moyenne de 9 / 1 = 9.0\n\nLe fichier `moyennes.py` est prêt à l'emploi !"
+ },
+ {
+  "epreuve": "code2-moyennes",
+  "essai": 2,
+  "ok": true,
+  "s": 22.0,
+  "outils": 4,
+  "fin": 0,
+  "reponse": "Fichier `moyennes.py` créé avec succès !\n\nLa fonction `moyennes(chemin)` lit le CSV et renvoie :\n```python\n{'Léa': 12.8, 'Tom': 9.0}\n```\n\nC'est correct :\n- Léa : (14,5 + 11) / 2 = 12,75 → arrondi à 12,8\n- Tom : 9 / 1 = 9 → arrondi à 9,0"
+ }
+]
