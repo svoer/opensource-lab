@@ -49,6 +49,7 @@ Chaque banc se passe sur la machine où tourne ton modèle, derrière une API co
 | 20 | [26 milliards de paramètres sur une carte de 8 Go : ça vaut quoi ?](https://youtu.be/opyiu0iHCes) | [20-neutrino2-2060](episodes/20-neutrino2-2060/) | les fiches, les plans mot pour mot et les scènes 3D codées par Neutrino-2, avec ses réponses et celles de Qwen 4 |
 | 21 | [Qwen 4 débridé (Heretic v3) à 164 tokens/s sur une RTX 3060](https://youtu.be/5CvNIfOfqtE) | [21-qwen4-rapide-3060](episodes/21-qwen4-rapide-3060/) | l'installation de Qwen 4 avec Strata et le MTP sous Windows et Linux, les trois réglages et les mesures |
 | 22 | [N'achète pas de carte graphique : 32 Go gratuits pour ton IA](https://youtu.be/PpCKPGDITbI) | [22-kaggle-32go](episodes/22-kaggle-32go/) | le notebook Kaggle pour Qwen 4 ou Muse Glimmer sur deux cartes T4, et les lanceurs Windows et Mac pour OpenCode et Pi |
+| 23 | [Carte graphique de 8 Go : l'IA gratuite que je te conseille](https://youtu.be/_8ZkoCU-lz4) | [23-petites-ia-8go](episodes/23-petites-ia-8go/) | Marlin-4B, Qwen3.5-4B et Gemma 4 E4B sur une RTX 2060 SUPER : réglages, mesures, recettes 3D et neuf scènes à ouvrir chez toi |
 
 Hors série, sans dossier : [J'ai cloné mon visage et ma voix avec une IA locale (sans caméra, sur mon PC)](https://youtu.be/YBPsf3WLYgY).
 
