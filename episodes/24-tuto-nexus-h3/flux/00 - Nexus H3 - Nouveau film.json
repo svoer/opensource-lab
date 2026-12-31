@@ -1,0 +1,360 @@
+{
+  "id": "c5949f6a-5427-5118-9793-129bdd551c97",
+  "revision": 0,
+  "last_node_id": 14,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MiniMaxH3MotionContextNexus",
+      "pos": [
+        550,
+        0
+      ],
+      "size": [
+        1800,
+        1020
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3MotionContextNexus"
+      },
+      "widgets_values": [
+        "{\"version\": 1, \"io_id\": \"d15dd18e-3666-5325-847f-741f03916b20\", \"job\": null, \"queued_by\": null, \"execState\": {\"mode\": \"t2v\", \"source_type\": \"diffusion\", \"model_file\": \"10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors\", \"clip_file\": \"qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\", \"vae_file\": \"minimax_h3_video_vae_int8_convrot.safetensors\", \"vae_audio_file\": \"minimax_h3_audio_vae_fp32.safetensors\", \"loras\": [], \"patches\": {}, \"plugins\": {\"GeiruMotionContextAdapter\": {\"on\": true, \"values\": {\"degradation_protection\": \"MC and Upscale\", \"source_clip\": 1, \"keystone_attention\": 10.0, \"block_mode\": \"lighting blocks\", \"head_chunks\": 0, \"context_noise\": 1.0, \"context_noise_fade\": \"linear\", \"capstone\": \"off\"}}}, \"user_prompt\": \"Un vieil appareil photo argentique est posé sur un établi en bois. Gros plan de côté. Dès la première seconde, une main tourne la bague de mise au point. Le geste s’arrête sur un déclic net. Lumière du matin, caméra fixe, son direct sans musique ni parole.\", \"prompt_mode\": \"single\", \"width\": 960, \"height\": 384, \"frames\": 90, \"steps\": 8, \"sampler_name\": \"lcm\", \"scheduler\": \"simple\", \"seed\": 874369, \"seed_control\": \"fixed\", \"chain_folder\": \"Mon_film_01\", \"clip_index\": 1, \"segments\": 1, \"context_length\": 22, \"audio_context_length\": 18, \"sound_release\": 12, \"geiru_drop\": false, \"dense_after\": 12, \"ref_images\": [], \"ref_audios\": [], \"ref_videos\": [], \"ref_image_size\": \"match\", \"refmods\": [], \"llm_auto_describe\": false, \"lr_refine\": false, \"lr_start_noise\": 63, \"lr_refine_steps\": 4, \"lr_crf\": 16, \"live_preview\": false, \"auto_upscale\": \"off\", \"upscale_model\": \"minimax_h3_latent_upscaler_3d_v1_bf16.safetensors\", \"scale\": \"2x\", \"frame_rate\": \"24\", \"smooth_model\": \"rife_v4.26_heavy.safetensors\", \"refine\": true, \"start_noise\": 45, \"upscale_steps\": 2, \"token_budget\": 74752, \"memory\": \"16\", \"custom_budget\": false, \"codec\": \"H.264\", \"crf\": 11, \"encoder_speed\": \"slow\", \"keep_frames\": false, \"sharpen\": true, \"use_enhanced\": false, \"sharpen_amount\": 0.34, \"story\": {\"idea\": \"Une photographe trouve un appareil oublié dans un atelier. Elle déclenche. Sur la photo qui apparaît, elle se voit entrer dans la pièce une minute plus tard. Trois plans courts, sans dialogue.\", \"clips\": 3, \"seed\": 17, \"ahead\": 3, \"think\": false, \"dialogue\": \"\"}}, \"uiState\": {\"open\": {\"model\": false, \"clip\": true, \"chain\": true, \"upscale\": false, \"enhancer\": false}, \"link\": true}}"
+      ],
+      "widgets_values_named": {
+        "nexus_ui": "{\"version\": 1, \"io_id\": \"d15dd18e-3666-5325-847f-741f03916b20\", \"job\": null, \"queued_by\": null, \"execState\": {\"mode\": \"t2v\", \"source_type\": \"diffusion\", \"model_file\": \"10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors\", \"clip_file\": \"qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\", \"vae_file\": \"minimax_h3_video_vae_int8_convrot.safetensors\", \"vae_audio_file\": \"minimax_h3_audio_vae_fp32.safetensors\", \"loras\": [], \"patches\": {}, \"plugins\": {\"GeiruMotionContextAdapter\": {\"on\": true, \"values\": {\"degradation_protection\": \"MC and Upscale\", \"source_clip\": 1, \"keystone_attention\": 10.0, \"block_mode\": \"lighting blocks\", \"head_chunks\": 0, \"context_noise\": 1.0, \"context_noise_fade\": \"linear\", \"capstone\": \"off\"}}}, \"user_prompt\": \"Un vieil appareil photo argentique est posé sur un établi en bois. Gros plan de côté. Dès la première seconde, une main tourne la bague de mise au point. Le geste s’arrête sur un déclic net. Lumière du matin, caméra fixe, son direct sans musique ni parole.\", \"prompt_mode\": \"single\", \"width\": 960, \"height\": 384, \"frames\": 90, \"steps\": 8, \"sampler_name\": \"lcm\", \"scheduler\": \"simple\", \"seed\": 874369, \"seed_control\": \"fixed\", \"chain_folder\": \"Mon_film_01\", \"clip_index\": 1, \"segments\": 1, \"context_length\": 22, \"audio_context_length\": 18, \"sound_release\": 12, \"geiru_drop\": false, \"dense_after\": 12, \"ref_images\": [], \"ref_audios\": [], \"ref_videos\": [], \"ref_image_size\": \"match\", \"refmods\": [], \"llm_auto_describe\": false, \"lr_refine\": false, \"lr_start_noise\": 63, \"lr_refine_steps\": 4, \"lr_crf\": 16, \"live_preview\": false, \"auto_upscale\": \"off\", \"upscale_model\": \"minimax_h3_latent_upscaler_3d_v1_bf16.safetensors\", \"scale\": \"2x\", \"frame_rate\": \"24\", \"smooth_model\": \"rife_v4.26_heavy.safetensors\", \"refine\": true, \"start_noise\": 45, \"upscale_steps\": 2, \"token_budget\": 74752, \"memory\": \"16\", \"custom_budget\": false, \"codec\": \"H.264\", \"crf\": 11, \"encoder_speed\": \"slow\", \"keep_frames\": false, \"sharpen\": true, \"use_enhanced\": false, \"sharpen_amount\": 0.34, \"story\": {\"idea\": \"Une photographe trouve un appareil oublié dans un atelier. Elle déclenche. Sur la photo qui apparaît, elle se voit entrer dans la pièce une minute plus tard. Trois plans courts, sans dialogue.\", \"clips\": 3, \"seed\": 17, \"ahead\": 3, \"think\": false, \"dialogue\": \"\"}}, \"uiState\": {\"open\": {\"model\": false, \"clip\": true, \"chain\": true, \"upscale\": false, \"enhancer\": false}, \"link\": true}}"
+      },
+      "title": "Nexus H3   /   Nouveau film"
+    },
+    {
+      "id": 2,
+      "type": "MarkdownNote",
+      "title": "Commencer ici",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        510,
+        318
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# Ton prochain film\n**1.** Fais une copie du flux avec **Enregistrer sous**.\n\n**2.** Dans **Chain**, donne au dossier un nom libre pour chaque nouvelle scène.\n\n**3.** Dans **Single clip**, remplace le texte par ton action. **Run/Re-roll** lance la prise.\n\nPour préparer plusieurs plans avec ton IA locale, passe à **Story**. Les autres fiches sont sous le nœud. Utilise la molette pour zoomer."
+      ],
+      "color": "#23433d",
+      "bgcolor": "#162d2b"
+    },
+    {
+      "id": 3,
+      "type": "MarkdownNote",
+      "title": "Régler le rythme",
+      "pos": [
+        0,
+        390
+      ],
+      "size": [
+        510,
+        300
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Si le plan traîne\nDans **Clip**, change **Frames**. À 24 images/s, 73 images durent 3,04 s, 90 donnent 3,75 s et 124 donnent 5,17 s.\n\nDécris le geste dès la première seconde. Pour deux angles, fais deux prises et coupe sur le mouvement.\n\nLe réglage **Steps** agit sur le calcul, pas sur la durée."
+      ],
+      "color": "#563820",
+      "bgcolor": "#35271e"
+    },
+    {
+      "id": 4,
+      "type": "MarkdownNote",
+      "title": "Enregistrer et retrouver",
+      "pos": [
+        0,
+        756
+      ],
+      "size": [
+        510,
+        264
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Ta prise te plaît ?\n**Upscale** agrandit la prise sélectionnée. **Create movie** assemble la chaîne en cours.\n\nRetrouve les fichiers sous **output/Nexus**, dans le dossier de ta chaîne. Garde les latents pour refaire la finition."
+      ],
+      "color": "#23433d",
+      "bgcolor": "#162d2b"
+    },
+    {
+      "id": 5,
+      "type": "MarkdownNote",
+      "title": "Scénario local",
+      "pos": [
+        0,
+        1110
+      ],
+      "size": [
+        510,
+        395
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Où est le modèle de texte ?\n**Enhancer → My own server** utilise un serveur compatible OpenAI. Renseigne son adresse de base et le nom exact du modèle annoncé par **/v1/models**.\n\nNexus garde ces réglages sur ce poste pour tous ses flux. L’adresse et les clés ne voyagent pas avec ce JSON.\n\n**Story** écrit le découpage à partir de ton idée. **Write next** demande le prochain texte, sans rendu vidéo. Pour la suite des plans, choisis un modèle qui accepte les images."
+      ],
+      "color": "#23433d",
+      "bgcolor": "#162d2b"
+    },
+    {
+      "id": 6,
+      "type": "MarkdownNote",
+      "title": "Découpage et références",
+      "pos": [
+        550,
+        1110
+      ],
+      "size": [
+        555,
+        395
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Un plan ou une histoire ?\n**Single clip** te laisse écrire un plan à la fois. Pour une autre scène, change aussi le dossier dans **Chain**.\n\n**Story** reçoit le sujet, le nombre de clips et le dialogue facultatif. Relis le plan avant de poursuivre.\n\n**Reference** permet de guider le rendu avec des images. Garde leur ordre et cite `<Picture 1>` puis `<Picture 2>`. Le rôle **Subject** vise le sujet, **Scene** inclut le décor."
+      ],
+      "color": "#23433d",
+      "bgcolor": "#162d2b"
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "title": "Image et calcul",
+      "pos": [
+        1145,
+        1110
+      ],
+      "size": [
+        560,
+        395
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Choisir une prise\n**Model** réunit Eros Max, Qwen3 VL pour le texte et les deux décodeurs VAE pour l’image et le son.\n\n**Clip** part sur 960 × 384, 8 étapes, LCM et simple. Le format est panoramique. Choisis tes dimensions avant de commencer une chaîne.\n\n**Seed** fixe la part de hasard. Pour comparer deux prompts, garde la graine. Pour explorer une variante, change-la."
+      ],
+      "color": "#283b50",
+      "bgcolor": "#142538"
+    },
+    {
+      "id": 8,
+      "type": "MarkdownNote",
+      "title": "Son et mouvement",
+      "pos": [
+        1745,
+        1110
+      ],
+      "size": [
+        605,
+        395
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Continuer le même mouvement\n**Approve** garde la prise et lance la suivante. **Chain** enchaîne plusieurs clips. Commence par un seul essai.\n\nDans **Chain**, la reprise des dernières images assure la continuité. Plus elle est longue, moins il reste de mouvement neuf. Essaie **Carry over** à 22. **Sound reaches back** reprend le son séparément. Pour un vrai changement de lieu, ouvre une autre chaîne.\n\n**Audio track** accueille une réplique. Vérifie le début et la fin à l’écoute."
+      ],
+      "color": "#283b50",
+      "bgcolor": "#142538"
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "title": "Finition",
+      "pos": [
+        0,
+        1595
+      ],
+      "size": [
+        690,
+        360
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Redonner du détail\nLe lecteur **Low-res** sert au choix de la prise. **Upscale ×2** passe de 960 × 384 à 1 920 × 768. **Refine** redessine les détails en 2 étapes. Commence à 45 % de bruit et compare les yeux et les mains.\n\nUn bruit plus fort peut modifier le visage. **Sharpen 0,34** accentue les contours. Réduis-le si des liserés apparaissent. Le budget mémoire part sur 16 Go. Si une passe échoue, vérifie **Speed and memory**."
+      ],
+      "color": "#563820",
+      "bgcolor": "#35271e"
+    },
+    {
+      "id": 10,
+      "type": "MarkdownNote",
+      "title": "Export et montage",
+      "pos": [
+        730,
+        1595
+      ],
+      "size": [
+        730,
+        360
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Préserver la cadence\n**Video** règle le fichier. H.264, CRF 11 et 24 images/s donnent ici un fichier de travail détaillé. Un CRF plus élevé réduit généralement le poids et la qualité.\n\n48 images/s interpole le mouvement. Pour raccourcir un silence ou une attente, retire des images au montage. À 24 images/s, couper 12 images enlève une demi-seconde."
+      ],
+      "color": "#563820",
+      "bgcolor": "#35271e"
+    },
+    {
+      "id": 11,
+      "type": "MarkdownNote",
+      "title": "Reprendre demain",
+      "pos": [
+        1500,
+        1595
+      ],
+      "size": [
+        850,
+        360
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Où reprendre ?\nOuvre ta copie dans **Flux de travail**. Vérifie le nom de chaîne avant de toucher à **Run/Re-roll**. Le lecteur est vide ? Vérifie le dossier et le numéro du clip.\n\nSi Nexus manque, vérifie que H3 Motion Context est chargé. Si un bandeau signale **Nodes 2.0**, passe à l’affichage classique. Pour trouver une option dans Nexus, utilise **Ctrl + K**.\n\nLe modèle de départ se suffit à lui-même en mode texte. Aucune photo ni piste son n’est obligatoire."
+      ],
+      "color": "#283b50",
+      "bgcolor": "#142538"
+    },
+    {
+      "id": 12,
+      "type": "MarkdownNote",
+      "title": "Démarrer sans piège",
+      "pos": [
+        0,
+        2040
+      ],
+      "size": [
+        730,
+        380
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Les commandes de calcul\n**Run/Re-roll** lance la prise courante. Sur une chaîne existante, change le nom de dossier avant de partir sur un autre film. **Approve** lance le plan suivant. **Chain makes** règle combien de clips **Chain** va calculer.\n\n**Reset** et **Clear latents** ne servent pas à créer un projet. Pour garder une prise, laisse ses fichiers en place. **Presets** mémorise une configuration réutilisable."
+      ],
+      "color": "#563820",
+      "bgcolor": "#35271e"
+    },
+    {
+      "id": 13,
+      "type": "MarkdownNote",
+      "title": "Raccords avancés",
+      "pos": [
+        770,
+        2040
+      ],
+      "size": [
+        735,
+        380
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Distinguer raccord et coupe\n**Carry over** propose 5, 22, 39 ou 56 images. Monte cette valeur si la direction du mouvement se perd. Réduis-la si la suite tarde à démarrer. **Sound reaches back** part à 18 images. **Sound release** règle le passage au nouveau son en 12 étapes.\n\n**Geiru protection** est actif. **Geiru drop** est désactivé. L’activer demande à la prise suivante de refaire les 17 dernières images. Compare sur une copie."
+      ],
+      "color": "#563820",
+      "bgcolor": "#35271e"
+    },
+    {
+      "id": 14,
+      "type": "MarkdownNote",
+      "title": "Options du modèle",
+      "pos": [
+        1545,
+        2040
+      ],
+      "size": [
+        805,
+        380
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Options à tester une par une\n**Text** fonctionne sans image. **First / Last** impose un début ou une fin. **Reference** conserve les traits d’un sujet. **LoRAs** ajoute des adaptations compatibles au modèle. Pars sans LoRA.\n\n**Enhance** demande une reformulation. Vérifie le texte sélectionné avant de lancer le calcul. **Refine** côté gauche agit sur la basse définition. **Upscale refine** à droite intervient après agrandissement. **Help** détaille les autres paramètres."
+      ],
+      "color": "#563820",
+      "bgcolor": "#35271e"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        138,
+        147
+      ]
+    }
+  },
+  "version": 0.4
+}
